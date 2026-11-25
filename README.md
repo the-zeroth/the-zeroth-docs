@@ -42,8 +42,9 @@ content/docs
 |   |   +-- main-assistant.mdx …     Main assistant, matters, working groups, Panorama,
 |   |   |                            the browser, waiting for you, the weekly report,
 |   |   |                            triggers, evolution, action log, phone channel
-|   |   +-- capabilities/            Templates, roles, Skills and prompts, MCP, models,
-|   |   |                            Plugins, Atlas, Spaces, memory
+|   |   +-- capabilities/            Adding, sharing and updating groups, templates,
+|   |   |                            roles, Skills and prompts, MCP, models, Plugins,
+|   |   |                            Atlas, Spaces, memory
 |   |   `-- settings/                Settings, Model connections, All runs
 |   `-- multi-agent-architecture/    Concepts: overview, then in reading order
 |       +-- single-agent/            Model, tools and context; context and meditation;

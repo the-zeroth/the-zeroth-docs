@@ -1,6 +1,6 @@
 ---
 title: Plugins and Apps
-description: Plugins add Skills, tools, service connections and apps to The One. One library per computer serves every Space, and each install or removal is confirmed once.
+description: Plugins add Skills, tools, service connections and apps to The One. One library per computer serves every working group in every Space, and each install or removal is confirmed once.
 ---
 
 A **Plugin** packages capabilities that Agents can use (Skills, scripts, MCP servers, apps and connections to online services) so that you can install, configure, share and give them to a role as one unit. Plugins are the only kind of extension in The One, and the apps some of them bring open from **Apps**.
@@ -17,7 +17,7 @@ A Plugin combines any number of five kinds of components:
 | Application | An app with its own screen, opened from Apps |
 | Connector | An online service the Plugin reaches with your API key or sign-in |
 
-Plugins live outside every Space. They are installed in this computer's Plugin library, and a Space records only which Plugins its roles use and their settings that are not secret. That is why an exported or shared Space never contains a Plugin, only references to the ones it needs. For what lives in a Space and what lives on this computer, see [Spaces](./definition-spaces).
+Plugins live outside every Space. They are installed in this computer's Plugin library, and a Space records only which Plugins its roles use and their settings that are not secret. That is why an exported Space or a shared working group never contains a Plugin, only references to the ones it needs. For what lives in a Space and what lives on this computer, see [Spaces](./definition-spaces).
 
 ## One Plugin library per computer
 
@@ -32,10 +32,10 @@ The first start after upgrading from 0.5.2 or earlier moves the Plugins installe
 
 ## The Plugins page
 
-Open **Teams and tools › Plugins**. Plugins and Spaces share one page, titled **Extension Center**, and the Plugins page has two tabs:
+Open **Teams and tools › Plugins**. The page is titled **Extension Center**, with the line **Tools, connections and apps for the working groups.** (in the developer view it lists **Spaces** too). The Plugins page has two tabs:
 
 - **Plugin library**: official Plugins and Plugins shared by the community, one row per Plugin with its version and what it does. Only the versions this version of The One can run are listed.
-- **Installed**: the Plugins on this computer, local copies included (below). The ones the active Space uses are marked **Used by this Space**, and a row shows **Update** when the library has a newer version. **Open Plugins folder** at the top right opens the folder that holds the local copies.
+- **Installed**: the Plugins on this computer, local copies included (below). The ones a role uses are marked **Used by a role**, and a row shows **Update** when the library has a newer version. **Open Plugins folder** at the top right opens the folder that holds the local copies.
 
 A row opens the Plugin's details, with **Overview**, **Components** and **Settings**. When a Plugin in the library has several versions, its details let you pick the **Version**: it starts on the newest one this computer can install, the list marks the one **Recommended for this device** and the **Latest**, and a version with no package for this computer is marked **Unsupported on this device**.
 
@@ -55,7 +55,7 @@ Open a Plugin in **Installed** for the rest:
 
 Each of these is confirmed once in a system dialog too. When a version has no package for this computer, its details say so and ask you to choose another version.
 
-On the website, **Open in The One** on a Plugin in the [Plugin catalog](https://the-zeroth.com/en/extensions) starts the same from your browser: the app opens **Install extension**, which checks the signed release and the official catalog first (**Verify and continue**) while nothing is installed yet; **Install on this device** then asks once in the system dialog. The Plugin goes on this computer, and every Space can use it: there is no Space to choose.
+On the website, **Open in The One** on a Plugin in the [Plugin catalog](https://the-zeroth.com/en/extensions) starts the same from your browser: the app opens **Install extension**, which checks the signed release and the official catalog first (**Verify and continue**) while nothing is installed yet; **Install on this device** then asks once in the system dialog. The window says the Plugin goes on this computer and every working group can use it: there is no Space to choose.
 
 ![The install window for a Plugin opened from the website: nothing is installed before Verify and continue](/docs-assets/images/0.5/en/plugins-install.png)
 
@@ -73,28 +73,28 @@ A local copy is a Plugin folder, with its `plugin.json`, in the Plugins folder. 
 
 A Plugin's **Settings** hold two kinds of settings:
 
-- **Configure Plugin**: runtime values such as models and endpoints. They are kept on this computer, never in a Space, and every Space uses the same values, for local copies too.
-- **Plugin connections**: API tokens, OAuth sign-ins and shared accounts. Signing in opens your browser. Connections are kept on this computer and every Space can use them. **Current Space usage** shows which connection the active Space's roles use; it cannot be changed there. A role that names a connection uses that one; otherwise the connection in the `default` slot is used, or the only connection there is.
+- **Configure Plugin**: runtime values such as models and endpoints. They are kept on this computer, never written into role or group files, and every Space uses the same values, for local copies too.
+- **Plugin connections**: API tokens, OAuth sign-ins and shared accounts. Signing in opens your browser. Connections are kept on this computer and every Space can use them. **Connection in use** shows which connection the roles use; it cannot be changed there. A role that names a connection uses that one; otherwise the connection in the `default` slot is used, or the only connection there is.
 
 Keys and sign-ins are stored encrypted on this computer. They are never part of a Plugin package or a Space. When an Agent needs a key to go on, it can ask you for it with a secure setup card: what you type there goes straight to protected storage, and the Agent only learns whether the connection is ready.
 
-A Plugin's **Overview** says whether the active Space uses it (**Used by this Space** or **Not used by this Space**). When it does, a **Runtime status** line reads **Ready**, **Action required** or **Unavailable**, and a missing setting, or a sign-in or account still to choose, shows there.
+A Plugin's **Overview** says whether a role uses it (**Used by a role** or **Not used by any role**). When one does, a **Runtime status** line reads **Ready**, **Action required** or **Unavailable**, and a missing setting, or a sign-in or account still to choose, shows there.
 
 ## Who uses a Plugin
 
 A Plugin that a role, template or Skill names works as soon as it is installed, in every Space. Many built-in roles already list official Plugins as optional; see "Used in the official Space by" in the table below. In the official Space and in Spaces copied from it, you do not need to add those Plugins to these roles once they are installed.
 
-To give a Plugin to another role, choose **Add to a role** in the Plugin's details, pick the role and choose **Add Plugin**, without opening the role's editor; or pick it under **Plugins** in the editor itself (see [Roles](./roles)). Both work in a Space of your own: the official Space is read-only (see [Spaces](./definition-spaces)). The main assistant can do this too, and it can make Plugins of its own from Skills, scripts and MCP servers.
+To give a Plugin to another role, choose **Add to a role** in the Plugin's details, pick the role and choose **Add Plugin**, without opening the role's editor; or pick it under **Plugins** in the editor itself (see [Roles](./roles)). Both work in a copy of your own: the official teams are read-only (see [Spaces](./definition-spaces)). The main assistant can do this too, and it can make Plugins of its own from Skills, scripts and MCP servers.
 
 Before the main assistant gives a working group work, it checks whether the Plugins that group uses are on this computer. When one is missing and the work needs it, it installs it from the official catalog itself, through the same signature checks and without a dialog, and tells you in a line what and why; the call is recorded in the action log like any other. Its details then carry **Installed by an Agent**. The accounts and keys a Plugin needs are yours to give: the main assistant asks for them with a secure setup card. When this computer has no version of the Plugin that runs here, it tells you what the group does without it.
 
-When roles in the active Space use Plugins this computer cannot run yet, for example after you import a Space, **Installed** lists them at the top under **This Space names Plugins it cannot use yet**, each with the reason, and **Install Plugin** beside the ones that can be installed.
+When roles use Plugins this computer cannot run yet, for example after you add a working group or import a Space, **Installed** lists them at the top under **The teams name Plugins that cannot be used yet**, each with the reason, and **Install Plugin** beside the ones that can be installed. The review before you add a working group names the Plugins it still needs first (see [Add, share and update working groups](./groups#the-review-before-adding)).
 
 ## Apps
 
 Once a Plugin brings an app you can open, **Apps** shows in the sidebar: it opens a quick menu of the apps your Plugins bring, and Cmd/Ctrl+Shift+A opens it from anywhere in the app. Double-click **Apps**, or choose **Manage all apps**, for the full list; **Teams and tools › Apps** opens it too.
 
-Apps follow the active Space: the list shows the apps of the Plugins that Space uses, and it changes when you switch Spaces.
+The list shows the apps of the Plugins the teams use; apps follow the active Space, so the list changes when you switch Spaces.
 
 A click opens an app that can run inside The One, such as OneCanvas, as a tab in the workspace of the **All runs** page. An app's details list under **Ways to open** every way it supports: inside The One, in an isolated web window, in the system browser, or as a native app, with the default one marked **Default**. Closing an app's own window also stops the app.
 
@@ -116,15 +116,15 @@ To share a Plugin you made, open it in **Installed** and choose **Share Plugin**
 
 | Plugin | What it does | Used in the official Space by |
 | --- | --- | --- |
-| Computer Use | Lets Agents see and control desktop apps; web pages go through the Agents' own [browser](../browser) | Frontend design studio, Site launch team, Storefront studio, Product evaluation lab |
-| OneCanvas | An infinite canvas app where you and Agents arrange, annotate and connect things on the same board | Main assistant, General group, Frontend design studio |
-| Image Generation | Image prompt design and generation through Image2-compatible, Gemini, OpenRouter or APIFrame accounts | Image studio, Frontend design studio |
-| Video Production | Plans and reviews video productions, and runs Seedance video jobs through a Volcengine Ark account | Video studio, Frontend design studio |
+| Computer Use | Lets Agents see and control desktop apps; web pages go through the Agents' own [browser](../browser) | Design studio, Site launch team, Storefront studio, Product evaluation lab |
+| OneCanvas | An infinite canvas app where you and Agents arrange, annotate and connect things on the same board | Main assistant, General group, Design studio |
+| Image Generation | Image prompt design and generation through Image2-compatible, Gemini, OpenRouter or APIFrame accounts | Image studio, Design studio |
+| Video Production | Plans and reviews video productions, and runs Seedance video jobs through a Volcengine Ark account | Video studio, Design studio |
 | Blender Control | Builds scenes, renders and exports with the Blender installed on your computer | Main assistant, General group, 3D scene studio |
 | Mailbox | Sends, reads, searches and sorts mail in a real mailbox, and saves drafts: Google accounts sign in with Google (Gmail); QQ Mail, NetEase, iCloud and others go over IMAP and SMTP with the authorization code or app password the provider gives mail apps (Outlook and Microsoft 365 mailboxes are not supported yet); rehearses locally first, where sending reaches nobody | Main assistant, General group, Site launch team, Store operations, Store weekly review, Storefront studio |
 | Payments | Takes payments with Creem or Stripe: products, payment links, orders, refunds and revenue; rehearses locally, then in the provider's test mode, before real money moves | Site launch team, Store operations, Store weekly review, Storefront studio |
 | Sites | Puts websites online with Cloudflare: publishes a folder, rolls back, attaches domains, sets DNS records and registers domains; rehearses on this computer first | Site launch team, Store operations, Store weekly review, Storefront studio |
-| Visual Check | Renders a web page, PDF or image to a screenshot, compares it with a reference, and marks and explains what differs | Frontend design studio, Image studio, Software team, Storefront studio |
+| Visual Check | Renders a web page, PDF or image to a screenshot, compares it with a reference, and marks and explains what differs | Design studio, Image studio, Software team, Storefront studio |
 | Tavily Search | Lets the built-in web search use your own Tavily account; without it, web search uses your model provider's own | Works once installed with a key; no role needed |
 | Agent Room Channel | Lets **Settings › Phone and other programs › Phone channel** reach your Agents from your phone through Agent Room; see [Phone channel and outside callers](../remote) | The Phone channel uses it; no role needed |
 

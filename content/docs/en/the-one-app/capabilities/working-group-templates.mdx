@@ -47,7 +47,7 @@ To make another node the entry, select it and choose **Make this the entry node*
 **Validate Graph** (⚡) checks the saved version, so save first. It shows **Validation passed**, or how many errors and warnings it found, such as **Errors: 2 · Warnings: 1**, and then **Validation results** opens under the toolbar; choose the count to hide or show it again. Each finding says what is wrong and what it points at, the whole Graph, a node or an edge. Choose a finding about a node or an edge to select it on the canvas.
 
 - A finding marked **Error** is one of these: a template with no nodes; an entry node that is not in it, or no recorded entry and no single node that no edge leads into; an edge to a node that is gone; an Agent node with neither a role nor a model.
-- A finding marked **Warning** is a node whose role is not in the Space, for example because the role was deleted. With warnings only, validation still passes (**Passed · Warnings: 1**, for example), and that node's inspector says the role is not available; but until you bind the node to another role, work given to the template cannot start.
+- A finding marked **Warning** is a node whose role is no longer here, for example because the role was deleted. With warnings only, validation still passes (**Passed · Warnings: 1**, for example), and that node's inspector says the role is not available; but until you bind the node to another role, work given to the template cannot start.
 
 If validation cannot run at all, for example because the app's backend does not answer, a notice says why, and nothing is counted against the template.
 
@@ -76,6 +76,8 @@ That last point is why the edge's text matters. The **Transition description (ha
 
 In the official Space you can export templates, but not import or preview them. See [What you can change in the official Space](../capabilities#what-you-can-change-in-the-official-space).
 
+Import and export here use other tools' formats. To give a whole working group, with its roles, prompts and Skills, to another The One, use **Export to a file…** or **Share…** on the group's card in Teams and tools; see [Add, share and update working groups](./groups).
+
 ## The templates in the official Space
 
 These templates are all in the list of templates. Five more are built in and not listed; see [What every Space carries](./definition-spaces#what-every-space-carries).
@@ -84,7 +86,7 @@ These templates are all in the list of templates. Five more are built in and not
 | --- | --- | --- |
 | `polished_software_dev` | **Software team** | One lead owns the work alone: it works out what is wanted, settles on an approach, does the work, checks the result the way the person will meet it, and delivers. It hands parts to sub-agents only when you ask. |
 | `deep_research` | **Research group** | Research and synthesis, with researcher branches on a TaskBoard for independent evidence. |
-| `frontend_design_studio` | **Frontend design studio** | Frontend design and build. A design director first sets the project's design system (your brand's or the project's own, otherwise adapted from a ready-made starter) and shows it on the canvas when OneCanvas is installed; an implementer builds only from it; an independent design reviewer checks that the pages keep to it. |
+| `frontend_design_studio` | **Design studio** | Frontend design and build. A design director first sets the project's design system (your brand's or the project's own, otherwise adapted from a ready-made starter) and shows it on the canvas when OneCanvas is installed; an implementer builds only from it; an independent design reviewer checks that the pages keep to it. For original or redesigned public and brand pages whose look is not set, it first renders three clearly different directions as real frames for you to pick from, and builds the one you choose; without assets of yours, the central visuals are rendered with code first. |
 | `image_generation_studio` | **Image studio** | Images with the Image Generation Plugin: a coordinator and a runner. |
 | `video_production_studio` | **Video studio** | Video: a producer, a creative director, a render engineer and an independent QA reviewer. |
 | `cinematic_film_production_studio` | **Film studio** | A six-role film studio, from story and visual direction to reviewed media. |

@@ -16,11 +16,13 @@ The official Space comes with templates for common kinds of work. On boards and 
 | **Software team** | `polished_software_dev` | Software work in a code project. One lead does the work, checks it the way you will meet it, and delivers. |
 | **Research group** | `deep_research` | Research and synthesis, with branches that gather evidence independently. |
 | **General group** | `chat` | Ordinary multi-step work done directly with tools. |
-| **Frontend design studio**, **Image studio**, **Video studio**, **3D scene studio** | `frontend_design_studio`, `image_generation_studio`, `video_production_studio`, `blender_scene_studio` | Studios for designed web pages, images, video and 3D scenes. |
+| **Design studio**, **Image studio**, **Video studio**, **3D scene studio** | `frontend_design_studio`, `image_generation_studio`, `video_production_studio`, `blender_scene_studio` | Studios for designed web pages, images, video and 3D scenes. |
 | **Storefront studio**, **Store operations**, **Store weekly review** | `storefront_studio`, `store_operator`, `store_reviewer` | An online store: the storefront, the day-to-day operations and the weekly review. |
 | **Site launch team** | `site_deployment_ops` | Launching a website, with an independent final check. |
 | **Definitions studio** | `atlas` | Writing new templates, roles, Skills and Plugins. |
 | **Self-improvement lab** | `self_evolution_lab` | The lab that works the evolution matter. See [Evolution: the lab and the nightly review](./evolution). |
+
+Working groups this Space lacks can be added as a whole on Teams and tools: official ones that come with the app or sit on the official catalog on the site, and other people's from a site link or a file. Each group has its own version, and a new version is offered and taken only when you choose (see [Add, share and update working groups](./capabilities/groups)).
 
 A group can take more than one piece of work. When you want something else on the same matter, the main assistant gives it to the group already there, which keeps what it has learned. A group at work on one matter can also take another matter's work after its current work is handed back (see below). On **Teams and tools**, each group's card names the open matters it works for, such as **Working for 2:** followed by their titles (see [Teams and tools](./capabilities)).
 
@@ -121,3 +123,5 @@ Review comes after the fact: it never stops the Agents, and they keep working wh
 ## Other models for one piece of work
 
 Say so when you want a piece of work done on other models, for example "use the strongest model for this". The main assistant can start that group's run on other models: a slot, the main model, or a configuration it saves first (which then shows under **Other saved model configurations** in Settings), for the whole group or for one of its members, without changing the template (see [Models](./capabilities/models)). The choice applies to that run only, and a group already at work keeps its models. To change the models that every later run uses, give the slot another model or depth, or bind the role to another slot instead (see [Roles](./capabilities/roles)).
+
+A working group can also name the models it was tuned for: where this computer can run them, its Agents run on them; otherwise on the models the teams name, and failing that on this computer's, and an Agent that moves off the group's model gets a runtime notice in its conversation. See [Models](./capabilities/models#models-a-working-group-names).

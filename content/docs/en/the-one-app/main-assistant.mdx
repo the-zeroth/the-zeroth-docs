@@ -9,9 +9,9 @@ The main assistant is the conversation The One opens on, and the one place to br
 
 Every Space has its own main assistant: **Conversation** in the sidebar, **Main assistant** on the page. It is one permanent conversation that runs across days and across all your matters. There is no new chat to start and no session list to tidy up. Everything you ask lands in the same place, so the assistant can connect what you said last week with what you ask today.
 
-The assistant belongs to its Space. When you switch Space at the top of the sidebar, you switch to that Space's assistant, its matters, what waits for you and its weekly report. If Agents are still at work, The One asks first, because switching stops them (**Stop and switch**).
+The assistant belongs to its Space. One Space is usually enough; when you switch to another in the Space menu of the Teams and tools header, you switch to that Space's assistant, its matters, what waits for you and its weekly report. If Agents are still at work, The One asks first, because switching stops them (**Stop and switch**). See [Spaces](./capabilities/definition-spaces).
 
-The assistant is an Agent like the others. Its role, `main-assistant`, is under **Teams and tools › Roles**. It binds no slot: it works with the main model, at the main model's thinking depth (**Settings › Models and sign-in › Models**; the Space's main model where the Space names one this computer can run), unless you bind that role to a slot or give it a model of its own in a Space of yours. Its conversation lives on the home page, not in All runs.
+The assistant is an Agent like the others. Its role, `main-assistant`, is under **Teams and tools › Roles**. It binds no slot: it works with the main model, at the main model's thinking depth (**Settings › Models and sign-in › Models**; the teams' main model where the teams name one this computer can run), unless you bind that role to a slot or give it a model of its own in a copy of yours. Its conversation lives on the home page, not in All runs.
 
 Coming from 0.4 and wondering where your earlier sessions went? See the [0.5.0 release notes](../start/release-notes/0-5-0).
 
@@ -25,7 +25,7 @@ The assistant decides each time:
 
 A new matter gets a short title and an overview that says where the work should get to, with every result you asked to see. The overview matters: deliveries are later held against it.
 
-In the same step, the assistant hands the work to a working group. The group starts at once, and the assistant stays free for you and your other matters. It picks the group from the Space's working-group templates: software work in a code project goes to the software team (`polished_software_dev`), whose lead and checkers turn your requirements into tests as it builds; research and studio work goes to the template made for it; other multi-step work goes to the **General group** (`chat`). Among the templates that fit, it prefers one that has done this kind of work well. It has a new template written (by the **Definitions studio**, `atlas`) only when none fits and the work will come back.
+In the same step, the assistant hands the work to a working group. The group starts at once, and the assistant stays free for you and your other matters. It picks the group from the Space's working-group templates: software work in a code project goes to the software team (`polished_software_dev`), whose lead does the work itself and checks it the way you will meet it before delivering; research and studio work goes to the template made for it; other multi-step work goes to the **General group** (`chat`). Among the templates that fit, it prefers one that has done this kind of work well. When none here fits, it first looks among the official working groups (the ones that come with the app, and those on the site whose signature checks out), adds one that fits, tells you in a line what it added and why, and adds the groups and Plugins it needs; the add is in the change history and can be undone. Only when no official group fits either and the work will come back does it have a new template written (by the **Definitions studio**, `atlas`). It can also tell you when an official group has a new version, but it never updates one for you; see [Add, share and update working groups](./capabilities/groups).
 
 Before it hands the work over, it also checks whether the Plugins that group uses are on this computer. When one is missing and the work needs it, it installs it from the official catalog itself and tells you in a line what and why; the accounts and keys a Plugin needs are yours to give, and it asks for them with a secure setup card. When this computer has no version of the Plugin that runs here, it tells you what the group does without it. See [Plugins and Apps](./capabilities/plugins).
 
@@ -45,7 +45,7 @@ Corrections count too, without your saying "always". When you correct a delivery
 
 The Agent that keeps a rule tells you in its reply which one it kept, and in this conversation the line of what it did reads **Keep your rule**, followed by the rule. Now and then a change meant for one task alone is kept as a rule: if a rule came out wrong or too wide, say so, and it narrows or withdraws it. No page in the app lists the rules yet; to see them, ask the main assistant, which sees them on every turn. When a rule and what you ask now disagree, what you ask now decides for that piece of work, and the Agent says so when it hands the work back.
 
-The rules go with the Space. Copying a Space copies them, so a copy of the official Space keeps what you already said; deleting a Space deletes them; exporting or sharing a Space leaves them out, because they are yours, not part of its definitions. For how they differ from the Space's memory, see [Memory and recall](./capabilities/memory#your-standing-rules).
+The rules go with the Space. Copying a Space copies them, so a copy of the official Space keeps what you already said; deleting a Space deletes them; exporting a Space or sharing a working group leaves them out, because they are yours, not part of the teams' definitions. For how they differ from the Space's memory, see [Memory and recall](./capabilities/memory#your-standing-rules).
 
 ## While the groups work
 
@@ -93,7 +93,7 @@ In a new Space where nothing was said yet, **How to start** sits above the box: 
 
 ### The sidebar
 
-At the top of the sidebar are The One and the Space you are in; click the Space's name to switch to another. Below them come:
+At the top of the sidebar is **The One**; in the developer view the Space you are in sits beside it, and clicking it switches to another. Below come:
 
 - **Conversation**: back to this conversation. The number beside it is how many things wait for you.
 - **Get started**: from your first use until you have been through it; after that only while no model is set up, or when **Reopen Get started** in the **…** menu at the top left of the window brings it back. See [Quick Start](../start/quick-start).
@@ -102,7 +102,7 @@ At the top of the sidebar are The One and the Space you are in; click the Space'
 - **Matters**: the heading says how many are open (such as **4 open**) and opens the Matters overview; under it is each open matter. **New matter: just ask**, under the list, brings you back here with the cursor in the composer; while you have closed matters, **Closed (N)** comes under it. See [Matters and boards](./matters).
 - **Runs by itself**: the schedules and triggers that start work on time or when something new arrives; it opens the **Background & triggers** page under **Settings › Runs by itself**. Beside it, quietly, is how many are waiting (such as **2 waiting**), or **Paused** while every trigger is paused. See [Triggers and running in the background](./triggers).
 - **Weekly report**: a look back at the last 7 days: what was delivered, how much passed first time, how often you were asked, what it cost and what it changed by itself. See [Weekly report](./weekly).
-- **Teams and tools**: what this Space's working groups do, which matters they work for and what they are made of, and the Plugins, apps and models every Space shares. See [Teams and tools](./capabilities).
+- **Teams and tools**: what each working group does, which matters it works for and what it is made of, where groups are added, shared and updated as a whole; and the Plugins, apps and models on this computer. While a new version can be taken, or a shared base file waits for you, it carries a quiet **Update**. See [Teams and tools](./capabilities).
 - **Apps**: only when a Plugin brings an app you can open; see [Plugins and Apps](./capabilities/plugins).
 - **Settings**: see [Settings](./settings).
 
@@ -144,7 +144,7 @@ Two seconds of the greeting on screen, with the window in front, or **Got it**, 
 - Attach images or files with the paperclip (**Add image or file**), by dropping them on the conversation or by pasting. Images are compressed to fit 5 MB; other files can be up to 10 MB.
 - **Templates** inserts a request template from your Space for you to fill in, such as **Implement a feature**, **Diagnose and fix a problem** or **Review and verify work**.
 - While the overview is not open beside the conversation, **What it can do** sits beside **Templates**: it lists the kinds of work you can hand over, a line goes into the box when you pick it, and **All groups** opens Teams and tools.
-- The button beside **Send** shows the main model and its thinking depth. Open it to change the depth, or to run the main model on a model that a slot or a saved configuration uses; **Manage models** opens the full model settings. Where the Space names a main model this computer can run, the button shows and changes the Space's main model, which cannot be changed in the read-only official Space. See [Models](./capabilities/models).
+- The button beside **Send** shows the main model and its thinking depth. Open it to change the depth, or to run the main model on a model that a slot or a saved configuration uses; **Manage models** opens the full model settings. Where the teams name a main model this computer can run, the button shows and changes the teams' main model, which cannot be changed on the read-only official teams. See [Models](./capabilities/models).
 
 Your own words show as your messages, including what you send from your phone (marked **From your phone**). The assistant's replies show in full; what it did on the way folds into one line of plain words that opens into one line per step. When it asks you something, the question is marked **Waiting for your answer**, and **Reply to this** makes what you send next the answer. A line above the first message of each day names the day: **Today** or **Yesterday** with its date, and the date alone for earlier days.
 

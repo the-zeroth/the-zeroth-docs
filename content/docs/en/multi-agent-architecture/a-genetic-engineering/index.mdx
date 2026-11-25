@@ -58,15 +58,20 @@ Both loops start from failures that recur in real work, change the smallest laye
 
 ## Heredity
 
-Genes matter because they are passed on. A Space can be copied, exported, imported and shared (`.zerospace`), and its definitions travel with it:
+Genes matter because they are passed on. In The One two units are passed on:
 
-- **Memory** travels when you choose: export includes agent memory unless you untick it, and sharing leaves it out unless you tick **Include agent memory**.
-- **Plugins** travel as references; the computer that receives the Space installs them separately.
-- **Secrets** never travel.
-- **Models** stay on each computer too: roles name a slot (planning, coding…), and each computer's slots run on its own main model, so a Space from elsewhere runs as it is; only roles that name a saved configuration or a particular connection may need pointing at a model you have.
-- **Your standing rules** travel when the Space is copied, and stay behind when it is exported or shared: they are what you asked for, not part of the gene.
+- **A whole Space** can be copied, exported and imported (`.zerospace`), and its definitions travel with it.
+- **A working group** is one whole gene: a template with its roles, prompts and Skills, carrying its own version. It can be exported as a `.zerogroup` file or shared on the site, and others add it to their own Space (see [Add, share and update working groups](../../the-one-app/capabilities/groups)). It remembers where it comes from, so when its source has a new version, whoever has it is offered that version and takes it with a click; a copy saved as one's own is a new variant, and the site says which group it is based on.
 
-The official Space is the read-only baseline genome: in it, what the main assistant and the evolution lab find stays a proposal. Copy it into a Space of your own to breed variants; a new install of The One starts in such a copy. A copy made in the app still follows official updates: files nobody changed take the new version, changed ones keep yours, and the official version waits for you to choose. See [Spaces](../../the-one-app/capabilities/definition-spaces).
+When they are passed on:
+
+- **Memory** travels when you choose: exporting a Space includes agent memory unless you untick it; a working group never carries memory.
+- **Plugins** travel as references; the computer that receives them installs them separately.
+- **Secrets** never travel; when a working group is shared, the site checks its files for text that looks like a key and refuses them if it finds any.
+- **Models** stay on each computer too: roles name a slot (planning, coding…), and each computer's slots run on its own main model. The teams and a working group can name the models they were tuned for, which run where that computer can run them, and its own models otherwise; only roles that name a saved configuration or a particular connection may need pointing at a model you have.
+- **Your standing rules** travel when a Space is copied, and stay behind when a Space is exported or a working group shared: they are what you asked for, not part of the gene.
+
+The official Space is the read-only baseline genome: in it, what the main assistant and the evolution lab find stays a proposal. Copy it into one of your own to breed variants; a new install of The One starts in such a copy. The copy still follows the official one: the shared base updates with the app, and each working group stays at the version it was taken at, offered each new official version to take with a click, so a variant you bred is never replaced behind your back. See [Spaces](../../the-one-app/capabilities/definition-spaces).
 
 ## Boundaries
 

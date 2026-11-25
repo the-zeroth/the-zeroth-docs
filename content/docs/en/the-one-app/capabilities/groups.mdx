@@ -1,0 +1,139 @@
+---
+title: Add, share and update working groups
+description: Add, export, share, save as your own, remove and update a working group as a whole; new versions are offered and change only when you choose.
+---
+
+In The One a **working group** moves as a whole: its template (Graph), with the template's roles, the prompts and Skills they use and its default request, together carry one version, such as **v2.0**. On [Teams and tools](../capabilities) you can add a working group, export it to a file, share it on the site, save a copy as your own, remove it, or take its new version when one comes.
+
+Each of these changes is one entry in the Space's change history and can be undone: ask the main assistant, for example, and it can list these changes and undo one.
+
+## What a working group holds
+
+- **The template and everything it reaches**: the roles on its nodes (with the roles they build on), the prompts those roles use, the Skills they name (each Skill's whole folder, scripts included) and the request template named after the template.
+- **What it does not hold**: the shared base every group uses, that is the built-in templates (the main assistant, the General group, the Definitions studio, the nightly review and the Self-improvement lab), the prompts roles share, and Skills no group names. These follow the app (see [Groups are released apart from the app](#groups-are-released-apart-from-the-app)). Model connections, keys and memory are not in it either; they stay on each computer.
+- **What it still needs from outside**: other working groups, Plugins, external tools (MCP), the models it was tuned for (see [Models](./models#models-a-working-group-names)), and for some, the oldest version of the app it runs on. You see all of this before a group is added.
+
+## Adding a working group
+
+On **Teams and tools**, **Add a working group** sits to the right of the working groups' heading (not on the read-only official teams). Its window offers two ways:
+
+- **Official groups**: the official working groups this Space does not have, listed only when there are some. Each shows its name, an **Official** mark, its version and a line on what it does; **Add** adds it with no review. The **Official** mark says whether it is **The official version that comes with the app** or **A newer version from the site; its official signature was checked**: a version on the site whose signature does not check out is never listed. A group it needs that is not here is added with it, and the row names it, such as **Also adds: Image studio** (the Film studio uses the Image studio and the Video studio). When the site cannot be reached, a quiet line under the heading says **The site cannot be reached right now; these are the versions that come with the app.**
+- **Add from a file**: a working group someone exported is a `.zerogroup` file. Use **Choose a file…**, look at its review, then decide. Beside it, **Find working groups others share on the site** opens the site's list of working groups in your browser (see [Adding from the site](#adding-from-the-site)).
+
+{/* screenshot pending: ![Add a working group: the official groups, one per row with the Official mark and version, one row saying Also adds; below, Add from a file and the link to the groups others share on the site](/docs-assets/images/0.5/en/groups-add.png) */}
+
+Once a group is added, the main assistant can hand work to it, and a notice says **Added** with its name. When it cannot be added, the reason shows in place.
+
+### The review before adding
+
+Once you choose a file, the window shows, from the top:
+
+- The title **Add** and the group's name, or **Replace** and its name when the same group is already here. Under it, the version and the number of roles and Skills, such as v1.2 · Roles: 3 · Skills: 1, with an **Official** mark before them when the official signature checks out on this computer.
+- When the file says where it comes from, a quiet line such as **Taken from the official Research group v3.0**, **Taken from @alice’s “Brand copy studio”, version 4**, or, for a group someone saved as their own, **Derived from** the group it was copied from. This is only what the file says: the **Official** mark goes by the signature alone.
+- Its description, the text the main assistant reads when it hands out work.
+- When it would replace a group, which version is here and whether you changed it, such as **v1.1 is here now, with your changes.**, then **Replacing it takes your changes away; you can undo that later in the change history.** When the content is exactly what is here, it says **This version is already here, with the same content.** and the button is off.
+- **Tuned for**, only when the group names models of its own: one line per model, saying whether this computer runs it, and if not, which of the teams’ models or of this computer’s runs instead.
+- **Still needs**, listing only what is missing: a Plugin this computer has not installed, with **See it in the Extension Center**; a working group that is not here, with **Add** when it is an official one. None of this stops the add: the group comes in, and what uses the missing parts waits until you add them.
+- **Brings files that can run (N)**: it says **Roles run these files as they work. Only add working groups from people you trust.** and **Show the files** opens the list.
+- **Cannot be added**: one sentence per reason, and the button is off. For example, some of its files differ from files here (it names the files and the groups using them), roles share a name with roles here, external tools it uses are not here, the file's contents do not match its own list, or the group needs a newer app.
+
+{/* screenshot pending: ![The review of a working group's file: version, roles and Skills, whose version it was taken from, the Plugin it still needs, and the files that can run](/docs-assets/images/0.5/en/groups-review.png) */}
+
+Only **Add** (or **Replace**) writes anything; **Cancel** leaves everything as it was, and **Back** returns to the list. An add touches that one group: when it would change another group here or clash with files here, nothing is added, and nothing is renamed or overwritten.
+
+### Adding from the site
+
+The site's list of [shared working groups](https://the-zeroth.com/en/groups) shows the groups people share publicly: search them, sort them by **Newest** or **Most downloaded**, or choose **Official** for the ones the official publisher signed. Each group's page shows **What it holds** (roles and Skills), **What it needs** (other working groups, Plugins, external tools and models), its **Version history** and who shared it; when it was made from another group, a line under its title says what it is based on, such as **Based on the official “Research group”, v3.0**.
+
+Choose **Open in The One** on that page. The One comes to the front and says it is downloading the group from the site, then opens **Add a working group** at the review of that file. The review is titled with the group's title on the site, and the line under it says who shared which version, such as **From the site: shared by alice, version 4.** From there it works like adding from a file. You can also choose **Download the file** on the site and add it from the file.
+
+- The downloaded file must have the size and checksum the site recorded, or it is not used: the window says **The downloaded file did not pass the checks (its size or checksum was wrong), so it was not used.** It also says so when the site does not have the group (deleted, made visible to its owner only, or an incomplete link) or cannot be reached.
+- Official groups carry the official signature. Only when it checks out against keys this computer already trusts does the review show the **Official** mark; the group then counts as official and is offered official new versions. One that does not check out is added like anyone's share.
+- Signed in to your The Zeroth account, you can open your own shares this way too, including those only you can see.
+- While you are on the read-only official teams nothing can be added: the window says to make a copy in Teams and tools first, then open the link from the site again.
+
+## The More menu on a card
+
+Each working group's card has a **⋯** (More) menu at its top right:
+
+- **Share…**: share it on the site; see [Sharing on the site](#sharing-on-the-site). While you are signed out, the item says **Sign in to your The Zeroth account to share**.
+- **Export to a file…**: saves a `<group ID>-<version>.zerogroup` file to give to someone, or to add from a file on another computer. The file also says where the group comes from (see [Where a group comes from travels with it](#where-a-group-comes-from-travels-with-it)).
+- **Save as my own working group…**: see [Save as my own working group](#save-as-my-own-working-group).
+- **Remove…**: see [Removing a group](#removing-a-group).
+
+On the read-only official teams the menu has neither of the last two. The General group and the other built-in templates are not working groups that move as a whole, so their cards have no such menu. In the developer view, while another Space can be changed, the menu also has **Copy to another Space…**: pick a Space, look at the group's review there, then add or replace it there.
+
+### Removing a group
+
+**Remove…** asks once. The window, titled **Remove** and the group's name, says that its roles go with it, together with the Skills and prompts only it uses, and that what other groups use stays. When the group is working for open matters it names them first; what is running is not stopped. When other groups need it (the Film studio needs the Image studio, for example), the window names them, and you remove those first.
+
+An official group you removed stays among the **Official groups** in **Add a working group**, and adding it back brings the newest official version.
+
+### Save as my own working group
+
+When you want to change a group your own way and still keep the original, which goes on getting its updates, use **Save as my own working group…**. In its window:
+
+- **Name** is filled in, such as **My Research group**, and **ID** is the original ID with `_mine` added, such as `deep_research_mine`, in lowercase letters, digits and underscores only;
+- a line says **The copy is yours: the original stays and keeps getting its updates; the copy gets none.**
+
+Choose **Save copy**. The copy sits beside the original, its card shows the name you gave it, and its version starts at v1.0. Its roles, Skills and prompts are copied under new names (such as `deep-research-orchestrator-mine`), with every reference between them changed to match, so the two groups do not affect each other. The copy is your own group: it gets none of the original's new versions, and later changes to the original are not merged into it. When you share it, the site says which group it is based on.
+
+## Sharing on the site
+
+**Share…** in a card's menu puts the working group on the site, where others can add it to their own The One. Sharing uses the The Zeroth account you are signed in to in The One (**Settings › General** shows which). Before your first share you also pick a username on the site, which the link to every share carries; without one, the window offers **Set a username on the site**.
+
+For a first share you fill in:
+
+- **Title**, filled in with the group's name in the app;
+- **Who can see it**: **Only you** (first, and chosen: only you see it, signed in on the site, so you can look at it first), **Anyone with the link** (not listed on the site; anyone with the link can open and add it) or **Public** (listed among the working groups on the site, for anyone to find and add);
+- **Tags, separated by commas, optional**.
+
+The window says what goes up: its roles, Skills, prompts and Graph; model connections, keys and memory do not. The site checks the files for text that looks like a key or a private key and refuses them if it finds any, naming the files; a shared working group is 16 MB at most. When the group came from an official group or someone's share, or is a copy someone saved as their own, the window also says what the site will show it is based on, such as **The site will say it is based on the official Research group v3.0.**
+
+After **Share**, the window gives the link (**Open in browser**, **Copy link**) and the next step for who can see it. When you choose **Share…** again for the same group, the window first says it is shared already, with its version and who can see it, and offers **Share a new version** (puts up the group as it is here now; the link stays the same) and **Save settings only** (changes only the title, who can see it or the tags, without uploading the file).
+
+### Managing shares in the console
+
+The **Sharing** page of the console on the website lists the working groups you share. There you set your public username, change a share's title, description, who can see it and tags, **Publish a new version** (upload a newly exported file of the same group), **Take down** and **Relist** a share, or **Delete** it (its page, all its versions and files go, and links to it stop working). You can also share a group there without the app, by uploading its `.zerogroup` file.
+
+## New versions
+
+A working group never changes version by itself. When it has a new version, The One offers it, and it changes only after you look at it and choose to take it.
+
+- **Which groups are offered new versions**: those taken from the official ones, such as the groups in **My Space** on a new install, official groups added with **Add a working group**, and groups from a site link whose official signature checked out; and those taken from someone's share on the site, as long as the share is public or visible to anyone with the link. A group taken from a share of your own that only you can see is offered its new versions while you are signed in, and the offer says **From your own share, which only you can see**; signed out, nothing is offered. Your own groups and copies you saved as your own are offered nothing.
+- **On the card**: a quiet link after the version, **v1.7 available**. When a share has a newer version but the group's own version stayed the same, it says **Newer version available**; when the version needs a newer app, **v1.7 needs a newer app**. It leads to the **New versions** section of the same page.
+- **The New versions section**, under the working groups: one card per offer, titled with the group's name, saying **Yours v1.6 → official v1.7** and where it comes from: **Comes with the app** or **From the site**. One from a share says **Yours v2.0 → v2.1** with **From @alice’s share**, or, when the group's own version stayed the same, which share versions it goes between. When you changed the group, a line adds **You changed this working group: the update replaces the files you changed (2); your version stays in the change history.** Its buttons are **Update** and **Skip this version**.
+- **Update** opens a review first, titled **Update** with the group's name and the new version, with a line saying whether it is the official version that comes with the app, the official version on the site with its signature checked on this computer, or a share's version checked against the size and checksum the site recorded (your own share that only you can see is downloaded with your account). Below it is the review of an add, plus which version it goes from and to, the files you changed that it replaces, and the files other groups use that change with it (each list folded). Nothing changes until you choose **Update**; then a notice says the group is now the new version.
+- **Skip this version** asks nothing: that version is not offered again, and newer ones still are.
+- **A newer app**: a version can say the oldest app it runs on. What is offered is the newest version this app can take; when an even newer version needs a newer app, the offer's card in **New versions** adds a quiet line, such as **v1.8 needs the app updated to 0.5.7 first.** When no version this app can take is newer than yours, the newest is offered all the same: the card says **Update the app to 0.5.7 first to take v1.7.** and offers only **Skip this version**.
+- Offers are read when you open Teams and tools, when the app starts and when its window comes to the front, the site's part at most every five minutes; never on a timer. While a new version can be taken (official, a share's or your own share's; one that needs a newer app does not count), or a file of the shared base waits for you, **Teams and tools** in the sidebar carries a quiet **Update** that leads to the **New versions** section.
+- Undoing an update takes the group back to its earlier version, and the offer comes back.
+
+{/* screenshot pending: ![The New versions section of Teams and tools: an official version that comes with the app, a version from the site for a group you changed, and a share's newer version, each with Update and Skip this version](/docs-assets/images/0.5/en/groups-new-versions.png) */}
+
+### Groups are released apart from the app
+
+Official working groups do not wait for a new app to be updated: a new version can be published on its own to the official catalog on the site, each version signed by the official publisher, and the app offers it only once the signature checks out. A group's new version that comes with an app update is only offered too (**Comes with the app**); it never changes by itself.
+
+Only the shared base follows the app: the built-in templates, the prompts roles share, and Skills no group names. In a copy that follows the official one, such as **My Space**, those files take the new version by themselves after an app update unless you changed them; for the ones you or your Agents changed, the official version waits in the **New versions** section, which starts with **The files below are outside any working group and you changed them; the official version waits for you to choose.** Each file has a card with **See what differs**, **Use the official one** and **Keep mine**.
+
+### Restoring the official version
+
+In a copy that follows the official one, the groups you changed that have no newer version to take are listed under **Working groups you changed** in the **New versions** section: each says how many files differ from the official version, followed by **Restore the official version**. It asks once, then puts the group's files back to the version it was taken at; your version stays in the change history. A group taken with the app's version needs the app to still carry that version. One taken from the official catalog on the site or from someone's share is fetched again and checked first, and when that version can no longer be fetched (taken down, deleted or unreachable), the app says so. When a newer version can be taken, use **Update** instead.
+
+## Where a group comes from travels with it
+
+Each working group remembers where it comes from: which official version, or which version of whose share; a copy someone saved as their own remembers the group it was derived from. This travels with the group: an exported file carries it, a copy of a Space copies it, and an exported Space file carries it too. So a group added in another Space or on another computer is still offered its new versions.
+
+It only says where to look for new versions: a new version is always fetched from there and checked there (an official one by its signature, a share's by the size and checksum the site recorded), and the **Official** mark goes by the signature alone.
+
+## The main assistant adds official groups too
+
+When no working group here fits the work, the main assistant looks among the official groups first (the ones that come with the app, and those on the site whose signature checks out), adds the one that fits, tells you in a line what it added and why, then adds the groups and Plugins it needs. The add is in the change history as the assistant's change and can be undone. The main assistant can tell you when an official group has a new version, but it never updates one for you: only your choice does. A group someone else shares can only be added by you, from its link or its file.
+
+## Related pages
+
+- [Teams and tools](../capabilities): where the working-group cards are, and what the groups are made of.
+- [Working-group templates](./working-group-templates): building a group's template in the Graph editor.
+- [Spaces](./definition-spaces): Spaces, the official Space and the copies that follow it.
+- [Models](./models): the models the teams name, and the models a working group names.
