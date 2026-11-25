@@ -1,9 +1,9 @@
 ---
 title: Add, share and update working groups
-description: Add, export, share, save as your own, remove and update a working group as a whole; new versions are offered and change only when you choose.
+description: Add, export, share, save as your own, restore, remove and update a working group as a whole; new versions are offered and change only when you choose.
 ---
 
-In The One a **working group** moves as a whole: its template (Graph), with the template's roles, the prompts and Skills they use and its default request, together carry one version, such as **v2.0**. On [Teams and tools](../capabilities) you can add a working group, export it to a file, share it on the site, save a copy as your own, remove it, or take its new version when one comes.
+In The One a **working group** moves as a whole: its template (Graph), with the template's roles, the prompts and Skills they use and its default request, together carry one version, such as **v2.0**. On [Teams and tools](../capabilities) you can add a working group, export it to a file, share it on the site, save a copy as your own, put a changed group back to the version it was taken at, remove it, or take its new version when one comes.
 
 Each of these changes is one entry in the Space's change history and can be undone: ask the main assistant, for example, and it can list these changes and undo one.
 
@@ -59,9 +59,10 @@ Each working group's card has a **⋯** (More) menu at its top right:
 - **Share…**: share it on the site; see [Sharing on the site](#sharing-on-the-site). While you are signed out, the item says **Sign in to your The Zeroth account to share**.
 - **Export to a file…**: saves a `<group ID>-<version>.zerogroup` file to give to someone, or to add from a file on another computer. The file also says where the group comes from (see [Where a group comes from travels with it](#where-a-group-comes-from-travels-with-it)).
 - **Save as my own working group…**: see [Save as my own working group](#save-as-my-own-working-group).
+- **Restore v1.6…**: only on a group you changed that remembers where it comes from; it puts the group back to the version it was taken at (**Restore version 4 of the share…** for a group from a share). See [Restoring the version it was taken at](#restoring-the-version-it-was-taken-at).
 - **Remove…**: see [Removing a group](#removing-a-group).
 
-On the read-only official teams the menu has neither of the last two. The General group and the other built-in templates are not working groups that move as a whole, so their cards have no such menu. In the developer view, while another Space can be changed, the menu also has **Copy to another Space…**: pick a Space, look at the group's review there, then add or replace it there.
+On the read-only official teams the menu has no saving as your own, restoring or removing. The General group and the other built-in templates are not working groups that move as a whole, so their cards have no such menu. In the developer view, while another Space can be changed, the menu also has **Copy to another Space…**: pick a Space, look at the group's review there, then add or replace it there.
 
 ### Removing a group
 
@@ -77,6 +78,18 @@ When you want to change a group your own way and still keep the original, which 
 - a line says **The copy is yours: the original stays and keeps getting its updates; the copy gets none.**
 
 Choose **Save copy**. The copy sits beside the original, its card shows the name you gave it, and its version starts at v1.0. Its roles, Skills and prompts are copied under new names (such as `deep-research-orchestrator-mine`), with every reference between them changed to match, so the two groups do not affect each other. The copy is your own group: it gets none of the original's new versions, and later changes to the original are not merged into it. When you share it, the site says which group it is based on.
+
+### Restoring the version it was taken at
+
+When you changed a working group and want it back as it was when it was taken, choose **Restore v1.6…** in its card's menu (**Restore version 4 of the share…** for a group taken from a share). Only a group you changed that remembers where it comes from (which official version, or which version of whose share) has the item, and such a card says **My changed version**, in any Space that can be changed.
+
+What comes back is that very version: the app fetches it again from where it came and puts it back only when it is exactly the files the group was taken with. A version that came with the app needs the app to still carry it; a version from the official catalog on the site has its official signature checked; a version of someone's share is checked against the size and checksum the site recorded; and a share of your own that only you can see is fetched only in the desktop app, while you are signed in.
+
+The window is titled **Restore Research group to v1.6** (**Restore Research group to version 4 of the share** for a share), with a line on where the version comes from, such as **The version that comes with the app, exactly as the group was taken.** Below is that version's review: **v1.6 comes back as it was; the change history can undo it**, then **The files you changed go back to this version’s (2)** with the files folded, the files other groups use that go back with it, and what the group still needs. Nothing changes until you choose **Restore**, and **Cancel** leaves everything as it was; once it is done, a notice says **Research group is back to v1.6**.
+
+When the version cannot be fetched now, a second line under the menu item says why, such as **The app no longer has this version**, **The site no longer has this version: taken down or deleted**, **The site cannot be reached now; try again in a moment** or **This is your own share: sign in to your The Zeroth account first**. The window says the same and fetches nothing, with **Check again** when the site could not be reached.
+
+The restore is one entry in the Space's change history and can be undone: your changes come back, and so does the item. It only goes back to the version the group was taken at; to take a newer one, use **Update** in [New versions](#new-versions).
 
 ## Sharing on the site
 
@@ -100,7 +113,7 @@ The **Sharing** page of the console on the website lists the working groups you 
 
 A working group never changes version by itself. When it has a new version, The One offers it, and it changes only after you look at it and choose to take it.
 
-- **Which groups are offered new versions**: those taken from the official ones, such as the groups in **My Space** on a new install, official groups added with **Add a working group**, and groups from a site link whose official signature checked out; and those taken from someone's share on the site, as long as the share is public or visible to anyone with the link. A group taken from a share of your own that only you can see is offered its new versions while you are signed in, and the offer says **From your own share, which only you can see**; signed out, nothing is offered. Your own groups and copies you saved as your own are offered nothing.
+- **Which groups are offered new versions**: those taken from the official ones, such as the groups in **My Space** on a new install, official groups added with **Add a working group**, and groups from a site link whose official signature checked out; and those taken from someone's share on the site, as long as the share is public or visible to anyone with the link. A group taken from a share of your own that only you can see is offered its new versions in the desktop app while you are signed in, and the offer says **From your own share, which only you can see**; signed out, nothing is offered. Your own groups and copies you saved as your own are offered nothing.
 - **On the card**: a quiet link after the version, **v1.7 available**. When a share has a newer version but the group's own version stayed the same, it says **Newer version available**; when the version needs a newer app, **v1.7 needs a newer app**. It leads to the **New versions** section of the same page.
 - **The New versions section**, under the working groups: one card per offer, titled with the group's name, saying **Yours v1.6 → official v1.7** and where it comes from: **Comes with the app** or **From the site**. One from a share says **Yours v2.0 → v2.1** with **From @alice’s share**, or, when the group's own version stayed the same, which share versions it goes between. When you changed the group, a line adds **You changed this working group: the update replaces the files you changed (2); your version stays in the change history.** Its buttons are **Update** and **Skip this version**.
 - **Update** opens a review first, titled **Update** with the group's name and the new version, with a line saying whether it is the official version that comes with the app, the official version on the site with its signature checked on this computer, or a share's version checked against the size and checksum the site recorded (your own share that only you can see is downloaded with your account). Below it is the review of an add, plus which version it goes from and to, the files you changed that it replaces, and the files other groups use that change with it (each list folded). Nothing changes until you choose **Update**; then a notice says the group is now the new version.
@@ -108,6 +121,7 @@ A working group never changes version by itself. When it has a new version, The 
 - **A newer app**: a version can say the oldest app it runs on. What is offered is the newest version this app can take; when an even newer version needs a newer app, the offer's card in **New versions** adds a quiet line, such as **v1.8 needs the app updated to 0.5.7 first.** When no version this app can take is newer than yours, the newest is offered all the same: the card says **Update the app to 0.5.7 first to take v1.7.** and offers only **Skip this version**.
 - Offers are read when you open Teams and tools, when the app starts and when its window comes to the front, the site's part at most every five minutes; never on a timer. While a new version can be taken (official, a share's or your own share's; one that needs a newer app does not count), or a file of the shared base waits for you, **Teams and tools** in the sidebar carries a quiet **Update** that leads to the **New versions** section.
 - Undoing an update takes the group back to its earlier version, and the offer comes back.
+- To put a changed group back to the version it was taken at, you need no new version: use **Restore v1.6…** in its card's menu; see [Restoring the version it was taken at](#restoring-the-version-it-was-taken-at).
 
 {/* screenshot pending: ![The New versions section of Teams and tools: an official version that comes with the app, a version from the site for a group you changed, and a share's newer version, each with Update and Skip this version](/docs-assets/images/0.5/en/groups-new-versions.png) */}
 
@@ -116,10 +130,6 @@ A working group never changes version by itself. When it has a new version, The 
 Official working groups do not wait for a new app to be updated: a new version can be published on its own to the official catalog on the site, each version signed by the official publisher, and the app offers it only once the signature checks out. A group's new version that comes with an app update is only offered too (**Comes with the app**); it never changes by itself.
 
 Only the shared base follows the app: the built-in templates, the prompts roles share, and Skills no group names. In a copy that follows the official one, such as **My Space**, those files take the new version by themselves after an app update unless you changed them; for the ones you or your Agents changed, the official version waits in the **New versions** section, which starts with **The files below are outside any working group and you changed them; the official version waits for you to choose.** Each file has a card with **See what differs**, **Use the official one** and **Keep mine**.
-
-### Restoring the official version
-
-In a copy that follows the official one, the groups you changed that have no newer version to take are listed under **Working groups you changed** in the **New versions** section: each says how many files differ from the official version, followed by **Restore the official version**. It asks once, then puts the group's files back to the version it was taken at; your version stays in the change history. A group taken with the app's version needs the app to still carry that version. One taken from the official catalog on the site or from someone's share is fetched again and checked first, and when that version can no longer be fetched (taken down, deleted or unreachable), the app says so. When a newer version can be taken, use **Update** instead.
 
 ## Where a group comes from travels with it
 

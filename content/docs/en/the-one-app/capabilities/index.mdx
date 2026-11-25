@@ -24,11 +24,11 @@ The block starts with a line saying what changing them does:
 First come the working groups, one card for each. A card shows:
 
 - the group's name and what it does in a line. The groups that come with the app have plain names, such as **Software team**; other groups show the name they give themselves (a copy you saved as your own shows the name you gave it), or their template's ID when they give none;
-- how many roles it has and its version, such as **Roles: 1 · v7.0**. In a copy that follows the official one, a group you changed also says **My changed version**;
+- how many roles it has and its version, such as **Roles: 1 · v7.0**. A group taken from an official version or someone's share that you changed since also says **My changed version**;
 - when a new version is offered, a quiet link after it, such as **v1.7 available**, which leads to [New versions](#new-versions) below;
 - the open matters it works for, such as **Working for 2:** followed by their titles, each opening its board;
 - **See what it can do**, which opens its template in the template editor (see [Working-group templates](./working-group-templates));
-- the **⋯** (More) menu at its top right, with **Share…**, **Export to a file…**, **Save as my own working group…** and **Remove…**: see [Add, share and update working groups](./groups#the-more-menu-on-a-card).
+- the **⋯** (More) menu at its top right, with **Share…**, **Export to a file…**, **Save as my own working group…** and **Remove…**, and **Restore v1.6…** on a group you changed: see [Add, share and update working groups](./groups#the-more-menu-on-a-card).
 
 Beside the heading is how many groups there are, such as **14, those at work first**, or **14, none at work now** while none is working. The groups at work come first, the one working for the most matters first; then the groups that come with the app in a fixed order, broad work first; your own come last. Six cards show at first, and **See all** (such as **See all 14**) shows the rest.
 
@@ -38,7 +38,7 @@ The General group comes with every Space and takes most of the work, so it is al
 
 ### New versions
 
-When a working group is offered a new version, or, in a copy that follows the official one, a shared base file waits for you or a changed group can be restored, a **New versions** section appears under the working groups: one card per new version, with **Update** and **Skip this version**; one card per waiting file; and **Working groups you changed**, each with **Restore the official version**. Working groups never change version by themselves; see [New versions](./groups#new-versions).
+When a working group is offered a new version, or, in a copy that follows the official one, a shared base file waits for you, a **New versions** section appears under the working groups: one card per new version, with **Update** and **Skip this version**, and one card per waiting file. Working groups never change version by themselves; see [New versions](./groups#new-versions). To put a changed group back to the version it was taken at, use Restore in its card's menu; see [Restoring the version it was taken at](./groups#restoring-the-version-it-was-taken-at).
 
 ### What they are made of
 
@@ -96,7 +96,7 @@ Every Space comes with five built-in templates: the **Main assistant**, the **Ge
 
 ## Who changes them
 
-- **You**, in each place's editor, or as a whole from a working group's More menu (export, save as your own, remove) and in **New versions** (update). The editors of templates, roles, prompts, Skills and external tools have **Source**, which shows the definition's file as it is saved, read-only, with its path.
+- **You**, in each place's editor, or as a whole from a working group's More menu (export, save as your own, restore, remove) and in **New versions** (update). The editors of templates, roles, prompts, Skills and external tools have **Source**, which shows the definition's file as it is saved, read-only, with its path.
 - **The main assistant**, when you ask it to. It writes new definitions and changes existing ones itself, or gives the authoring to the Definitions studio (`atlas`). When no working group here fits a piece of work, it first looks among the official groups and adds one that fits; when none does and the work will come back, it has a new template written; when a lesson is worth reusing, it and other Agents with the authoring tools write it as a Skill.
 - **The Director bar** at the bottom of the Atlas canvas, which writes and changes working-group templates, roles, prompts, Skills, external tools (MCP) and Plugins in front of you (see [Atlas](./atlas)).
 - **The evolution lab**, when you ask the Space to get better at its own work. It changes the smallest layer that failed: memory, a Skill, a role, a template or code.
@@ -104,7 +104,7 @@ Every Space comes with five built-in templates: the **Main assistant**, the **Ge
 
 The last two are explained in [Evolution: the lab and the nightly review](../evolution).
 
-No Agent waits for approval before it changes a definition. Instead, every change an Agent makes is recorded in **Settings › Data and undo › Action log**, where you can undo it. See [Action log, undo and stopping](../action-log). Adding, replacing, updating, saving and removing a working group as a whole is also one entry each in the Space's change history, and can be undone.
+No Agent waits for approval before it changes a definition. Instead, every change an Agent makes is recorded in **Settings › Data and undo › Action log**, where you can undo it. See [Action log, undo and stopping](../action-log). Adding, replacing, updating, saving, restoring and removing a working group as a whole is also one entry each in the Space's change history, and can be undone.
 
 ## What you can change in the official Space
 
@@ -113,7 +113,7 @@ The official Space is read-only. While you use it (**Official** in the Space men
 | What | In the official Space |
 | --- | --- |
 | Models | You can change this computer's main model and slots: they are saved on this computer, outside every Space. The models the official teams name (GPT-6.2 Sol) can only be looked at: where this computer can run them, they run; to change them, make a copy first. |
-| Working groups | They cannot be added, removed, saved as your own or updated, nor added from a site link; you can export them to a file and share them on the site. |
+| Working groups | They cannot be added, removed, saved as your own, restored or updated, nor added from a site link; you can export them to a file and share them on the site. |
 | Working-group templates | You can open them, validate them, **Export** them and run one with **Start a task**; changing, creating, deleting or importing templates needs a copy, which **Duplicate to edit** in the editor's notice makes. |
 | Roles, prompts and Skills | Their editors are read-only, with a notice at the top that starts **These are the official ones, and read-only** and offers **Duplicate to edit**; Skills cannot be imported either. |
 | External tools (MCP) | Read-only: adding or changing a server needs a copy first. |
