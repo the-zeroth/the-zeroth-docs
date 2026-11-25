@@ -1,0 +1,54 @@
+---
+title: The One 0.5.5 Release Notes
+description: 0.5.5 makes the working group the unit you add, share and update, with official groups on a signed catalog and new versions taken only when you choose.
+---
+
+These notes cover The One 0.5.5 on macOS and Windows. It follows 0.5.4. There is no Linux server release this time; the [server](../linux-server) stays at 0.5.2.
+
+## Working groups as a whole
+
+- A working group, a template with its roles, prompts and Skills, now has a version and moves as a whole. Each card on **Teams and tools** shows its version, such as **Roles: 3 · v2.0**; in a copy that follows the official one, a group you changed also says **My changed version**. See [Add, share and update working groups](../../the-one-app/capabilities/groups).
+- **Add a working group**, at the right of the working groups' heading, adds an official group this Space lacks at once (marked **Official**, with the groups it needs), or a `.zerogroup` file after a review: what it brings, what it still needs (Plugins, other groups), the models it was tuned for, the files that can run, and anything that stops it. An add touches that one group, and nothing is renamed or overwritten.
+- The **⋯** menu at the top right of a card has **Share…**, **Export to a file…**, **Save as my own working group…** (a copy under new names beside the original, which keeps its updates while the copy gets none) and **Remove…** (with the roles, Skills and prompts only it uses; not while another group needs it). In the developer view it also has **Copy to another Space…**.
+- Every add, replacement, update, saved copy and removal is one entry in the Space's change history and can be undone.
+
+## Sharing on the site
+
+- **Share…** puts a working group on the site under your account, for **Only you** (first, and chosen), **Anyone with the link** or **Public**. Model connections, keys and memory never go up, and the site refuses files with text that looks like a key. Sharing the same group again offers **Share a new version** or **Save settings only**, and the **Sharing** page of the console on the website manages your shares.
+- **Open in The One** on a group's page on the [site](https://the-zeroth.com/en/groups) downloads that version, checks its size and checksum, and opens **Add a working group** at its review. A group based on another one says so on its page.
+- Sharing whole Spaces is gone: **Share to platform** and **Browse sharing platform** are removed from the Spaces page. Space files still export and import, and an exported Space file now carries the models the teams name and where each working group comes from.
+
+## New versions, released apart from the app
+
+- Working groups never change version by themselves. A newer official version, with an app update or on the official catalog on the site, or a newer version of the share a group came from, is offered: the card says **v1.7 available**, and the **New versions** section of Teams and tools offers **Update**, after a review of what changes and which of your changes it replaces, or **Skip this version**. Undoing an update brings the earlier version and the offer back.
+- Official groups can be released on their own, on the official catalog on the site, each version signed by the official publisher. The app marks a group **Official**, lists it and offers it only when its signature checks out against keys this computer already trusts.
+- The shared base (the built-in templates, the prompts roles share, and Skills no group names) still follows the app, and the files of it you changed wait in **New versions** with **Use the official one** and **Keep mine**.
+- After the upgrade, a copy that follows the official Space keeps its working groups at the versions it had; the groups this release brings new versions of are offered them as **Comes with the app**: the Software team 7.1, the Design studio 2.1, the Storefront studio 1.1, the Video studio 3.2 and the Film studio 2.5.
+- A group version can name the oldest app it runs on. This app offers the newest version it can run, says when an even newer one needs a newer app, and never takes one it cannot run.
+- Where a group comes from travels with it: in its exported file, in a copy of the Space and in an exported Space file. Groups added elsewhere, imported Spaces and copies of copies keep being offered new versions.
+- A group taken from a share of your own that only you can see is offered its new versions while you are signed in.
+- **Restore the official version** puts a changed group back to the version it was taken at, also when that version came from the official catalog or a share: it is fetched again and checked first.
+- While a new version can be taken (official, a share's or your own share's), or a shared base file waits, **Teams and tools** in the sidebar carries a quiet **Update** that leads to **New versions**.
+- The Film studio declares the Image studio and the Video studio it uses, so adding it adds them, and they cannot be removed while it is here.
+
+## The main assistant adds official groups
+
+- When no working group here fits a piece of work, the main assistant looks among the official groups (the ones that come with the app, and those on the site whose signature checks out), adds one that fits, tells you in a line which and why, and adds the groups and Plugins it needs. It can tell you when an official group has a new version, but only you update a group. See [The main assistant](../../the-one-app/main-assistant).
+
+## Models
+
+- **Settings › Models and sign-in › Models** starts with **Models the teams name** (until now **This Space’s models**), with **Follows the teams’ main model**, **Choose models for the teams** and **Stop naming models for the teams and use this computer’s**. See [Models](../../the-one-app/capabilities/models).
+- A working group can name the models it was tuned for. Its Agents run on them where this computer serves them, otherwise on the models the teams name, otherwise on this computer's; an Agent that moves off its group's model gets a runtime notice in its conversation, and the review before adding a group says whether this computer runs its models.
+- When a connection cannot run the teams' model on this computer (no answer, its key refused, out of credit, or no such model), the Agent's next turn moves to the next connection that serves it, or to this computer's model, and tries the connection again after 30 minutes or when the connections change. Rate limits and passing provider errors move nothing.
+- While the teams name no main model, **Follows the teams’ main model** is greyed out for a slot and its editor starts on **Use another model**; a depth the main assistant sets for such a slot goes to this computer's slot, and it says so.
+- Wherever the app says which model runs (the **Models** place on Teams and tools, the role editor, the model pickers), it shows the teams' model where that is what runs, and the banner asking for a main model stays away when the teams' main model runs here.
+
+## One Space for everyday work
+
+- The sidebar shows the wordmark alone, and Teams and tools has two blocks, **Teams** and **Tools on this computer**. Spaces stay, for keeping some work apart or trying things out: the quiet Space menu at the right of the Teams and tools header, such as **Space: My Space**, switches Spaces, makes a **New Space…** and opens **Manage Spaces…**, the Spaces page under Teams and tools. The developer view keeps the switcher at the top of the sidebar. See [Spaces](../../the-one-app/capabilities/definition-spaces).
+- Pages read in the everyday view speak of the teams instead of a Space. Get started's steps are **Check the models the teams name** and, only while you use the official teams, **Your own copy** with **Make a copy and use it**. The Plugins page's badges are **Used by a role** and **Not used by any role**, its connections dialog shows **Connection in use**, and a component's scope reads **With the teams**. The Browser page's button is **Clear the browser**. The row above the editors' tabs says **Official, read-only** on the official teams and names the Space only in the developer view. The weekly report's spend line says it is this computer's total.
+- The Extension Center lists only Plugins outside the developer view, under **Tools, connections and apps for the working groups.**
+
+## Teams
+
+- The Design studio, and the Software team, the Storefront studio and the Video studio where they do front-end work: for original or redesigned public and brand pages whose look is not set, the team first renders three clearly different directions as real frames, asks you which one to build, and builds the one you choose. Without assets of yours, the central visuals are rendered with code first (a live three.js scene, or an offline Blender render). See [Working-group templates](../../the-one-app/capabilities/working-group-templates).
