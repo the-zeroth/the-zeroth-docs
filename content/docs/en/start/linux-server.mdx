@@ -112,9 +112,13 @@ Write the model id the way the connection's service takes it. For OpenAI (includ
 
 The main model runs on the connection that `--connection` (or `THE_ONE_CONNECTION`) names, or else the one `connection` names in `settings.json`. When neither does, the server uses the credentials file's `default`, or else picks one by the model id's prefix or by their order; with several connections, name the one to use with `connection` or `default`. A slot with a model of its own and no connection runs on the provider its model id's prefix names, when that provider has a connection, and otherwise on the main model's connection.
 
+### Models the official Space names
+
+The official Space the server uses names the models its teams run on (see [Models](../the-one-app/capabilities/models#the-official-space-and-its-copies)): the main model `openai/gpt-6.3-astra`, with the five slots following it at the depths they ship with, and `openai/gpt-6.2-sol` for the main model and all five slots of the Customer service group, `customer_service`, and the Design studio, `frontend_design_studio`. These models run where a connection on the server serves them, an OpenAI or OpenRouter key in the environment included; the main model and slots in `settings.json` run only where they cannot (those two groups first fall back to the official Space's models). When `start`, `serve` or `run` is given `--model`, `--effort` or `--connection` (or the matching variables), that run ignores the models the official Space and the groups name: see [For one run only](#for-one-run-only). `status` and `start` say which main model actually runs.
+
 ### For one run only
 
-`--model`, `--effort` and `--connection` on `start`, `serve` and `run` (or the variables `THE_ONE_MODEL`, `THE_ONE_EFFORT` and `THE_ONE_CONNECTION`) apply to that run alone, over `settings.json`; a flag beats a variable.
+`--model`, `--effort` and `--connection` on `start`, `serve` and `run` (or the variables `THE_ONE_MODEL`, `THE_ONE_EFFORT` and `THE_ONE_CONNECTION`) apply to that run alone, over the models the official Space names and `settings.json`; a flag beats a variable.
 
 - `--model` is the run's main model, and the slots that follow the main model follow it; the main model's written depth still applies. Without `--connection`, the connection written in `settings.json` still applies, unless the model id's prefix names another provider that has a connection: with an Anthropic connection in `settings.json`, for example, `--model openai/gpt-6.2-sol` runs on the OpenAI connection.
 - `--effort` is the run's thinking depth: the main model, and every slot that `settings.json` gives no depth of its own (a slot with its own model too), run at it; a slot with a written depth keeps that. Without `--effort`, each slot runs at its own depth. The depths are `none`, `minimal`, `low`, `medium`, `high`, `xhigh` and `max`.

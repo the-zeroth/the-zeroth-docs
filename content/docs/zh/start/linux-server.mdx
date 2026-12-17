@@ -112,9 +112,13 @@ the-one-server model set coding --effort default   # 回到出厂深度（对 ma
 
 主模型走哪个连接：`--connection`（或 `THE_ONE_CONNECTION`）指定的，否则是 `settings.json` 里 `connection` 写的；都没有时，先用凭据文件的 `default`，再没有就按模型 id 的前缀或连接的先后挑一个。有几个连接时，用 `connection` 或 `default` 说清楚走哪一个。槽有自己的模型、又没写连接时，模型 id 的前缀是哪家、又配了这家的连接，就走这家的，否则走主模型的连接。
 
+### 官方空间写明的模型
+
+服务器用的官方空间写明了团队用哪些模型（见[模型](../the-one-app/capabilities/models#官方空间和它的副本)）：主模型 `openai/gpt-6.3-astra`，五个槽跟着它、用出厂深度；客服组 `customer_service` 和前端设计组 `frontend_design_studio` 的主模型和五个槽都写明用 `openai/gpt-6.2-sol`。服务器上有连接能跑这些模型时就用它们，环境变量里的 OpenAI 或 OpenRouter 密钥也算；`settings.json` 里的主模型和槽只用在它们跑不了的时候（那两个组先改用官方空间的，再用 `settings.json` 的）。`start`、`serve` 和 `run` 用了 `--model`、`--effort` 或 `--connection`（或对应的环境变量）时，这次运行不看官方空间和工作组写的模型，见下面的[只为一次运行换](#只为一次运行换)。`status` 和 `start` 写着主模型实际用的是哪个。
+
 ### 只为一次运行换
 
-`start`、`serve` 和 `run` 的 `--model`、`--effort`、`--connection`（或环境变量 `THE_ONE_MODEL`、`THE_ONE_EFFORT`、`THE_ONE_CONNECTION`）只管这一次运行，盖过 `settings.json`；命令行参数又优先于环境变量。
+`start`、`serve` 和 `run` 的 `--model`、`--effort`、`--connection`（或环境变量 `THE_ONE_MODEL`、`THE_ONE_EFFORT`、`THE_ONE_CONNECTION`）只管这一次运行，盖过官方空间写的模型和 `settings.json`；命令行参数又优先于环境变量。
 
 - `--model` 是这次运行的主模型，跟随主模型的槽跟着换，主模型写的深度照用。没给 `--connection` 时，`settings.json` 里写的连接照用；只有模型 id 的前缀是另一家、又配了这家的连接时，才改走这家的。比如 `settings.json` 写的是 Anthropic 的连接，`--model openai/gpt-6.2-sol` 就走 OpenAI 的连接。
 - `--effort` 是这次运行的思考深度：主模型，以及 `settings.json` 里没写深度的每个槽（有自己模型的也算），都按它跑；写了深度的槽仍按写的跑。不给 `--effort` 时，各槽用自己的深度。深度可以是 `none`、`minimal`、`low`、`medium`、`high`、`xhigh` 或 `max`。

@@ -1,0 +1,18 @@
+---
+title: The One 0.5.6 Release Notes
+description: 0.5.6, on macOS, Windows and the Linux server, moves the official Space's main model to GPT-6.3 Astra and has new versions of the Customer service group and the Design studio name GPT-6.2 Sol, so each group that comes with the app runs on the model it was measured on.
+---
+
+These notes cover The One 0.5.6 on macOS and Windows and the [Linux server](../linux-server) 0.5.6 released with it. It follows [0.5.5](./0-5-5). It is a small release that changes only the models the teams run on.
+
+## Models
+
+- The official Space now names GPT-6.3 Astra as its main model instead of GPT-6.2 Sol, still at **Medium** depth; the five slots still follow it at the depths they ship with. The General group, the Site launch team, the Data analysis group, the Office documents group and the Back-office group were measured on GPT-6.3 Astra and run on it. See [Models](../../the-one-app/capabilities/models#the-official-space-and-its-copies).
+- Copies that follow official updates, such as **My Space**, move to GPT-6.3 Astra at the first start after the upgrade. Where you changed the models the teams name there, yours stay: the official version waits for you in Teams and tools; choose **Have a look** in the line under the working groups, then **Use the official one** or **Keep mine**.
+- The Customer service group 0.1.2 and the Design studio 2.7.2 name GPT-6.2 Sol, which they were measured on, for the main model and all five slots, at the official Space's depths. The official Space already holds these versions. See [Models a working group names](../../the-one-app/capabilities/models#models-a-working-group-names).
+- Other Spaces with these two groups, such as **My Space**, are offered their new versions, marked **Comes with the app**, with a button such as **New version v2.7.2 · Update** on the card; the review before updating has a **Tuned for** part that says whether this computer runs GPT-6.2 Sol. Nothing changes until you update; until then the two groups run on the models the teams name, like the other groups. Both versions are on the official catalog on the site too.
+- Where this computer cannot run a model a working group names, its Agents run on the models the teams name, then on this computer's own, and the Agent's conversation gets a **Runtime notice** saying which model runs instead. So one connected model still starts every working group.
+
+## Linux server
+
+- The server uses the official Space: when `start`, `serve` and `run` are given no `--model`, `--effort` or `--connection` (nor the matching environment variables), the main model is GPT-6.3 Astra, as the official Space names it, and `--team customer_service` and `--team frontend_design_studio` run on GPT-6.2 Sol, as those groups name it. Where the server cannot run GPT-6.2 Sol, the two groups run on the official Space's models, and where it cannot run those either, on `settings.json`'s. With any of those flags, every working group in that run follows the flags and `settings.json`. See [the server](../linux-server#models-the-official-space-names).

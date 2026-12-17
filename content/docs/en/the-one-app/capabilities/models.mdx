@@ -7,7 +7,7 @@ Every Agent in The One gets its model from the one **main model** you choose. Th
 
 The roles in a working group bind a slot by the work they do, not a particular model. So a model changes in one place: give **Writing** another model, and every role bound to it moves with it from its next turn, without editing the roles one by one.
 
-The teams can decide the main model and the slots too: they can name the models they were tuned for, and where this computer has a connection that serves them, they run on them; where the teams name none, or this computer cannot run them, this computer's own settings run. The official teams name GPT-6.2 Sol. A working group can also name the models it was tuned for itself, and its Agents run on those first. See [Models the teams name](#models-the-teams-name) and [Models a working group names](#models-a-working-group-names) below.
+The teams can decide the main model and the slots too: they can name the models they were tuned for, and where this computer has a connection that serves them, they run on them; where the teams name none, or this computer cannot run them, this computer's own settings run. The official teams name GPT-6.3 Astra. A working group can also name the models it was tuned for itself, and its Agents run on those first: the Customer service group and the Design studio that come with the app name GPT-6.2 Sol. See [Models the teams name](#models-the-teams-name) and [Models a working group names](#models-a-working-group-names) below.
 
 ## Where you set models
 
@@ -67,7 +67,7 @@ A Space you copied from the official Space before 0.5.2 is not updated. Its role
 
 ## Models the teams name
 
-The teams' roles and prompts are tuned for a model, so the teams can name the models they use: the main model, and for each slot a model and thinking depth of its own. Settings calls them **Models the teams name**. They are written in `models/models.yaml` in the Space's folder, which holds only names and depths: a model is named with its provider, such as `openai/gpt-6.2-sol`, and a model chosen in Settings also notes the connection it was chosen on. Connections and keys are never written there; they stay on each computer. The file goes with a copy of the Space and an exported Space file, and official updates bring it too.
+The teams' roles and prompts are tuned for a model, so the teams can name the models they use: the main model, and for each slot a model and thinking depth of its own. Settings calls them **Models the teams name**. They are written in `models/models.yaml` in the Space's folder, which holds only names and depths: a model is named with its provider, such as `openai/gpt-6.3-astra`, and a model chosen in Settings also notes the connection it was chosen on. Connections and keys are never written there; they stay on each computer. The file goes with a copy of the Space and an exported Space file, and official updates bring it too.
 
 A model the teams name runs on this computer when a connection here serves it. Connections are tried in this order, and the first one that is usable (enabled, with a key or a sign-in, or a local service that needs neither) and serves the model is used:
 
@@ -87,9 +87,9 @@ A Space without the file, such as a new empty Space, or a copy made earlier that
 
 ### The official Space and its copies
 
-The official Space names the model it was tuned for, GPT-6.2 Sol: the main model `openai/gpt-6.2-sol` at **Medium** depth, and the five slots following it at the depths they ship with (**Planning** High, **Coding** Maximum, **Vision** Medium, **Writing** Medium, **Fast** Low). It names no connection, so on a member's computer it runs on the official connection; otherwise on a ChatGPT sign-in, OpenAI or OpenRouter connection of this computer that serves it; with none of them, the official Space runs on this computer's models.
+The official Space names GPT-6.3 Astra: the main model `openai/gpt-6.3-astra` at **Medium** depth, and the five slots following it at the depths they ship with (**Planning** High, **Coding** Maximum, **Vision** Medium, **Writing** Medium, **Fast** Low). Before 0.5.6 it named GPT-6.2 Sol. It names no connection, so on a member's computer it runs on the official connection; otherwise on a ChatGPT sign-in, OpenAI or OpenRouter connection of this computer that serves it; with none of them, the official Space runs on this computer's models.
 
-Copies that follow official updates, **My Space** included, carry the same file: a new install has it from the start, and a copy made by an earlier version receives it at the first start after the upgrade, like any other official update (see [Spaces](./definition-spaces#following-official-updates)). So in those Spaces, as long as this computer can run GPT-6.2 Sol, the models you chose for this computer's main model and slots run elsewhere; to run the teams on other models, change the models the teams name.
+Copies that follow official updates, **My Space** included, carry the same file: a new install has it from the start, and a copy made by an earlier version receives it at the first start after the upgrade, like any other official update (see [Spaces](./definition-spaces#following-official-updates)). A change of the official models arrives the same way: a copy where the models the teams name were never changed takes it; where they were, yours stay, and the official version waits for you in Teams and tools (the line under the working groups, **Have a look**). So in those Spaces, as long as this computer can run GPT-6.3 Astra, the models you chose for this computer's main model and slots run elsewhere; to run the teams on other models, change the models the teams name.
 
 ### Seeing and changing them in Settings
 
@@ -103,7 +103,7 @@ Copies that follow official updates, **My Space** included, carry the same file:
 
 ## Models a working group names
 
-A working group can also name the models it was tuned for: the main model and the slots it uses, written the same way as the models the teams name, with names and depths only and no connection. They are written in the group's template, so they go with the group when it is exported, shared and updated. The official groups that come with the app name none of their own: they were tuned for GPT-6.2 Sol, which the official teams name.
+A working group can also name the models it was tuned for: the main model and the slots it uses, written the same way as the models the teams name, with names and depths only and no connection. They are written in the group's template, so they go with the group when it is exported, shared and updated. Of the groups that come with the app, the Customer service group (from 0.1.2) and the Design studio (from 2.7.2) name GPT-6.2 Sol, for the main model and all five slots at the official Space's depths: they were measured on GPT-6.2 Sol. The other five name none of their own and run on GPT-6.3 Astra, which the official teams name and which they were measured on.
 
 When a group's Agents work, the main model and each slot are chosen in this order: the model the group names, where a connection here serves it (tried in the same order as above); otherwise the one the teams name; otherwise this computer's. When an Agent moves off the group's model, its conversation gets a runtime notice saying which model the group was tuned for, that this computer cannot run it, and whether the teams' model or this computer's runs now; it says so once each time it moves.
 
