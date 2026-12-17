@@ -43,11 +43,11 @@ After a step, the browser waits at least a moment, and until the page is quiet, 
 
 Google accounts cannot sign in inside this browser. To let Agents use the sign-ins of your own Chrome, such as a Google account or your company's systems, use **Your Chrome**, an external tool server in the official Space that connects to the Chrome you are running (144 or later). Open `chrome://inspect/#remote-debugging` in Chrome and turn on remote debugging; Chrome then asks you each time it connects. There is no extension to install and nothing to pair. When Chrome is not running or remote debugging is off, the Agent is told so and can tell you.
 
-In the official Space and the copies that follow it, the main assistant and the General group's assistant get every external tool, this one included; to give it to another role, add it to that role in a Space of your own (see [External tools (MCP)](./capabilities/mcp)).
+In the official Space and the copies that follow it, the main assistant gets every external tool, this one included; to give it to another role, add it to that role in a Space of your own (see [External tools (MCP)](./capabilities/mcp)).
 
 ## Who uses it
 
-The roles of the official Space that use the web use this browser: the Software team's lead, the Research group's deep web researcher, the three roles of the Design studio, the 3D scene studio's director and reviewer, the two roles of the Site launch team, the Storefront studio's builder and acceptance checker, and the three roles of the Product evaluation lab. The main assistant and the General group's assistant do not carry the browser's tools in every request; they find them by search when they need them.
+The roles of the official Space that use the web use this browser: the General group's lead, the three roles of the Design studio and the two roles of the Site launch team. The main assistant does not carry the browser's tools in every request; it finds them by search when it needs them.
 
 In a Space of your own, add `browser` under **Tools** on the **Capabilities** tab of a role's editor, and that role can use the browser (see [Roles](./capabilities/roles)).
 

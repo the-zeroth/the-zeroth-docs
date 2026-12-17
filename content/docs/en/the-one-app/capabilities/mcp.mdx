@@ -57,7 +57,7 @@ An Agent's call never opens a sign-in by itself. When a saved sign-in stops work
 
 The official Space ships one server, **Your Chrome**. It connects to the Google Chrome you are running (144 or later), so Agents can use the sites you are signed in to there, such as a Google account or your company's systems. Open `chrome://inspect/#remote-debugging` in Chrome and turn on remote debugging; Chrome then asks you each time it connects. Every working group shares the one connection, and there is no extension to install and nothing to pair. When Chrome is not running or remote debugging is off, the error the Agent gets says so, and it can tell you. Its package comes with The One, so it needs neither Node nor a download.
 
-In the official Space, the main assistant and the General group's assistant get every server, this one included. Other roles do not use it to browse: they use the Agents' own [browser](../browser), and the roles that used the Chrome DevTools server before 0.5.3 use the browser now. Copying the official Space copies the server too; a new, empty Space does not have it.
+In the official Space, the main assistant gets every server, this one included. Other roles do not use it to browse: they use the Agents' own [browser](../browser), and the roles that used the Chrome DevTools server before 0.5.3 use the browser now. Copying the official Space copies the server too; a new, empty Space does not have it.
 
 Spaces copied before 0.5.3 do not follow official updates, so they keep the earlier **Chrome DevTools** server: it opens a Chrome of its own on your computer, with a process and browser profile per working group, so one group never acts on another group's pages, and the same roles as before use it.
 
@@ -73,11 +73,11 @@ Prefer a Plugin when a tool needs code, settings or keys you would otherwise set
 
 In a role's editor, **Capabilities › MCP Servers** decides which servers its Agents use: **All** for every server in the Space, including those of the Plugins it uses and ones added later, which reach the Agent from its next turn, or **Custom** to pick them ([Roles](./roles)). An Agent can also add a server of the Space to itself while it works.
 
-In the official Space and in your copies of it, the main assistant and the General group's assistant get every server, so a server you add reaches them from their next turn. Team roles get only the servers their work needs.
+In the official Space and in your copies of it, the main assistant gets every server, so a server you add reaches it from its next turn. Team roles get only the servers their work needs.
 
 ## How Agents use MCP tools
 
-- To keep each request short, an Agent first sees an MCP tool by name only. It finds tools with `search_tools` and loads a tool's full description and parameters with `load_tool`, ready from its next turn. The main assistant and the General group's assistant skip `load_tool`: the tools their `search_tools` finds (up to five at a time) are ready to call at once.
+- A server whose whole tool set is small (about 8,000 tokens) goes whole from an Agent's first request, with nothing to load (apart from the main assistant, which searches for tools; see below). For a larger server, to keep each request short, an Agent first sees its tools by name only: it finds tools with `search_tools` and loads a tool's full description and parameters with `load_tool`, ready from its next turn. The main assistant skips `load_tool`: the tools its `search_tools` finds (up to five at a time) are ready to call at once.
 - Besides tools, Agents can list and read a server's resources and use its prompts.
 - A server on the 2026-07-28 revision can ask a question in the middle of a call, for example to confirm an option. The Agent gets the question as the call's result and answers it. Servers on older revisions do not ask.
 - Tool cards label what a call may do, from hints the server gives: **Read-only** when the server marks the tool read-only; otherwise **Changes things**, plus **Reaches outside** unless the server says the tool stays local. The hints only describe: nothing is stopped or asked because of them. Read-only calls an Agent makes together run side by side.

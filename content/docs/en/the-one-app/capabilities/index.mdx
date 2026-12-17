@@ -7,9 +7,9 @@ description: The working groups the main assistant picks from, with their versio
 
 **Teams and tools** sits near the bottom of the sidebar, above **Settings**. **Apps** sits between them once a Plugin brings an app you can open.
 
-The page has two blocks: **Teams** and **Tools on this computer**. At the right of its header a quiet line such as **Space: My Space** is the Space menu (see [The Space menu](#the-space-menu)).
+The page's main column holds the **Teams**, and a column beside it **What they are made of** and **Tools on this computer** (on a narrow window that column moves above the teams). At the right of its header a quiet line such as **Space: My Space** is the Space menu (see [The Space menu](#the-space-menu)).
 
-{/* screenshot pending: ![The Teams and tools page: the Space menu at the right of the header, then the teams (each working group's card with its version and its More menu) and what they are made of, then the tools on this computer](/docs-assets/images/0.5/en/capabilities-overview.png) */}
+{/* screenshot pending: ![The Teams and tools page: the Space menu at the right of the header, the teams in the main column (each working group's card with its version and its More menu), and beside them what they are made of and the tools on this computer](/docs-assets/images/0.5/en/capabilities-overview.png) */}
 
 ## Teams
 
@@ -21,28 +21,27 @@ The block starts with a line saying what changing them does:
 
 ### Working groups
 
-First come the working groups, one card for each. A card shows:
+First come the working groups, one card for each; the card opens the group's own page. A card shows:
 
-- the group's name and what it does in a line. The groups that come with the app have plain names, such as **Software team**; other groups show the name they give themselves (a copy you saved as your own shows the name you gave it), or their template's ID when they give none;
-- how many roles it has and its version, such as **Roles: 1 · v7.0**. A group taken from an official version or someone's share that you changed since also says **My changed version**;
-- when a new version is offered, a quiet link after it, such as **v1.7 available**, which leads to [New versions](#new-versions) below;
-- the open matters it works for, such as **Working for 2:** followed by their titles, each opening its board;
-- **See what it can do**, which opens its template in the template editor (see [Working-group templates](./working-group-templates));
+- the group's name, where it comes from, and what it does in a line. The groups that come with the app have plain names, such as **General group**; other groups show the name they give themselves (a copy you saved as your own shows the name you gave it), or their template's ID when they give none;
+- its roles by name on one line, the lead first and marked **Lead**, with +N for those the line does not hold;
+- whether it is at work: **Working for 2** with the open matters it works for under it, each with its status dot and opening its board, or **Standing by**; then its version, such as **v8.0**. A group taken from an official version or someone's share that you changed since also says **My changed version**;
+- when a new version is offered, a button at its foot, such as **New version v1.7 · Update**, which opens the review in place (see [New versions](#new-versions) below);
 - the **⋯** (More) menu at its top right, with **Share…**, **Export to a file…**, **Save as my own working group…** and **Remove…**, and **Restore v1.6…** on a group you changed: see [Add, share and update working groups](./groups#the-more-menu-on-a-card).
 
-Beside the heading is how many groups there are, such as **14, those at work first**, or **14, none at work now** while none is working. The groups at work come first, the one working for the most matters first; then the groups that come with the app in a fixed order, broad work first; your own come last. Six cards show at first, and **See all** (such as **See all 14**) shows the rest.
+Beside the heading is how many groups there are, such as **14, those at work first**, or **14, none at work now** while none is working. The groups at work come first, under **At work · N**, the one working for the most matters first; the rest stand under **Standing by · N**, the groups that come with the app in a fixed order, broad work first, and your own last. Every group is listed.
 
 At the heading's right are **Add a working group** (not on the read-only official teams) and **See what each group is doing now**. **Add a working group** brings in a whole working group: an official one at once, someone's file or site link after you look at its review; see [Add, share and update working groups](./groups). **See what each group is doing now** opens [Panorama](../panorama): the groups on every open matter and their Agents, on one page. A matter's own page draws its groups too (see [Working groups](../working-groups)).
 
-The General group comes with every Space and takes most of the work, so it is always listed, first among the groups not at work. Like the other built-in groups it is not in the list of templates, so its card has no role count, version or More menu, and no **See what it can do**; the other built-in groups get a card only while they work for a matter. The main assistant itself and the nightly review are not teams to pick, so they have no card.
+The General group takes most of the work and comes first among the groups standing by; its menu has no **Remove…**. Built-in groups such as the Definitions studio and the Self-improvement lab are not in the list of templates: they get a card only while they work for a matter, with no version or More menu. The main assistant itself and the nightly review are not teams to pick, so they have no card.
 
 ### New versions
 
-When a working group is offered a new version, or, in a copy that follows the official one, a shared base file waits for you, a **New versions** section appears under the working groups: one card per new version, with **Update** and **Skip this version**, and one card per waiting file. Working groups never change version by themselves; see [New versions](./groups#new-versions). To put a changed group back to the version it was taken at, use Restore in its card's menu; see [Restoring the version it was taken at](./groups#restoring-the-version-it-was-taken-at).
+When a working group is offered a new version, its card has **New version v1.7 · Update**, which opens the review first, and the group's own page also offers **Skip this version**. When, in a copy that follows the official one, shared base files wait for you, a quiet line under the working groups says **Shared files with a new official version: N**, and **Have a look** lets you settle each. Working groups never change version by themselves; see [New versions](./groups#new-versions). To put a changed group back to the version it was taken at, use Restore in its card's menu; see [Restoring the version it was taken at](./groups#restoring-the-version-it-was-taken-at).
 
 ### What they are made of
 
-Under the working groups, **What they are made of** leads to the editors of what the groups are built from. Each place says how much it holds, such as **Roles: 12**, or **None yet**.
+In the column beside the working groups, **What they are made of** leads to the editors of what the groups are built from. Each place says how much it holds, such as **Roles: 12**, or **None yet**.
 
 | Place | What it holds | Page |
 | --- | --- | --- |
@@ -78,7 +77,7 @@ Most of the time one Space is enough, so the sidebar does not name it; in the de
 
 ## In the developer view
 
-With the developer view on (the switch in **Settings › Developer**, or ⌘⇧D, Ctrl+Shift+D on Windows and Linux), this page speaks of Spaces: the two blocks are titled **This Space’s teams** and **Shared by every Space**, and the teams' line names the Space you are changing; a group's More menu adds **Copy to another Space…**; and a last section, **In the developer view**, adds what developers look at:
+With the developer view on (the switch in **Settings › Developer**, or ⌘⇧D, Ctrl+Shift+D on Windows and Linux), this page speaks of Spaces: the two blocks are titled **This Space’s teams** and **Shared by every Space**, and the teams' line names the Space you are changing; a group's More menu adds **Copy to another Space…**; and a last section at the foot of the side column, **In the developer view**, adds what developers look at:
 
 | Place | What it holds | Page |
 | --- | --- | --- |
@@ -90,13 +89,13 @@ Without the developer view you still reach them: Atlas is the **Atlas** tab abov
 
 ## What lives in the Space, and what does not
 
-The working groups, roles, prompts, Skills and external tools in the upper block are files in the Space you are using (the active Space); switch Spaces and you switch the whole set, with its main assistant, matters, triggers and runs. The **Plugins**, **Apps** and **Models** (this computer's main model and slots) of the lower block belong to no Space: every Space shares them. The teams can also name the models they were tuned for, which run where this computer can run them (see [Models](./models#models-the-teams-name)).
+The working groups, and the roles, prompts, Skills and external tools under **What they are made of**, are files in the Space you are using (the active Space); switch Spaces and you switch the whole set, with its main assistant, matters, triggers and runs. The **Plugins**, **Apps** and **Models** (this computer's main model and slots) under **Tools on this computer** belong to no Space: every Space shares them. The teams can also name the models they were tuned for, which run where this computer can run them (see [Models](./models#models-the-teams-name)).
 
-Every Space comes with five built-in templates: the **Main assistant**, the **General group**, the **Definitions studio**, the **Nightly review** and the **Self-improvement lab**. They are the shared base every working group uses and they follow the app; working groups are added, shared and updated as a whole. What lives in a Space and what lives on this computer, where new things belong, and what each built-in template does: see [Spaces](./definition-spaces).
+Every Space comes with four built-in templates: the **Main assistant**, the **Definitions studio**, the **Nightly review** and the **Self-improvement lab**. They are the shared base every working group uses and they follow the app; working groups are added, shared and updated as a whole. What lives in a Space and what lives on this computer, where new things belong, and what each built-in template does: see [Spaces](./definition-spaces).
 
 ## Who changes them
 
-- **You**, in each place's editor, or as a whole from a working group's More menu (export, save as your own, restore, remove) and in **New versions** (update). The editors of templates, roles, prompts, Skills and external tools have **Source**, which shows the definition's file as it is saved, read-only, with its path.
+- **You**, in each place's editor, or as a whole from a working group's More menu (export, save as your own, restore, remove), and with **Update** on its card for a new version. The editors of templates, roles, prompts, Skills and external tools have **Source**, which shows the definition's file as it is saved, read-only, with its path.
 - **The main assistant**, when you ask it to. It writes new definitions and changes existing ones itself, or gives the authoring to the Definitions studio (`atlas`). When no working group here fits a piece of work, it first looks among the official groups and adds one that fits; when none does and the work will come back, it has a new template written; when a lesson is worth reusing, it and other Agents with the authoring tools write it as a Skill.
 - **The Director bar** at the bottom of the Atlas canvas, which writes and changes working-group templates, roles, prompts, Skills, external tools (MCP) and Plugins in front of you (see [Atlas](./atlas)).
 - **The evolution lab**, when you ask the Space to get better at its own work. It changes the smallest layer that failed: memory, a Skill, a role, a template or code.

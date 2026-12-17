@@ -33,12 +33,11 @@ Where does something new belong? Roles, prompts, templates and request templates
 
 ## What every Space carries
 
-Every Space carries five built-in templates, with the roles, prompts and Skills they use:
+Every Space carries four built-in templates, with the roles, prompts and Skills they use:
 
 | Template | Called in the app | What it is |
 | --- | --- | --- |
 | `main_assistant` | **Main assistant** | The [main assistant](../main-assistant) itself. The app keeps one run of it per Space. |
-| `chat` | **General group** | One assistant that does ordinary multi-step work with tools directly. |
 | `atlas` | **Definitions studio** | Its director writes and changes working-group templates, roles, prompts, Skills, external tools (MCP) and Plugins; the bar at the bottom of [Atlas](./atlas), **The Director**, runs it too. |
 | `nightly_review` | **Nightly review** | Started each night at 03:30, only when there is something new to review. |
 | `self_evolution_lab` | **Self-improvement lab** | The lab that works on evolution matters, with three roles: the Director, the Patcher and the Verifier. |
@@ -47,7 +46,7 @@ For the last two, see [Evolution: the lab and the nightly review](../evolution).
 
 When you create, duplicate or import a Space, and each time the app starts, The One adds any of these that are missing. Files that are already there are never overwritten, so your changes to them stay; it also means later improvements to these built-ins do not reach the copies you already have, except in a copy that follows the official Space (below). Built-in templates are not in the template list, so Teams and tools shows a card for one only while it works for a matter.
 
-A new, empty Space therefore starts with these five templates and nothing else, and with no external tool (MCP) servers. Until it has working groups of its own, the main assistant gives ordinary work to the General group (`chat`), or first adds an official working group that fits.
+A new, empty Space therefore starts with these four templates and nothing else, and with no external tool (MCP) servers. Until it has working groups of its own, the main assistant first adds an official working group that fits, such as the General group.
 
 ## The official Space and your own copy
 
@@ -72,7 +71,7 @@ You, the main assistant and the evolution lab can change the copy freely.
 
 A copy of the official Space made in the app, **My Space** included, follows the official Space: select it on the Spaces page and its details are marked **Follows official**, with a **Follows the official Space** section below. It follows in two parts:
 
-- **The shared base follows the app**: the files outside any working group, that is the built-in templates, the prompts roles share, and Skills no group names. After you install a new version of The One, the next start compares each file: files you have not changed take the official version by themselves, files the update adds come in, and files it removes go; files you or your Agents changed keep your version, and the official version waits for you in the **New versions** section of Teams and tools and in this section: **See what differs** shows both sides, **Use the official one** takes the official version (**Remove it, as the official update did** for a file it removed), and **Keep mine** keeps yours.
+- **The shared base follows the app**: the files outside any working group, that is the built-in templates, the prompts roles share, and Skills no group names. After you install a new version of The One, the next start compares each file: files you have not changed take the official version by themselves, files the update adds come in, and files it removes go; files you or your Agents changed keep your version, and the official version waits for you on Teams and tools (the line under the working groups, **Shared files with a new official version: N**, with **Have a look**) and in this section too: **See what differs** shows both sides, **Use the official one** takes the official version (**Remove it, as the official update did** for a file it removed), and **Keep mine** keeps yours.
 - **Working groups never change version by themselves**: each stays at the version it was taken at, whether you changed it or not. When an official new version comes (with the app, or on the official catalog on the site with its signature checked), Teams and tools offers it, and the group changes as a whole only after you look at its review and choose **Update**; you can also **Skip this version**. See [New versions](./groups#new-versions). An official group that is new does not come in by itself either: it is in **Add a working group**. One the official Space dropped stays in your copy.
 - Every change is in the Space's change history and can be undone.
 

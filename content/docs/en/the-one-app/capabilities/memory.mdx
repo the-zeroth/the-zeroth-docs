@@ -13,7 +13,7 @@ Writing a memory is a choice, not a routine step: Agents keep only what will hel
 
 **How Agents see it.** Before each turn, an Agent that holds the memory tools gets up to 20 memory cards, picked by how well they match the two latest requests it received (within a budget of about 1,600 tokens). A card shows the entry's description and where it came from; the Agent opens the full text only when it needs it, and can search all of memory by meaning. Entries that have expired or been replaced are left out of cards and searches, but stay on disk.
 
-In the official Space, the memory tools belong to the main assistant, the assistant of the General group (`chat`), the nightly Reviewer and the evolution lab's Director. Give a role of your own the memory tools in its editor, and it sees memory too.
+In the official Space, the memory tools belong to the main assistant, the nightly Reviewer and the evolution lab's Director. Give a role of your own the memory tools in its editor, and it sees memory too.
 
 **Look, change and undo.** No page in the app lists memory entries. To see what a Space remembers, ask the main assistant: it holds the memory tools, so it can search by meaning, open an entry, and rewrite or remove one when you ask. When an entry is changed or removed, its earlier version is kept: each entry keeps its last five versions in the Space. Every memory an Agent writes, changes or removes is recorded in **Settings › Data and undo › Action log**, where you can put the old version back (see [Action log, undo and stopping](../action-log)); memories the nightly review changed are also listed in the weekly report's **What it changed by itself**.
 
@@ -21,7 +21,7 @@ In the official Space, the memory tools belong to the main assistant, the assist
 
 When an Agent works in a project folder, it also sees knowledge that belongs to the project, whichever Space it works in:
 
-- **Notes in `.zeroth/knowledge/`.** Markdown notes in this folder of the project become cards the same way: up to 20, within about 1,200 tokens, ranked against the latest requests. The software team's lead writes the facts of a repository there, such as how to build and test it, before its first change. The One never creates the folder by itself.
+- **Notes in `.zeroth/knowledge/`.** Markdown notes in this folder of the project become cards the same way: up to 20, within about 1,200 tokens, ranked against the latest requests. Before it hands back, the General group's lead writes there the facts the next one working in a repository needs, such as how to build and test it. The One never creates the folder by itself.
 - **The project's `AGENTS.md`.** If the project folder has one, the open format that coding agents such as Codex and Claude Code also read, every Agent working in that project gets its full text, up to 32 KiB, and sees changes to it on its next turn.
 
 ## Earlier sessions

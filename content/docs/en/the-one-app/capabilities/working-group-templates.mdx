@@ -5,13 +5,13 @@ description: How to build, wire, validate, import and export a working-group tem
 
 A **working-group template** says how one kind of work is shared out: which roles take part, who may hand work to whom, and how the result gets checked. When the main assistant gives a matter's work away, it starts a new run of a template, and that run is a **working group**. See [Working groups](../working-groups).
 
-Templates are Graphs. The editor, its tab (**Graph**) and the runs in All runs still use that word. On **Teams and tools**, **See what it can do** on a working group's card opens its template in this editor; the list on the left of the editor (**Graphs**) has the Space's templates, and the **Graph** tab above the list of every other editor opens it too.
+Templates are Graphs. The editor, its tab (**Graph**) and the runs in All runs still use that word. On **Teams and tools**, a working group's card opens the group's own page, where **Change it in the editor** opens its template in this editor; the list on the left of the editor (**Graphs**) has the Space's templates, and the **Graph** tab above the list of every other editor opens it too.
 
 ## How a template becomes a working group
 
-- The main assistant sees every template in the Space with the first 800 characters of its description, and picks one for each piece of work. Software work in a project goes to `polished_software_dev`, a studio's kind of work to that studio, and ordinary multi-step work to `chat`.
+- The main assistant sees every template in the Space with the first 800 characters of its description, and picks one for each piece of work: the template whose description fits the work best, one made for that kind of work before one that takes any work, and the one whose description calls it the general group (`polished_software_dev`) for work no other description fits.
 - Each assignment starts a new run of the template, in the folder the work belongs to. Your request, in your own words, goes to the template's entry node (below), and a **Working group** card on the matter's board follows the group from then on.
-- One template can have several groups at work at once, on different matters. Its card on Teams and tools names them, as **Working for 2:** followed by the matters' titles.
+- One template can have several groups at work at once, on different matters. Its card on Teams and tools names them, as **Working for 2** with the matters' titles under it.
 - A piece of work can run on other models for that run alone, without changing the template or its roles, for example when you ask for a stronger model. See [Models](./models).
 - Groups formed after you save a template use the new version; groups already at work keep the edges they started with.
 - [Panorama](../panorama) draws each working group from its template: who can hand work to whom, and which node the work comes in at.
@@ -56,7 +56,7 @@ If validation cannot run at all, for example because the app's backend does not 
 Edges are not a fixed pipeline. An edge from A to B is permission: it lets A hand work to B. When A does, A goes to sleep and B wakes with exactly what A sent, the handoff's content and files, and nothing else of A's context. Whether and when to hand off is the Agents' judgement during the run, or yours when you tell them.
 
 - Edges point one way. For B to hand its result back, add an edge from B to A as well.
-- Without an edge, A cannot hand work to B. A lead that holds the graph tools can still start any node to work beside it, and a lead with a TaskBoard sends tasks to worker nodes that have no edges at all. The `researcher` node of `deep_research` is such a worker. Agents can also add an edge while they run.
+- Without an edge, A cannot hand work to B. A lead that holds the graph tools can still start any node to work beside it, and a lead with a TaskBoard sends tasks to worker nodes that have no edges at all. Agents can also add an edge while they run.
 - The Agent that hands off sees, in its instructions, each node it may hand to, with that role's description and the edge's text.
 
 That last point is why the edge's text matters. The **Transition description (handoff instruction)** in the **Edge Inspector** is what the sending Agent reads at the moment of handoff, so write it in full: when to hand off, what to pass along, and what the other side should produce. For example: "Once the review passes, hand the full plan, the API contracts and the data model to the developer and ask for runnable code with tests." The more specific it is, the more accurately the two work together.
@@ -80,28 +80,24 @@ Import and export here use other tools' formats. To give a whole working group, 
 
 ## The templates in the official Space
 
-These templates are all in the list of templates. Five more are built in and not listed; see [What every Space carries](./definition-spaces#what-every-space-carries).
+These templates are all in the list of templates. Four more are built in and not listed; see [What every Space carries](./definition-spaces#what-every-space-carries).
 
 | Template | In the app | What it does |
 | --- | --- | --- |
-| `polished_software_dev` | **Software team** | One lead owns the work alone: it works out what is wanted, settles on an approach, does the work, checks the result the way the person will meet it, and delivers. It hands parts to sub-agents only when you ask. |
-| `deep_research` | **Research group** | Research and synthesis, with researcher branches on a TaskBoard for independent evidence. |
-| `frontend_design_studio` | **Design studio** | Frontend design and build. A design director first sets the project's design system (your brand's or the project's own, otherwise adapted from a ready-made starter) and shows it on the canvas when OneCanvas is installed; an implementer builds only from it; an independent design reviewer checks that the pages keep to it. For original or redesigned public and brand pages whose look is not set, it first renders three clearly different directions as real frames for you to pick from, and builds the one you choose; without assets of yours, the central visuals are rendered with code first. |
-| `image_generation_studio` | **Image studio** | Images with the Image Generation Plugin: a coordinator and a runner. |
-| `video_production_studio` | **Video studio** | Video: a producer, a creative director, a render engineer and an independent QA reviewer. |
-| `cinematic_film_production_studio` | **Film studio** | A six-role film studio, from story and visual direction to reviewed media. |
-| `strategic_scifi_drama_studio` | **Sci-fi drama studio** | A six-role studio for strategic science-fiction drama. |
-| `blender_scene_studio` | **3D scene studio** | Blender scenes: a director, a builder (the only one who changes the scene) and a reviewer. |
-| `product_evaluation_lab` | **Product evaluation lab** | Product experience evaluation: a director, simulated users on the real product, and an auditor of their evidence. |
+| `polished_software_dev` | **General group** | Any hands-on work, and the work no other group fits. One lead owns the work alone: it works out what is wanted, settles on an approach, does the work, checks the result the way the person will meet it, and delivers. It hands parts to sub-agents only when you ask. |
+| `data_analysis` | **Data analysis group** | One analyst owns the work alone: it reads the data and its documents first, computes with code it keeps, checks its joins and reads its output back the way it will be read, for answers, tables, charts, statistics and models. |
+| `office_documents` | **Office documents group** | One specialist owns spreadsheet, document and slide work alone: it reads each file's structure first, changes it with code, compares it with the original (recalculating where there are formulas) and looks at how it renders. |
+| `customer_service` | **Customer service group** | One agent handles customers' requests about orders, bookings, accounts, plans and refunds under your written policy, with your own systems: it identifies the customer, reads the records before any change, checks the policy's conditions and takes the customer's confirmation. |
+| `back_office_ops` | **Back-office group** | One operator carries out HR cases, IT and service tickets, mail, calendars, chat teams and shared drives in the company's own applications under its written policy: it reads the policy and the records first, checks each change's conditions, writes in dependency order and reads every write back. |
+| `frontend_design_studio` | **Design studio** | Frontend design and build. A design director first sets the project's design system (your brand's or the project's own, otherwise adapted from a ready-made starter) and shows it on the canvas when OneCanvas is installed; an implementer builds only from it; an independent design reviewer checks that the pages keep to it. For original or redesigned public pages and brand sites whose idea is not set, three Agents first each build a prototype you can try, for you to pick from, and the chosen one becomes the first screen; without assets of yours, photographs are generated where an image connection is set up, and otherwise the central visuals are rendered with code. |
 | `site_deployment_ops` | **Site launch team** | Putting a site online with its domain, payment links and mail: an engineer makes the changes, an orchestrator checks them independently. |
-| `storefront_studio`, `store_operator`, `store_reviewer` | **Storefront studio**, **Store operations**, **Store weekly review** | An online shop: building it, running it day to day (orders, mail, refunds), and the weekly review. |
 
 ## Designing a template
 
 The factory teams are built on a few principles. They are worth keeping when you design your own:
 
 - Start with one owner who has the tools the work needs. Add a node only for something the others cannot see or do: other inputs, a narrower context, a different model, or useful parallel work. Copies of one role given the same inputs make the same mistakes.
-- Have the owner check its own result the way the person will meet it, through the real entry points, before it delivers. The Software team is one lead that works this way; the studios add an independent reviewer where a second look sees what the maker cannot, such as whether the pages keep to the design system.
+- Have the owner check its own result the way the person will meet it, through the real entry points, before it delivers. The General group is one lead that works this way; the studios add an independent reviewer where a second look sees what the maker cannot, such as whether the pages keep to the design system.
 - Put a rule where it is used, in the handoff it governs or in a Skill (see [Skills and prompts](./skills-and-prompts)), not in a role's standing prompt, where it acts even when it does not apply.
 - The lead's path is the cost: every hop on it adds turns. The number of nodes is a result, not a goal.
 

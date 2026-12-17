@@ -16,7 +16,7 @@ The switch at the top right of the page flips between two views:
 
 A line at the top of the page gives the counts, such as "Matters: 5 · Working groups: 4 · Agents: 12 · At work: 3 · Waiting for you: 2": the open matters, the working groups on them (a group that serves several matters counts once), their Agents, the Agents at work now, and what waits for you. At work is the number beside **Panorama** in the sidebar; Waiting for you is the number beside **Conversation** (see [Waiting for you and deliveries](./needs-you#waiting-for-you)).
 
-The page keeps itself up to date while it is open and follows each Agent as it moves. With no open matter yet, it says **No matter at work yet**, and **Tell the main assistant** takes you to the main assistant's composer.
+The page keeps itself up to date while it is open and follows each Agent as it moves. With no open matter yet, **Flow** says **No matter at work yet**, and **Tell the main assistant** takes you to the main assistant's composer; the **Org chart** still draws the Space's working groups (see [When nothing is at work](#when-nothing-is-at-work)).
 
 ## The org chart
 
@@ -26,18 +26,20 @@ Each column starts with the matter's card: its title and its status line, in the
 
 ### Reading a working group
 
-Each group is headed by its name (such as **Software team**) and the version of its template, such as **v6.6**. Under that, the group is drawn as its template makes it:
+Each group is a frame: a bar along its top gives its name (such as **General group**), the version of its template (such as **v8.0**) and where it comes from (**Official**, someone's share, a copy saved from another group, or **Made by you**), and opens the group's own page. A group at work on several matters says **Same group · 2 matters** under the bar of each of its frames. Inside the frame, the group is drawn left to right as its template makes it:
 
-- **One row per Agent.** A line on the left runs through the group's Agents, each with its dot on the line. The dot's colour and the few words after the name say what the Agent is doing now, in the theater's terms: **Thinking**; when it calls a tool, what it is doing, such as the file it is writing; **Waiting for you**; **Waiting on others**, or **Waiting for** and the Agent's name when it is known; **Error**, or **Retry N** while it retries by itself; **Stopped**. An Agent that just handed work back says **Handed back**, and one compacting its own history says **Compacting its history**; an Agent that is simply idle shows only a grey dot, so its name gets the room. Hover a row for the theater's whole line about it.
-- **Arrows** are the handoffs its template defines: who hands work to whom. Between neighbouring rows an arrow runs along the line; a line with an arrow at each end means work goes down and can come back, as between a lead and a checker. A handoff that skips rows bends out to a lane on the left of the line, the shorter ones nearer the line.
-- In a group of two or more Agents, an arrow points into the first one: that is where work enters the group.
-- A **Clone** is a new Agent copied from one in the group, with the same setup, context and tools. It sits indented under the Agent it was copied from, marked **Clone** (**Clone 2** and so on when one Agent has several), with a dashed ring round its dot and a dashed elbow from its source. A clone hands work on as its source does, so its arrows are not drawn again.
-- **Branches**: a TaskBoard layer the lead hands out, or a team the group opened for part of its work, sits in a dashed box inside the group, drawn by its own handoffs. A TaskBoard layer counts its tasks, such as **Branches ×3** (one worker per task; the Agent that checks a task is not counted); a team is named like a group, such as **Software team**; a box running a sub-matter's work reads **Sub-matter "…"**.
+- **A dot per Agent**, with its name and what it is doing now under it. The dot's colour and those few words are in the theater's terms: **Thinking**; when it calls a tool, what it is doing, such as the file it is writing; **Waiting for you**; **Waiting on others**, or **Waiting for** and the Agent's name when it is known; **Error**, or **Retry N** while it retries by itself; **Stopped**. An Agent that just handed work back says **Handed back**, and one compacting its own history says **Compacting its history**; an Agent that is simply idle shows only a grey dot, and its name is lighter. Hover an Agent for the theater's whole line about it.
+- **Arrows** are the handoffs its template defines: who hands work to whom. Between neighbours an arrow runs along the line of dots; a line with an arrow at each end means work goes down and can come back, as between a lead and a checker. A handoff that skips Agents bends over them, the shorter ones lower; a handoff between two lines is a faint line across the gap. An Agent that no line of the template touches, a worker that only works in a TaskBoard, is sent out by the lead on a dashed line.
+- The lead stands first, on the left, with an arrow pointing into it: that is where work enters the group. A group stays on one line where it fits and goes on to a second line only when it does not; a long name breaks after an underscore.
+- A **Clone** is a new Agent copied from one in the group, with the same setup, context and tools. It stands under the Agent it was copied from, joined by a short dashed line, marked **Clone** (**Clone 2** and so on when one Agent has several), with a dashed ring round its dot. A clone hands work on as its source does, so its arrows are not drawn again.
+- **Branches**: a TaskBoard layer the lead hands out, or a team the group opened for part of its work, sits in a dashed box under the group, with a dashed line down from the Agent that opened it, and is drawn left to right by its own handoffs. A TaskBoard layer counts its tasks, such as **Branches ×3** (a line and a worker per task; the Agent that checks a task is not counted); a team is named like a group, such as **General group**; a box running a sub-matter's work reads **Sub-matter "…"**.
 - Finished branches are no longer drawn one by one: they fold into one line, **Branches done: N**, which opens the matter's theater, where their history is.
 
 What waits for you hangs under the group that delivered it or asked it, two lines each: what it is (such as **Waiting for your verdict**), when it came, and its first words. A matter paused at its limit, or a model connection for you to fix, hangs under the matter's card.
 
-Once a working group is drawn, a legend under the chart shows the seven states' colours (**Thinking**, **Calling a tool**, **Waiting for you**, **Waiting on others**, **Error**, **Idle**, **Stopped**), and **Clone**, **Handoff** (an arrow at one end) and **Both ways** (an arrow at each end).
+Under the columns, the groups not at work stand in a quiet row titled **Standing by · N**: a small chip for each, drawn with its roles, that opens the group's page, with **See what each can do in Teams and tools** beside them.
+
+Once a working group is drawn, a legend under the chart shows the seven states' colours (**Thinking**, **Calling a tool**, **Waiting for you**, **Waiting on others**, **Error**, **Idle**, **Stopped**), and **Clone**, **Handoff** (an arrow at one end), **Both ways** (an arrow at each end), **Handed to branches** (dashed) and **Lead: work comes in here**.
 
 ![The org chart: a column per matter, working groups drawn as their templates' graphs, what waits for you under the groups it came from, and the quiet matters under the chart](/docs-assets/images/0.5/en/panorama-org.png)
 
@@ -46,14 +48,14 @@ Once a working group is drawn, a legend under the chart shows the seven states' 
 - **An Agent** opens its details to the right of the chart: its name, its group and matter, and its state now; then **Doing** (what it is doing now), **Just did** (its last steps, with times) and **So far**: its **Model**, how many tokens it **Used**, how full its **Context** is, and its **Calls** to the model and to tools. **Open conversation** opens that Agent's conversation, as a group's conversation opens from its board: what you write there goes straight to it as your own words. **Open theater** opens the matter's theater. Click the same Agent again, the close button or press Esc to close the details.
 - **The main assistant** opens its details the same way; their button, **Go to the main assistant's conversation**, takes you home.
 - **Something that waits for you** opens its whole card to the right of the chart, under **Waiting for you**, with all its buttons: judge, answer, go and fix, or resume. Once you have dealt with it, it no longer waits and the card closes; Esc closes it too.
-- **A group's name** opens the matter's [theater](./working-groups#theater).
+- **A group's bar** opens the group's own page. The matter's [theater](./working-groups#theater) opens from **Open theater** in an Agent's details.
 - **A matter's card** opens the matter's board.
 
 ![An Agent's details open beside the org chart](/docs-assets/images/0.5/en/panorama-panel.png)
 
 ## When nothing is at work
 
-When no matter is at work, the line under the main assistant reads **Nothing is at work now**, with **Tell the main assistant**; in a Space with no matter yet it reads **No matters yet**. The quiet matters keep their row below, and under them is a row **Working groups standing by · N**: six groups, each with its one line, and **See what each can do in Teams and tools** for the rest (see [Teams and tools](./capabilities)).
+When no matter is at work, the Space's working groups hang under the main assistant: a heading, **Working groups** and **N, all standing by**, a line and **Tell the main assistant**; then a card for each group with its name, how many roles and where it comes from, and its roles drawn small, which opens the group's page (for what each can do, see [Teams and tools](./capabilities)). In a Space with no matter yet, the line says so. The quiet matters keep their row below.
 
 ## Quiet matters
 

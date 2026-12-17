@@ -172,16 +172,17 @@ the-one-server run "修好失败的测试，并说明原因" --workdir /srv/app
 
 `run` 把任务原样交给在这个文件夹里干活的工作组，等它交付；不写 `--workdir` 时用当前文件夹。服务器没在跑时，它会为这个任务先启动一个，做完再停掉（加 `--keep-server` 就留着）；`--model`、`--effort`、`--connection` 只管这一次运行，见[只为一次运行换](#只为一次运行换)。服务器在跑、而你给的这几项和它用的不一样时，它会拒绝，不会悄悄换模型。
 
-进度写到 stderr，每一步一行（`--quiet` 不写）。工作组交回后，还要等全队歇下来，`--idle` 秒（默认 60）里不再调用模型，才算交付，这样还在复核的 Agent 不会被打断。交付写到 stdout（`--json` 时改为打印 `run.json`），也写进文件夹里的 `.the-one/` 目录（`--out` 可以换地方）：
+进度写到 stderr，每一步一行（`--quiet` 不写）。工作组交回后，还要等全队歇下来，`--idle` 秒（默认 15，加 `--assistant` 时 60）里不再调用模型，才算交付，这样还在复核的 Agent 不会被打断。交付写到 stdout（`--json` 时改为打印 `run.json`），也写进文件夹里的 `.the-one/` 目录（`--out` 可以换地方）：
 
 - `delivery.md`：交付全文，后面附这次的提问和回答；
 - `run.json`：结果、提问和回答、用量，以及 git 里哪些已跟踪的文件变了；
 - `trajectory.json`：每个 Agent 看到了什么、做了什么；
+- `requests.jsonl`：这次运行的每次模型请求一行，按先后排：哪个 Agent、模型和连接，输入 token 和其中从提示词缓存读出的、输出和推理 token，费用和耗时，带了几张图、多少图片字节；连接压缩请求体时（凭据文件里 `openai-responses` 连接的 `metadata` 写了 `"requestCompression": "gzip"`），还有每个请求体实际发出的字节数。只有数字和标签，没有提示、回复和错误原文；`run.json` 的 `requests` 写着合计。
 - `.gitignore`：让 git 忽略这个目录。
 
 团队的会话文件夹（它的笔记、清单和临时文件）不在这个文件夹里，而在服务器的数据目录里（`~/.local/share/the-one-server/sessions/`），不会混进你的项目。每个任务都会成为一个独立的[事项](../the-one-app/matters)，以任务的第一行命名，做完就自动关上；`--matter MATTER_ID` 把它放到已有的事项上。这件事由命令自己跟着，所以工作组的提问和交付不会叫醒主助手（加 `--assistant` 时不一样，见下）。
 
-- `--team`：工作组模板的 id。默认是官方空间里做软件的模板 `polished_software_dev`；`deep_research` 做研究和综述。
+- `--team`：工作组模板的 id。默认是官方空间里的通用组 `polished_software_dev`；`data_analysis` 是数据分析组，从数据里找答案。
 - `--on-question ask|answer|stop`：`ask` 在终端里问你，有终端时默认用它；`answer` 让工作组自己定，并在交付里说明定了什么，没有终端时默认用它；`stop` 结束这次运行。
 - `--timeout`：工作组最多用多久，比如 `45m` 或 `1h30m`（默认 3 小时）。
 - 任务写成 `-` 时从 stdin 读。

@@ -172,16 +172,17 @@ the-one-server run "Fix the failing tests and say what caused them" --workdir /s
 
 `run` hands the task, word for word, to a working group in the folder, and waits for its delivery; without `--workdir` it uses the current folder. If no server is running, it starts one for the task and stops it afterwards (`--keep-server` leaves it running); `--model`, `--effort` and `--connection` apply to that run alone, as described in [For one run only](#for-one-run-only). If a server is running with other settings than the ones you give, it refuses rather than switch.
 
-Progress goes to stderr, one line per step (`--quiet` leaves it out). Once the working group hands its work back, the command waits for the whole team to rest, with no model call for `--idle` seconds (60 by default), before it counts as delivered, so an Agent still reviewing is not cut off. The delivery goes to stdout (`--json` prints `run.json` instead) and into `.the-one/` in the folder (`--out` puts it elsewhere):
+Progress goes to stderr, one line per step (`--quiet` leaves it out). Once the working group hands its work back, the command waits for the whole team to rest, with no model call for `--idle` seconds (15 by default, 60 with `--assistant`), before it counts as delivered, so an Agent still reviewing is not cut off. The delivery goes to stdout (`--json` prints `run.json` instead) and into `.the-one/` in the folder (`--out` puts it elsewhere):
 
 - `delivery.md`: the full delivery, followed by the questions asked and how they were answered;
 - `run.json`: the result, the questions and answers, the usage, and which tracked files changed in git;
 - `trajectory.json`: what each Agent saw and did;
+- `requests.jsonl`: one line per model request of the run, oldest first: the Agent, model and connection, input tokens and those read from the prompt cache, output and reasoning tokens, cost and time taken, and how many images it carried and their bytes; on a connection that compresses its request bodies (an `openai-responses` connection whose `metadata` in the credentials file says `"requestCompression": "gzip"`), also the bytes each request body took. Numbers and labels only, no prompt, reply or error text; `requests` in `run.json` gives the totals.
 - `.gitignore`: so git ignores the folder.
 
 The team's session folder, with its notes, lists and scratch files, is not in your folder but in the server's data folder (`~/.local/share/the-one-server/sessions/`), so none of it mixes with your project. Each task becomes a [matter](../the-one-app/matters) of its own, named after its first line and closed once done; `--matter MATTER_ID` adds it to an existing one. The command follows that matter itself, so the working group's questions and deliveries do not wake the main assistant (with `--assistant` this is different; see below).
 
-- `--team`: the working-group template, by id. The default is `polished_software_dev`, the official Space's template for software work; `deep_research` does research and synthesis.
+- `--team`: the working-group template, by id. The default is `polished_software_dev`, the official Space's General group; `data_analysis`, the Data analysis group, answers questions from data.
 - `--on-question ask|answer|stop`: `ask` asks you in the terminal, the default when there is one. `answer` tells the working group to decide by itself and say what it decided in the delivery, the default otherwise. `stop` ends the run.
 - `--timeout`: how long the working group may take, for example `45m` or `1h30m` (3 hours by default).
 - `-` as the task reads it from stdin.
