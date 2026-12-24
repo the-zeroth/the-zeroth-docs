@@ -10,7 +10,7 @@ A matter is one thing you care about, such as a feature, a shop or a trip, kept 
 - The main assistant opens most of them: when something you ask needs more than one answer, it opens a matter and gives the work to a working group in the same step. See [The main assistant](./main-assistant).
 - You can open one yourself with **Open one yourself** in the Matters overview, to collect notes before you hand something over.
 - A working group can open a sub-matter for part of its work (see below).
-- An outside program that uses your teams puts each task it brings on a matter: the one it names, or a new one. From the second task on, what the same program gives in the same project folder goes under one matter. See [Phone channel and outside callers](./remote).
+- An outside program that uses your teams puts each task it brings on a matter: the one it names, or a new one. From the second task on, what the same program gives in the same project folder goes under one matter. That program handles the questions and deliveries of this work itself, so they do not wait for you. See [Outside callers](./remote#outside-callers).
 
 A matter is not a single run. Several working groups can work on it at the same time or one after another, and for a while none may. Matters belong to the Space you are in.
 
@@ -22,11 +22,11 @@ That line says one of these, in the same words as in the Matters overview and on
 
 | The line says | What it means |
 | --- | --- |
-| **At its usage limit; waits for you** | Its work paused at the limit you set. Resume it on the matter's page. |
+| **Paused by a usage limit** | Its work, or the work of a sub-matter, paused at the limit you set. See why or resume it on the matter's page. |
 | **A model connection needs you** | A model connection refused its group's work (a key, access or the plan), and only you can fix it. |
 | **To answer: 1**, **To judge: 2**, or **1 to answer, 2 to judge** | Questions and deliveries wait for you, its sub-matters' included. |
 | **A working group did not finish** | A group's run failed. |
-| **Hitting errors; retrying by itself**, or **Members hitting errors: 2; retrying** | Agents keep failing and keep retrying on their own. |
+| **Error; retrying by itself**, or **Errors in 2; retrying** | Agents keep failing and keep retrying on their own. |
 | **A working group is at it**, or **Working groups at it: 2** | Work is going on. |
 | **Queued** | Its group finishes another matter's work first. |
 | A sentence of its own | Nothing above applies, so you see the one-line summary the main assistant keeps current. |
@@ -44,11 +44,11 @@ A matter with sub-matters has an arrow in front that expands or collapses it, an
 
 To bring several matters together, drag one onto another, or tick several and choose **Move selected (3)**. The **⋯** menu of each row has **Move under…** too, and **Move to top level** on a sub-matter. A matter you put under another becomes its sub-matter, and its own sub-matters move with it.
 
-At the top right, **New matter: tell the assistant** takes you to the main assistant's composer, and **Open one yourself** opens a matter by hand, for when you want to collect notes before you hand something over. Give it a **Title**, say **What it is and where it should get to**, choose **Open matter**, and you land on its board. The assistant sees it among its matters; tell it what to do with it.
+At the top right, **New matter: just ask** takes you to the main assistant's composer, and **Open one yourself** opens a matter by hand, for when you want to collect notes before you hand something over. Give it a **Title**, say **What it is and where it should get to**, choose **Open matter**, and you land on its board. The assistant sees it among its matters; tell it what to do with it.
 
 ## The header
 
-Open a matter and the top of its page shows its title, its one-line summary (**No summary yet** before it has one), chips such as **Closed** and **Always on**, and what it has **Spent** (see [Spending and limits](#spending-and-limits) below). A sub-matter's title has **Sub-matter** over it and a **Back to …** link to the matter it is under.
+Open a matter and the top of its page shows its title, its one-line summary (**No summary yet** before it has one), chips such as **Closed** and **Always on**, and its **Estimated spend** (see [Spending and limits](#spending-and-limits) below). On an open matter, the next line is **Change model for this matter only** (see [A model for this matter only](#a-model-for-this-matter-only)). A sub-matter's title has **Sub-matter** over it and a **Back to …** link to the matter it is under.
 
 The matter's buttons sit at the top right of the window:
 
@@ -68,11 +68,12 @@ Under the header is the matter's board, in two columns.
 On the left, from the top:
 
 - **Waiting for you**: what waits for you on this matter or its sub-matters, such as a group's question or a delivery that waits for your verdict, each with the working group it came from. These are the same cards as in the main assistant's conversation, in the strip above it and on the Panorama, and you answer, judge or resume right on them (see [Waiting for you and deliveries](./needs-you)). Only the latest delivery of a piece of work waits here; earlier ones become history. Once you have handled a question or delivery, the board's own **Question** or **Delivery** card for it is under Progress.
+- **For … to handle**: there only while work an outside program gave waits for that program. Each program has a section, folded at first, with its name and a count, such as **For the command line to handle · 2**. It holds what the groups asked that program, delivered to it or could not finish, and none of it counts as waiting for you. Open it for the same cards, and step in whenever you like (see [Whoever gives the work settles it](./remote#whoever-gives-the-work-settles-it)).
 - **Working groups**: a card for each group working on the matter, with how many Agents are at work beside the heading. Each card draws the group's Agents now, as [Panorama](./panorama) draws them: one row per Agent, saying whether it is thinking, calling a tool, waiting for someone or stuck on an error. Beside them are the work it was given, its folder and the card's buttons (see [Cards](#cards) below). Clicking an Agent opens Panorama's panel beside the board, with what it is doing and just did, **Open conversation** and **Open theater**; Esc closes it. The groups of the open sub-matters under this one are drawn here too, each linking to its sub-matter.
 - **Readings and panels**: data cards and panel cards, which need the width.
 - **Progress**: everything else, newest first and grouped by day, each entry with the time it last changed. Long text starts folded.
 
-When nothing waits for you and no group is at work, the left column opens differently: first **Latest delivery**, the whole card of the last delivery with your verdict and its evidence pack; then **Files this work made**, each opening the file; then the readings and panels, the working groups and the progress. A matter no group was given yet says **Nobody is working on this yet**, with **Tell the main assistant**.
+When nothing waits for you or for an outside program and no group is at work, the left column opens differently: first **Latest delivery**, the whole card of the last delivery with your verdict and its evidence pack; then **Files this work made**, each opening the file; then the readings and panels, the working groups and the progress. A matter no group was given yet says **Nobody is working on this yet**, with **Tell the main assistant**.
 
 On the right, **The matter itself**:
 
@@ -99,7 +100,7 @@ Everyone writes the same kinds of cards, except four that The One keeps in step 
 | **Files** | Anyone | File paths, one per line. | Open the files; add, edit, remove. |
 | **Data** | The main assistant or a working group | What a source says now: a Plugin tool, a file or folder, a web page or a command, shown as a number, a table, a line chart or text. | **Read now**, **Pin**, rename, remove. |
 | **Panel** | The main assistant or a working group | A Plugin tool's panel, pinned to the board for you to use. | Use the panel, **Reload**, rename, remove. |
-| **Working group** | The One | A group at work on the matter: its state, what it was **Asked for**, its **Folder** and who talked to it last. | **Talk to this group**, **Pause** or **Resume**, **Do this first**, **Retry now**. See [Working groups](./working-groups). |
+| **Working group** | The One | A group at work on the matter: its state, what it was **Asked for**, its **Folder**, the model its last reply came from and who talked to it last. | **Talk to this group**, **Pause** or **Resume**, **Do this first**, **Retry now**. See [Working groups](./working-groups). |
 | **Question** | The One | A question a group asked, with its options, and who answered it. | **Answer** opens the asking Agent's conversation. |
 | **Delivery** | The One | Work a group handed back, how that piece of work stands, and its **Evidence**. | **Accept**, **Rework**, **Give up**; **Open the conversation**. |
 | **Cadence** | The One | The matter's triggers: what each waits for, where its work goes, and its next and last fire. | **Fire now**, **Pause** or **Resume**. See [Triggers and running in the background](./triggers). |
@@ -130,20 +131,42 @@ Every save of a card keeps a version, and a removed card keeps its history. If s
 
 ## Spending and limits
 
-**Spent**, in the header, shows one figure at rest: the cost, or the tokens when no price is known. Click it to open a line with the cost, the tokens, how many of them were **unattended** and the limit (**no limit**, or **limit** and the cap), with **Set a limit** or **Change** beside it. Hover the figures for the number of model calls, how much came from cache, and how many calls had no price.
+**Estimated spend**, in the header, shows one figure at rest: about what the work cost, or the tokens when no price is known; a + after it means some calls had no price and are not counted in it. Click it to open a line with the cost, the tokens, how many of them were **unattended** and the limit (**No limit**, or **Limit** and the cap), with **Set limit** or **Change limit** beside it. Hover the figures for the number of model calls, how much came from cache, and how many calls had no price. Below that, each model has a line of its own with what it cost and the tokens it used.
+
+The money is **Estimated by model, not a bill**; what you really pay is on your provider's bill. Calls without a price are left out of the cost, and the page says how many there were. Usage from before 0.5.7 was not recorded by model, so it is in the total only.
 
 It counts every model response the matter's working groups got while they worked on it, its sub-matters included. Unattended is what the groups spent since you last stepped in: a message, an answer, an edit or a retry of yours to one of its groups, or words of yours that the main assistant passed on.
 
-**Set a limit** caps the unattended spending, in millions of tokens (at least 0.01, that is 10,000 tokens). When the groups reach it, the work pauses at its next checkpoint (a step under way finishes first), a banner under the header says how much was spent, and you get a notice. **Resume**, in the banner, lets the work go on and starts the count over. **Change** edits the cap, or **Remove the limit**.
+**Set limit** caps the unattended spending, in **million tokens** or **USD**, at least 0.01 (0.01 million tokens is 10,000 tokens). When the groups reach it, the work pauses at its next checkpoint (a step under way finishes first, so it can go a little over), a banner in the header says why it paused and how much was spent, and you get a notice. **Resume**, in the banner, lets the work go on and starts the count over. **Change limit** changes the cap or its unit, or takes it away with **Remove limit**.
 
-- A limit covers the matter's sub-matters too.
-- Shortly before the limit (at 80%), the Agents at work are told that the matter's work will pause there.
+- At 80% you get a notice, and the page says how much of the limit is used. The Agents at work are told too that the matter's work will pause there.
+- A limit in USD also pauses the work on a call without a price, because The One cannot tell whether it went over. You can switch the limit to tokens and then resume.
+- A limit covers the matter's sub-matters too. The limits of every matter above count, and the first one reached pauses the work. When it paused at the limit of a matter above, the sub-matter's page names that matter, and **Open the matter above** takes you there to see why or to resume.
 - A group that also works for other matters goes on with their work while this matter's work waits.
-- The main assistant sets a limit, or resumes paused work, only on your word.
+- The main assistant sets or removes a limit, or resumes paused work, only on your word. It can set one in tokens only; a limit in USD is yours to set on the matter's page.
+
+## A model for this matter only
+
+To run one matter on another model without touching your other matters, choose **Change model for this matter only** in its header, pick one, then choose **Apply**:
+
+- the **Main model**, or one of the kinds of work under **Models by task**;
+- a configuration saved before, under **Other saved configurations**;
+- **Another model…**: pick a model connection, then a model on it. As when you save the main model, The One connects first and uses it only when the service answers (see [Checked before saving](./settings/api-configuration#checked-before-saving));
+- **Use each group’s original models**, to stop choosing one for this matter.
+
+From then on the matter's working groups run on it, ahead of the models their roles and the groups have, and so do its sub-matters with no choice of their own. Your other matters and the main assistant stay as they are. The turn under way finishes on the old model; the next turn uses the new one. A sub-matter's page says which model was **Selected in “…”, the matter above**, and you can still choose one for it alone.
+
+The header says which model is **Selected for this matter**. **Last model used**, on a working group's card, is the model that group's last reply really came from, so right after a change it can still be the old one. A group that also works for other matters does their work on its original models.
+
+If the configuration you chose is deleted later, the matter's groups fail with a message asking you to choose another one here; they are not quietly moved to a different model.
+
+The main assistant cannot make this choice for you. Ask it to do a piece of work on another model, and it starts a new working group for that (see [Which model wins](./capabilities/models#which-model-wins)).
 
 ## Changes and undo
 
-Below the board, **Changes** counts the files the matter's working groups changed and how many of them can be put back; open it for the list. **Undo these changes** shows a preview first, then puts each file back the way it was before this matter's work first changed it, its sub-matters' work included. Files changed since then are left alone unless you say so. The undo is recorded too, so you can undo it in turn. See [Action log, undo and stopping](./action-log).
+Below the board, **Changes** counts the files the matter's working groups changed and how many of them can be put back; open it for the list. The list is read again after each delivery. While a group is still at work and there is nothing to list yet, it says **A group is still at work. The files it changes are listed here when it delivers.** When a delivery says it changed files and the list does not have them yet, it says **The delivery records changes. The file list has not caught up.**, and **Retry** beside it reads the list again.
+
+**Undo these changes** shows a preview first, then puts each file back the way it was before this matter's work first changed it, its sub-matters' work included. Files changed since then are left alone unless you say so. The undo is recorded too, so you can undo it in turn. See [Action log, undo and stopping](./action-log).
 
 ## Closing and reopening
 
@@ -170,9 +193,10 @@ A working group can open a sub-matter for a part of its work that has its own go
 - A sub-matter's questions go first to the group that opened it. The question card says so, and what you tell the asking Agent directly answers it too.
 - Its deliveries go to that group, which uses them (**Handed to the group that opened it**); they do not wait for you.
 - What it spends counts toward every matter above it, and their limits cover it.
+- Unless you choose a model for it alone, it runs on the model chosen for the matter above it (see [A model for this matter only](#a-model-for-this-matter-only)).
 - Closing a sub-matter stops only its own work; closing the matter above it stops it too, and puts away what waits on it.
 
-**Make it a matter of its own** lifts a sub-matter to the top level. It joins the matters in the sidebar, the Panorama and the main assistant's list, and from then on what it spends counts toward it alone; what it spent before stays counted where it was. Its questions still go first to the group that opened it.
+**Make it a matter of its own** lifts a sub-matter to the top level. It joins the matters in the sidebar, the Panorama and the main assistant's list, and from then on what it spends counts toward it alone; what it spent before stays counted where it was. The limit and the model chosen for the matter it was under no longer cover it. Its questions still go first to the group that opened it.
 
 ## Always on, and the evolution matter
 

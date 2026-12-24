@@ -65,7 +65,7 @@ Give the server a sign-in of its own rather than a copy of another machine's: wh
 
 ## Choose the models
 
-As on the desktop, the server has one **main model** and five **slots**: `planning`, `coding`, `vision`, `writing` and `fast`. The official Space's roles bind these slots by the work they do, and each slot runs on the main model at its own thinking depth: `high` for `planning`, `max` for `coding`, `medium` for `vision` and `writing`, and `low` for `fast`. So once you choose a main model, every team can run; to split the work further, give a slot a model of its own, from any provider. See [Models](../the-one-app/capabilities/models).
+As on the desktop, the server has one **main model** and five **kinds of work**, which the command and `settings.json` call slots: `planning`, `coding`, `vision`, `writing` and `fast`. The official Space's roles are set to them by the work they do, and each runs on the main model at its own thinking depth: `high` for `planning`, `max` for `coding`, `medium` for `vision` and `writing`, and `low` for `fast`. So once you choose a main model, every team can run; to split the work further, give a kind of work a model of its own, from any provider. See [Models](../the-one-app/capabilities/models).
 
 Choose the main model first:
 
@@ -73,7 +73,7 @@ Choose the main model first:
 the-one-server model set main claude-sonnet-4-5 --effort medium
 ```
 
-The main model and the slots you change are kept in `~/.config/the-one-server/settings.json`, which names connections by id and holds no key:
+The main model and the kinds of work you change are kept in `~/.config/the-one-server/settings.json`, which names connections by id and holds no key:
 
 ```json
 {
@@ -86,9 +86,9 @@ The main model and the slots you change are kept in `~/.config/the-one-server/se
 }
 ```
 
-`model`, `effort` and `connection` belong to the main model; `connection` may be left out (how one is chosen is below). `slots` holds only the slots you changed: a slot with only an `effort` still runs on the main model, at that depth; a slot with a `model` runs on a model of its own. Slots not written there follow the main model at the depth they ship with.
+`model`, `effort` and `connection` belong to the main model; `connection` may be left out (how one is chosen is below). `slots` holds only the kinds of work you changed: one with only an `effort` still runs on the main model, at that depth; one with a `model` runs on a model of its own. Those not written there follow the main model at the depth they ship with.
 
-`the-one-server model` lists the model and depth the main model and each slot really run on, and whether a slot follows the main model or has a model of its own:
+`the-one-server model` lists the model and depth the main model and each kind of work really run on, and whether each follows the main model or has a model of its own:
 
 ```
 main      claude-sonnet-4-5 · medium   (anthropic)
@@ -108,26 +108,26 @@ the-one-server model set writing --follow-main     # back to the main model, at 
 the-one-server model set coding --effort default   # back to the depth it ships with (for main: the model's own)
 ```
 
-A model given without `--connection` keeps the connection written before. A slot that follows the main model cannot name a connection of its own; give it a model first. A wrong slot, depth or connection writes nothing and exits with code 2. Once written, the command prints the new table, and a running server applies the change within about 10 seconds, without a restart. Editing `settings.json` by hand works the same way.
+A model given without `--connection` keeps the connection written before. A kind of work that follows the main model cannot name a connection of its own; give it a model first. A wrong kind of work, depth or connection writes nothing and exits with code 2. Once written, the command prints the new table, and a running server applies the change within about 10 seconds, without a restart. Editing `settings.json` by hand works the same way.
 
 Write the model id the way the connection's service takes it. For OpenAI (including a ChatGPT sign-in), Anthropic and Gemini, use the bare id, such as `claude-sonnet-4-5`, or add the provider's prefix, as in `anthropic/claude-sonnet-4-5`: the server drops it before sending the request, and uses it only to choose the connection. For OpenRouter and custom servers, write the id as the service names it, slash included.
 
-The main model runs on the connection that `--connection` (or `THE_ONE_CONNECTION`) names, or else the one `connection` names in `settings.json`. When neither does, the server uses the credentials file's `default`, or else picks one by the model id's prefix or by their order; with several connections, name the one to use with `connection` or `default`. A slot with a model of its own and no connection runs on the provider its model id's prefix names, when that provider has a connection, and otherwise on the main model's connection.
+The main model runs on the connection that `--connection` (or `THE_ONE_CONNECTION`) names, or else the one `connection` names in `settings.json`. When neither does, the server uses the credentials file's `default`, or else picks one by the model id's prefix or by their order; with several connections, name the one to use with `connection` or `default`. A kind of work with a model of its own and no connection runs on the provider its model id's prefix names, when that provider has a connection, and otherwise on the main model's connection.
 
 ### Models the official Space names
 
-The official Space the server uses names the models its teams run on (see [Models](../the-one-app/capabilities/models#the-official-space-and-its-copies)): the main model `openai/gpt-6.3-astra`, with the five slots following it at the depths they ship with, and `openai/gpt-6.2-sol` for the main model and all five slots of the Customer service group, `customer_service`, and the Design studio, `frontend_design_studio`. These models run where a connection on the server serves them, an OpenAI or OpenRouter key in the environment included; the main model and slots in `settings.json` run only where they cannot (those two groups first fall back to the official Space's models). When `start`, `serve` or `run` is given `--model`, `--effort` or `--connection` (or the matching variables), that run ignores the models the official Space and the groups name: see [For one run only](#for-one-run-only). `status` and `start` say which main model actually runs.
+The official Space the server uses names the models its teams run on (see [Models](../the-one-app/capabilities/models#the-official-space-and-its-copies)): the main model `openai/gpt-6.3-astra`, with the five kinds of work following it at the depths they ship with, and `openai/gpt-6.2-sol` for the main model and all five kinds of work of the Customer service group, `customer_service`, and the Design studio, `frontend_design_studio`. These models run where a connection on the server serves them, an OpenAI or OpenRouter key in the environment included; the main model and kinds of work in `settings.json` run only where they cannot (those two groups first fall back to the official Space's models). When `start`, `serve` or `run` is given `--model`, `--effort` or `--connection` (or the matching variables), that run ignores the models the official Space and the groups name: see [For one run only](#for-one-run-only). `status` and `start` say which main model actually runs.
 
 ### For one run only
 
 `--model`, `--effort` and `--connection` on `start`, `serve` and `run` (or the variables `THE_ONE_MODEL`, `THE_ONE_EFFORT` and `THE_ONE_CONNECTION`) apply to that run alone, over the models the official Space names and `settings.json`; a flag beats a variable.
 
-- `--model` is the run's main model, and the slots that follow the main model follow it; the main model's written depth still applies. Without `--connection`, the connection written in `settings.json` still applies, unless the model id's prefix names another provider that has a connection: with an Anthropic connection in `settings.json`, for example, `--model openai/gpt-6.2-sol` runs on the OpenAI connection.
-- `--effort` is the run's thinking depth: the main model, and every slot that `settings.json` gives no depth of its own (a slot with its own model too), run at it; a slot with a written depth keeps that. Without `--effort`, each slot runs at its own depth. The depths are `none`, `minimal`, `low`, `medium`, `high`, `xhigh` and `max`.
+- `--model` is the run's main model, and the kinds of work that follow the main model follow it; the main model's written depth still applies. Without `--connection`, the connection written in `settings.json` still applies, unless the model id's prefix names another provider that has a connection: with an Anthropic connection in `settings.json`, for example, `--model openai/gpt-6.2-sol` runs on the OpenAI connection.
+- `--effort` is the run's thinking depth: the main model, and every kind of work that `settings.json` gives no depth of its own (one with its own model too), run at it; one with a written depth keeps that. Without `--effort`, each kind of work runs at its own depth. The depths are `none`, `minimal`, `low`, `medium`, `high`, `xhigh` and `max`.
 
-A server started with `--model` or `THE_ONE_MODEL` keeps that main model for as long as it runs, so `model set main` applies only after you stop and start it; changes to the slots still apply within about 10 seconds.
+A server started with `--model` or `THE_ONE_MODEL` keeps that main model for as long as it runs, so `model set main` applies only after you stop and start it; changes to the kinds of work still apply within about 10 seconds.
 
-Agents can change the models too, for example when you ask the main assistant to give writing another model: changes to the main model and the slots go into `settings.json` and survive a restart, and configurations Agents save by name go into `model-presets.json` in the same folder. On an upgrade from a version before the slots, the preset an Agent had made active is the main model: the first `start`, `model set` or change by an Agent moves it into `settings.json`, once.
+Agents can change the models too, for example when you ask the main assistant to give writing another model: changes to the main model and the kinds of work go into `settings.json` and survive a restart, and configurations Agents save by name go into `model-presets.json` in the same folder. On an upgrade from a version without the five kinds of work, the preset an Agent had made active is the main model: the first `start`, `model set` or change by an Agent moves it into `settings.json`, once.
 
 ## Start, check and stop
 
@@ -140,7 +140,7 @@ the-one-server serve    # in the foreground, until Ctrl-C
 
 `start` waits up to 8 minutes and `stop` up to 1 minute; `--timeout` changes either, in seconds. Without a main model, `start` and `serve` do not start and tell you to choose one with `model set main` or to pass `--model`. If the server is already running, `start` only says so and keeps its model; to change models, use `model set` (see [Choose the models](#choose-the-models)). `status --json` prints the same as JSON, and `serve --verbose` also prints the backend's output. The backend's local address takes a free port; `start`, `serve` and `run` take `--port` to choose one.
 
-Exit codes: 0 done; 1 failed, for example the server did not start or stop, or a sign-in or a Plugin change did not go through; 2 a configuration problem, such as missing credentials, no main model chosen, a credentials file with the wrong mode, or a slot, depth or connection `model set` cannot use; 3 a command that needs a running server (`status`, `sign-in`, `plugins`) found none.
+Exit codes: 0 done; 1 failed, for example the server did not start or stop, or a sign-in or a Plugin change did not go through; 2 a configuration problem, such as missing credentials, no main model chosen, a credentials file with the wrong mode, or a kind of work, depth or connection `model set` cannot use; 3 a command that needs a running server (`status`, `sign-in`, `plugins`) found none.
 
 ### Run it as a service
 
@@ -213,6 +213,7 @@ While the server runs, the same user gives it work directly with `the-one`, with
 the-one teams                                                              # the working groups you can give work
 the-one run polished_software_dev "what to do" --project-path /srv/app     # give one a task
 the-one check TASK_ID                                                      # wait for it again
+the-one accept TASK_ID                                                     # accept its delivery
 the-one ask "what you want to say"                                         # talk to the main assistant
 ```
 
@@ -272,7 +273,7 @@ the-one-server doctor
 | What | Where |
 | --- | --- |
 | Data: Spaces, runs and logs (`logs/`, the latest 20 kept) | `~/.local/share/the-one-server` (`--data-dir`, `THE_ONE_SERVER_DATA_DIR`) |
-| Configuration: credentials, model settings (`settings.json`: the main model and the slots), configurations saved by name (`model-presets.json`), Plugin settings, MCP sign-ins | `~/.config/the-one-server` (`--config-dir`, `THE_ONE_SERVER_CONFIG_DIR`) |
+| Configuration: credentials, model settings (`settings.json`: the main model and the kinds of work), configurations saved by name (`model-presets.json`), Plugin settings, MCP sign-ins | `~/.config/the-one-server` (`--config-dir`, `THE_ONE_SERVER_CONFIG_DIR`) |
 
 When `XDG_DATA_HOME` or `XDG_CONFIG_HOME` is set, the folder is `the-one-server` inside it instead. `--data-dir`, `--config-dir` and `--credentials-file` go before the command, as in `the-one-server --data-dir /srv/the-one start`, and every command needs the same ones; the variables are simpler.
 

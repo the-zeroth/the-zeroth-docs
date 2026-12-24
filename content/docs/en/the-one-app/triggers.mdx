@@ -42,9 +42,12 @@ Each row shows:
 
 - the name, the status (**Waiting**, **Watching**, **Listening**, **By hand**, **Off**…) and labels such as **Made by an Agent**, **Built in** and **Notifies when done**;
 - when it fires and what it does, for example "Every day at 09:00 · Goes to the main assistant" or "Wakes the Agent writer";
+- for a schedule, one more line with what it needs: it runs **Only while the computer is awake and the app runs, if only in the background**; whether a missed run is made up; and that each run **uses a model, may cost money**;
 - the next and the last fire, and any trouble, such as a source it cannot look at. While every trigger is paused, no next fire is shown.
 
-On the right: the on/off switch; **Fire now**, which runs it once even when it is off; **Edit**; **Source**, the trigger as the app stores it, read-only; and **Delete**. Right after you delete one, a line with **Restore** appears above the list and puts it back; once you leave the page, that line is gone. A deleted trigger is kept for 90 days, and an Agent that knows its id can restore it in that time.
+On the right: **Turn off** (**Turn on** while it is off); **Fire now**, which runs it once even when it is off; **Edit**; **Source**, the trigger as the app stores it, read-only; and **Delete**. Right after you delete one, a line with **Restore** appears above the list and puts it back; once you leave the page, that line is gone. A deleted trigger is kept for 90 days, and an Agent that knows its id can restore it in that time.
+
+When a trigger's work belongs to a matter, a limit on that matter caps what it can spend; see [Spending and limits](./matters#spending-and-limits).
 
 Click a row to see its **Fires**: the message the Agent gets, and for each fire its reason, outcome, the first new items it brought, any error and retry, and a link to the work it started.
 

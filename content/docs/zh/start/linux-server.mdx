@@ -65,7 +65,7 @@ the-one-server login codex
 
 ## 选模型
 
-和桌面版一样，服务器上有一个**主模型**，外加五个**能力槽**：`planning`（规划）、`coding`（编码）、`vision`（视觉）、`writing`（写作）和 `fast`（快速）。官方空间的角色按干的活绑这些槽；槽默认都跑在主模型上，各按自己的思考深度：`planning` 是 `high`，`coding` 是 `max`，`vision` 和 `writing` 是 `medium`，`fast` 是 `low`。所以选好主模型，每个团队就都能跑；想细分时，再给某个槽换一个模型，可以是别家的。见[模型](../the-one-app/capabilities/models)。
+和桌面版一样，服务器上有一个**主模型**，外加五个**工作类型**（命令和 `settings.json` 里叫 slot）：`planning`（规划）、`coding`（编码）、`vision`（视觉）、`writing`（写作）和 `fast`（快速）。官方空间的角色按干的活选好了工作类型；它们默认都用主模型，各按自己的思考深度：`planning` 是 `high`，`coding` 是 `max`，`vision` 和 `writing` 是 `medium`，`fast` 是 `low`。所以选好主模型，每个团队就都能跑；想细分时，再给某一类工作换一个模型，可以是别家的。见[模型](../the-one-app/capabilities/models)。
 
 先选主模型：
 
@@ -73,7 +73,7 @@ the-one-server login codex
 the-one-server model set main claude-sonnet-4-5 --effort medium
 ```
 
-主模型和改过的槽都存在 `~/.config/the-one-server/settings.json` 里，只写连接的 id，不写密钥：
+主模型和改过的工作类型都存在 `~/.config/the-one-server/settings.json` 里，只写连接的 id，不写密钥：
 
 ```json
 {
@@ -86,9 +86,9 @@ the-one-server model set main claude-sonnet-4-5 --effort medium
 }
 ```
 
-`model`、`effort` 和 `connection` 是主模型的，`connection` 可以不写（怎么选见下）。`slots` 里只有改过的槽：只写了 `effort` 的槽仍跑在主模型上，按这个深度；写了 `model` 的槽跑在自己的模型上。没写的槽跟随主模型，用出厂深度。
+`model`、`effort` 和 `connection` 是主模型的，`connection` 可以不写（怎么选见下）。`slots` 里只有改过的工作类型：只写了 `effort` 的仍跑在主模型上，按这个深度；写了 `model` 的跑在自己的模型上。没写的跟随主模型，用出厂深度。
 
-`the-one-server model` 列出主模型和每个槽真正用的模型和深度，以及它是跟随主模型，还是有自己的模型：
+`the-one-server model` 列出主模型和每个工作类型真正用的模型和深度，以及它是跟随主模型，还是有自己的模型：
 
 ```
 main      claude-sonnet-4-5 · medium   (anthropic)
@@ -108,26 +108,26 @@ the-one-server model set writing --follow-main     # 回到跟随主模型，深
 the-one-server model set coding --effort default   # 回到出厂深度（对 main 是模型自己的默认）
 ```
 
-给了模型、没给 `--connection` 时，原来写的连接留着。跟随主模型的槽不能单独指定连接，要先给它一个自己的模型。槽名、深度或连接不对时什么都不写，退出码是 2。改好后它打印新的表；服务器在跑时，大约 10 秒内用上，不用重启。手改 `settings.json` 也一样生效。
+给了模型、没给 `--connection` 时，原来写的连接留着。跟随主模型的工作类型不能单独指定连接，要先给它一个自己的模型。工作类型、深度或连接写得不对时什么都不写，退出码是 2。改好后它打印新的表；服务器在跑时，大约 10 秒内用上，不用重启。手改 `settings.json` 也一样生效。
 
 模型 id 照所用连接的服务的写法写。OpenAI（包括用 ChatGPT 账号登录的连接）、Anthropic 和 Gemini 用不带前缀的 id，比如 `claude-sonnet-4-5`；也可以带上这家的前缀，比如 `anthropic/claude-sonnet-4-5`，服务器发请求前会去掉它，前缀只用来选连接。OpenRouter 和自定义服务的 id 照它们自己的写法原样写，带斜杠的也照写。
 
-主模型走哪个连接：`--connection`（或 `THE_ONE_CONNECTION`）指定的，否则是 `settings.json` 里 `connection` 写的；都没有时，先用凭据文件的 `default`，再没有就按模型 id 的前缀或连接的先后挑一个。有几个连接时，用 `connection` 或 `default` 说清楚走哪一个。槽有自己的模型、又没写连接时，模型 id 的前缀是哪家、又配了这家的连接，就走这家的，否则走主模型的连接。
+主模型走哪个连接：`--connection`（或 `THE_ONE_CONNECTION`）指定的，否则是 `settings.json` 里 `connection` 写的；都没有时，先用凭据文件的 `default`，再没有就按模型 id 的前缀或连接的先后挑一个。有几个连接时，用 `connection` 或 `default` 说清楚走哪一个。工作类型有自己的模型、又没写连接时，模型 id 的前缀是哪家、又配了这家的连接，就走这家的，否则走主模型的连接。
 
 ### 官方空间写明的模型
 
-服务器用的官方空间写明了团队用哪些模型（见[模型](../the-one-app/capabilities/models#官方空间和它的副本)）：主模型 `openai/gpt-6.3-astra`，五个槽跟着它、用出厂深度；客服组 `customer_service` 和前端设计组 `frontend_design_studio` 的主模型和五个槽都写明用 `openai/gpt-6.2-sol`。服务器上有连接能跑这些模型时就用它们，环境变量里的 OpenAI 或 OpenRouter 密钥也算；`settings.json` 里的主模型和槽只用在它们跑不了的时候（那两个组先改用官方空间的，再用 `settings.json` 的）。`start`、`serve` 和 `run` 用了 `--model`、`--effort` 或 `--connection`（或对应的环境变量）时，这次运行不看官方空间和工作组写的模型，见下面的[只为一次运行换](#只为一次运行换)。`status` 和 `start` 写着主模型实际用的是哪个。
+服务器用的官方空间写明了团队用哪些模型（见[模型](../the-one-app/capabilities/models#官方空间和它的副本)）：主模型 `openai/gpt-6.3-astra`，五个工作类型跟着它、用出厂深度；客服组 `customer_service` 和前端设计组 `frontend_design_studio` 的主模型和五个工作类型都写明用 `openai/gpt-6.2-sol`。服务器上有连接能跑这些模型时就用它们，环境变量里的 OpenAI 或 OpenRouter 密钥也算；`settings.json` 里的主模型和工作类型只用在它们跑不了的时候（那两个组先改用官方空间的，再用 `settings.json` 的）。`start`、`serve` 和 `run` 用了 `--model`、`--effort` 或 `--connection`（或对应的环境变量）时，这次运行不看官方空间和工作组写的模型，见下面的[只为一次运行换](#只为一次运行换)。`status` 和 `start` 写着主模型实际用的是哪个。
 
 ### 只为一次运行换
 
 `start`、`serve` 和 `run` 的 `--model`、`--effort`、`--connection`（或环境变量 `THE_ONE_MODEL`、`THE_ONE_EFFORT`、`THE_ONE_CONNECTION`）只管这一次运行，盖过官方空间写的模型和 `settings.json`；命令行参数又优先于环境变量。
 
-- `--model` 是这次运行的主模型，跟随主模型的槽跟着换，主模型写的深度照用。没给 `--connection` 时，`settings.json` 里写的连接照用；只有模型 id 的前缀是另一家、又配了这家的连接时，才改走这家的。比如 `settings.json` 写的是 Anthropic 的连接，`--model openai/gpt-6.2-sol` 就走 OpenAI 的连接。
-- `--effort` 是这次运行的思考深度：主模型，以及 `settings.json` 里没写深度的每个槽（有自己模型的也算），都按它跑；写了深度的槽仍按写的跑。不给 `--effort` 时，各槽用自己的深度。深度可以是 `none`、`minimal`、`low`、`medium`、`high`、`xhigh` 或 `max`。
+- `--model` 是这次运行的主模型，跟随主模型的工作类型跟着换，主模型写的深度照用。没给 `--connection` 时，`settings.json` 里写的连接照用；只有模型 id 的前缀是另一家、又配了这家的连接时，才改走这家的。比如 `settings.json` 写的是 Anthropic 的连接，`--model openai/gpt-6.2-sol` 就走 OpenAI 的连接。
+- `--effort` 是这次运行的思考深度：主模型，以及 `settings.json` 里没写深度的每个工作类型（有自己模型的也算），都按它跑；写了深度的仍按写的跑。不给 `--effort` 时，各个工作类型用自己的深度。深度可以是 `none`、`minimal`、`low`、`medium`、`high`、`xhigh` 或 `max`。
 
-用 `--model` 或 `THE_ONE_MODEL` 起的服务器，这次运行的主模型一直是它们给的，`model set main` 要等它停掉再启动才用上；对槽的修改照样在 10 秒左右用上。
+用 `--model` 或 `THE_ONE_MODEL` 起的服务器，这次运行的主模型一直是它们给的，`model set main` 要等它停掉再启动才用上；对工作类型的修改照样在 10 秒左右用上。
 
-Agent 也能改模型，比如你让主助手给写作换一个模型：主模型和槽的修改写进 `settings.json`，重启后照用；Agent 按名字存的配置在同一个文件夹的 `model-presets.json` 里。从有能力槽之前的版本升级时，Agent 以前激活的那套预设就是主模型：第一次 `start`、`model set` 或 Agent 改模型时，它被搬进 `settings.json`，只搬这一次。
+Agent 也能改模型，比如你让主助手给写作换一个模型：主模型和工作类型的修改写进 `settings.json`，重启后照用；Agent 按名字存的配置在同一个文件夹的 `model-presets.json` 里。从还没有这五个工作类型的版本升级时，Agent 以前激活的那套预设就是主模型：第一次 `start`、`model set` 或 Agent 改模型时，它被搬进 `settings.json`，只搬这一次。
 
 ## 启动、查看和停止
 
@@ -140,7 +140,7 @@ the-one-server serve    # 在前台运行，按 Ctrl-C 停
 
 `start` 最多等 8 分钟，`stop` 最多等 1 分钟，都可以用 `--timeout` 改（单位是秒）。还没选主模型时，`start` 和 `serve` 不启动，提示你用 `model set main` 选一个，或者加 `--model`。服务器已经在跑时，`start` 只说一声，不换模型；要换，用 `model set`（见[选模型](#选模型)）。`status --json` 以 JSON 打印同样的内容，`serve --verbose` 把后端的输出也打印出来。后端的本机地址默认用一个空闲端口，`start`、`serve` 和 `run` 都可以用 `--port` 指定。
 
-退出码：0 成功；1 失败，比如服务器没起来或没停下，登录或插件改动没完成；2 配置不对，比如缺凭据、没选主模型、凭据文件权限不对，或者 `model set` 给的槽、深度或连接不对；3 需要服务器在跑的命令（`status`、`sign-in`、`plugins`）发现它没在跑。
+退出码：0 成功；1 失败，比如服务器没起来或没停下，登录或插件改动没完成；2 配置不对，比如缺凭据、没选主模型、凭据文件权限不对，或者 `model set` 给的工作类型、深度或连接不对；3 需要服务器在跑的命令（`status`、`sign-in`、`plugins`）发现它没在跑。
 
 ### 作为服务运行
 
@@ -213,6 +213,7 @@ the-one-server run "修好失败的测试，并说明原因" --workdir /srv/app 
 the-one teams                                                          # 能派活的工作组
 the-one run polished_software_dev "要做的事" --project-path /srv/app   # 派一个活
 the-one check TASK_ID                                                  # 接着等它
+the-one accept TASK_ID                                                 # 收下它的交付
 the-one ask "要说的话"                                                 # 和主助手说话
 ```
 
@@ -272,7 +273,7 @@ the-one-server doctor
 | 内容 | 位置 |
 | --- | --- |
 | 数据：空间、运行和日志（`logs/`，留最近 20 个） | `~/.local/share/the-one-server`（`--data-dir`、`THE_ONE_SERVER_DATA_DIR`） |
-| 配置：凭据、模型设置（`settings.json`：主模型和能力槽）、按名字存的模型配置（`model-presets.json`）、插件配置、MCP 登录 | `~/.config/the-one-server`（`--config-dir`、`THE_ONE_SERVER_CONFIG_DIR`） |
+| 配置：凭据、模型设置（`settings.json`：主模型和工作类型）、按名字存的模型配置（`model-presets.json`）、插件配置、MCP 登录 | `~/.config/the-one-server`（`--config-dir`、`THE_ONE_SERVER_CONFIG_DIR`） |
 
 设置了 `XDG_DATA_HOME` 或 `XDG_CONFIG_HOME` 时，目录改为它下面的 `the-one-server`。`--data-dir`、`--config-dir` 和 `--credentials-file` 要写在命令前面，比如 `the-one-server --data-dir /srv/the-one start`，而且每条命令都要给同样的值；用环境变量更省事。
 

@@ -41,6 +41,7 @@ The channel takes text only; an image or a file gets a reply saying so.
 - For work started on the computer, a question goes to the phone after a minute without an answer on the computer. Results stay on the computer unless you turn on **Also send results of work started on the computer**.
 - The main assistant's replies go to the phone while your last words to it came from the phone. Once you talk to it on the computer, they stay there.
 - A working group's question first waits for the main assistant to answer it, up to three minutes, as it does on the computer.
+- Work an outside program gave is that program's to handle, so its questions, results and failures do not go to the phone. What has passed to you is sent like work started on the computer (see [Whoever gives the work settles it](#whoever-gives-the-work-settles-it) below).
 - Questions, results and failures mention you, so the room marks them. When you answer a question on the computer, the phone gets a note that it was answered there.
 - Anything over 4,000 characters is cut, with a pointer to the full text on the computer, in the strip above the conversation.
 - Only the active Space's items are sent, as in the strip above the conversation.
@@ -59,7 +60,7 @@ The channel's own messages in the room are in Chinese only. That covers the welc
 
 ## Outside callers
 
-**Settings › Phone and other programs › Outside callers** lets the terminal and programs on this computer use your teams as a tool: list them, give one a task, wait for the delivery and answer its questions. They can talk to the main assistant too. Use it when you are already working in Claude Code or Codex and want a team in The One to take a job such as a deployment, a document or a fixed routine, without switching windows.
+**Settings › Phone and other programs › Outside callers** lets the terminal and programs on this computer use your teams as a tool: list them, give one a task, answer its questions, and accept its delivery or send it back. They can talk to the main assistant too. Use it when you are already working in Claude Code or Codex and want a team in The One to take a job such as a deployment, a document or a fixed routine, without switching windows.
 
 A team here is one of the active Space's working-group templates; the built-in Definitions studio (`atlas`) is among them.
 
@@ -103,18 +104,44 @@ The entry takes calls only on this computer (127.0.0.1). It prefers port 8014, t
 
 Over MCP it gets these tools:
 
-- `list_teams` lists the teams it may call, `run_team` gives one a task (optionally with a name, a project folder and a matter; without a folder, the team works in the app's data folder), `check_task` waits for it, and `reply_to_task` answers the team's question or asks for more;
+- `list_teams` lists the teams it may call, `run_team` gives one a task (optionally with a name, a project folder and a matter; without a folder, the team works in the app's data folder), `check_task` waits for it, `reply_to_task` answers the team's question or tells it more, and `settle_task` accepts its delivery, sends it back or gives it up;
 - `list_tasks` lists the tasks it gave, `wait_for_tasks` waits until any of them changes, and `stop_task` asks the team to stop and wrap up, without cutting it off;
 - `list_matters`, `arrange_matters` and `update_matter` list, move, rename and close the matters it opened;
 - `talk_to_assistant` talks to the main assistant.
 
-Each result says what to do next, so the calling program knows whether to wait, answer or read the delivery.
+Each result says what to do next, so the calling program knows whether to wait, answer or settle the delivery.
 
-`the-one` offers the same as commands: `teams`, `run`, `check`, `reply`, `tasks`, `wait`, `stop`, `matters`, `move`, `matter` and `ask`. `the-one status` says whether the app is running, `the-one start` opens it, and `the-one --help` lists everything. `--wait` sets how many seconds to wait (600 at most), and `--json` prints the raw fields. The exit code says how it stands: 0 delivered, 2 a person is needed (the team asks something, or the task is paused), 3 still working, 1 failed or an error.
+`the-one` offers the same as commands: `teams`, `run`, `check`, `reply`, `accept`, `rework`, `drop`, `tasks`, `wait`, `stop`, `matters`, `move`, `matter` and `ask`. `the-one status` says whether the app is running, `the-one start` opens it, and `the-one --help` lists everything. `--wait` sets how many seconds to wait (600 at most), and `--json` prints the raw fields. The exit code says how it stands: 0 delivered, 2 a person is needed (the team asks something, or the task is paused), 3 still working, 1 failed or an error; `accept` and `drop` also exit with 1 when one of the tasks could not be settled.
+
+### Whoever gives the work settles it
+
+Work an outside program gave is that program's to handle: it answers the team's questions, and it accepts what comes back, sends it back or drops it. None of this waits for you. It is not in **Waiting for you** or in the counts in the sidebar, on the Dock icon and on matters, the greeting of the day leaves it out, nothing notifies you, and nothing goes to your phone.
+
+| To | Command | MCP tool |
+| --- | --- | --- |
+| Accept a delivery | `the-one accept TASK_ID` | `settle_task` with `verdict` set to `accept` |
+| Send it back for changes | `the-one rework TASK_ID "what to change"` | `settle_task` with `verdict` set to `rework` and what to change in `note` |
+| Drop it | `the-one drop TASK_ID` | `settle_task` with `verdict` set to `abandon` |
+| See what is not settled yet | `the-one tasks --unsettled` | `list_tasks` with `unsettled` set to `true` |
+
+- The words that send work back go to the team as they are, and it carries on from there. `accept` and `drop` take several task ids at once, and `--note` says why in a line. Work that failed can be sent back or dropped, not accepted; dropping a task that is still under way stops it.
+- What the program says after a delivery, with `reply_to_task` or `the-one reply`, counts too: asking for changes sends the work back, a thank-you accepts it, and asking for something else accepts this piece and starts the next. Anything else only puts the team back to work.
+- A delivery the program was given in full counts as accepted when it says nothing more for 12 hours. Seeing it in a list of tasks is not being given it.
+- Stopping a task drops it: its open questions close, and whatever the team still hands back waits for nobody.
+
+You can step in at any time. On the matter's page, under **Waiting for you**, each program has a section of its own, folded at first, with its name and a count. A program with a token goes by the token's name; the ones connected directly (the `the-one` command, and Claude Code and Codex connected without a token) share one, such as **For the command line to handle · 2**. Open it and you find the same cards: answer, accept, send back or give up in the program's place, and a later accept or drop from the program does not change what you decided. A settled card says who decided and what they said, such as “Deploy script sent it back: the install steps are missing”.
+
+Only these come to you:
+
+- A question or work that failed, when the program has not been back for a day. It moves to **Waiting for you** and notifies you, and its card says why, such as “Deploy script has not been back for a day, so this question is yours now”. Once the program is back, it is the program's again.
+- Open questions and work that failed, as soon as you revoke the program's token or turn off **Allow direct access from the local command line**. A question the program dismissed without an answer comes to you at once too.
+- What only you can do, from the start: signing in or entering a key for a Plugin, approving something for a group that the main assistant gave the program's work to, a model connection to fix, and a matter paused by a usage limit.
+
+A delivery never passes to you; when nobody settles it, it stays on the matter's page. Work an outside program gave does not count in your first-pass rate, unless every verdict on it was yours.
 
 ### Talking to the main assistant
 
-What `the-one ask` and `talk_to_assistant` say goes into the main assistant's conversation in the active Space, marked with where it came from, such as “From Command line”. While the main assistant is busy, messages wait in line and go one at a time. The program gets the answer to its own message and, when the main assistant gave working groups work for it, each group's task id to follow. Signing in, entering keys and approving stay with you, in the app. While you have paused the main assistant, or it is stopped at a usage limit, the messages wait until you resume it in the app.
+What `the-one ask` and `talk_to_assistant` say goes into the main assistant's conversation in the active Space, marked with where it came from, such as “From Command line”. While the main assistant is busy, messages wait in line and go one at a time. The program gets the answer to its own message and, when the main assistant gave working groups work for it, each group's task id, to follow it and settle what it delivers. Signing in, entering keys and approving stay with you, in the app. While you have paused the main assistant, or it is stopped at a usage limit, the messages wait until you resume it in the app.
 
 To keep programs from talking to the main assistant, turn off **Let outside programs talk to the main assistant**; a token limited to some teams cannot do it anyway.
 
@@ -123,19 +150,18 @@ To keep programs from talking to the main assistant, turn off **Let outside prog
 - Each task is a matter on your board. Without instructions it is a new one, titled with the task's name or, without a name, its first line; the program can also name the matter it belongs to, or the one it goes under (such as `--under Game/Houses`). When the same program gives a second task in the same project folder, both go under one matter named after the folder and the program, such as `site · the-one`, and later tasks in that folder join them. The team works on it as a working group, and the program follows it, so the main assistant is not woken for its questions and deliveries. The matter closes itself once the work is delivered, and reopens when the program says more.
 - After the app is closed and opened again, the tasks a program still waits for carry on by themselves.
 - What the team receives starts with a line saying who sent it, the token's name and the program, such as `[Message from an outside caller: Claude Code (…)]`.
-- Questions also show in the strip above the conversation, where you can answer them yourself. The program usually answers within seconds, so a question notifies you only once it has been open for a minute.
-- Deliveries go back to the program without notifying you. Failures notify you at once.
-- A program's words do not count as you stepping in: they do not restart a matter's unattended count, and work paused at a usage limit stays paused until you resume it (see [Matters and boards](./matters)).
+- Questions, deliveries and failures are the program's to handle. They sit on the matter's page, do not count as waiting for you and do not notify you; only when the program has not been back for a day does a question or a failure pass to you. See [Whoever gives the work settles it](#whoever-gives-the-work-settles-it) above.
+- A program's words do not count as you stepping in: they do not restart a matter's unattended count, and work paused at a usage limit stays paused until you resume it (see [Spending and limits](./matters#spending-and-limits)).
 
 ### Tokens and trust
 
 - The page lists each token's name, its last four characters, when it was issued, and when and by which program it was last used.
-- **Revoke** takes effect at once. Tasks already given still finish, and their results stay in The One.
+- **Revoke** takes effect at once. Tasks already given still finish, and their results stay on their matters; open questions and work that failed come to you.
 - A program that can call your teams, connected directly or with a token, can have them do anything they can do on this computer. Run only programs you trust, and revoke tokens you no longer use.
 
 ## Related
 
 - [The main assistant](./main-assistant): who your phone talks to.
-- [Waiting for you and deliveries](./needs-you): where questions also wait on the computer, in the strip above the conversation.
+- [Waiting for you and deliveries](./needs-you): where the questions sent to your phone also wait on the computer, in the strip above the conversation.
 - [Working groups](./working-groups): how a team works on a matter.
 - [Plugins and Apps](./capabilities/plugins): installing the Agent Room Channel Plugin.

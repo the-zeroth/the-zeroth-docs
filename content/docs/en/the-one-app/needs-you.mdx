@@ -9,7 +9,7 @@ Agents work on their own and come to you only when they decide they need you. No
 
 ## Waiting for you
 
-When something waits for you, a strip above the main assistant's conversation says how many (for example **3 waiting for you**), with a button for each of the first three that says what to do and where, such as **Judge · Checkout redesign** or **Answer · Refund policy**; the rest are under **N more**, which opens a list. A button takes you to that thing's card in the conversation, under the line that announced it, and makes the card stand out for a moment. What the conversation does not show there, such as a model connection to fix, a matter paused at its limit or a notice from further back, opens its card under the strip instead. A handled card leaves the strip, and with nothing waiting the strip is gone.
+When something waits for you, a strip above the main assistant's conversation says how many (for example **3 waiting for you**), with a button for each of the first three that says what to do and where, such as **Judge · Checkout redesign** or **Answer · Refund policy**; the rest are under **N more**, which opens a list. A button takes you to that thing's card in the conversation, under the line that announced it, and makes the card stand out for a moment. What the conversation does not show there, such as a model connection to fix, a matter paused by a usage limit or a notice from further back, opens its card under the strip instead. A handled card leaves the strip, and with nothing waiting the strip is gone.
 
 Six kinds of things wait for you, each handled right on its card:
 
@@ -20,16 +20,17 @@ Six kinds of things wait for you, each handled right on its card:
 | **Waiting for your answer** | A question an Agent asked you. | Answer it (see [Answering questions](#answering-questions) below), or put it away with **No need to answer**. |
 | **Stopped** | A run that failed, with no delivery of it waiting for your verdict. | **Take a look** opens the conversation it came from; **Leave it** puts it away. |
 | **Needs your sign-in**, **Access denied**, **Not in the plan** or **Out of credit** | A model connection that refuses its groups' work until you fix it, with the matters that wait on it. The label gives the reason, in that order: it rejected the key or sign-in, it denied access, the plan does not include that usage, or the key or account is out of credit; see [When a provider refuses](./settings/api-configuration#when-a-provider-refuses). | **Fix it in Settings** opens that connection. When the official connection's allowance is used up, **Open my subscription** opens your account's subscription page instead, to renew or top it up. |
-| **Paused at its limit** | A matter whose work used up the unattended limit you set. | **Resume**, or **Open the matter** to change the limit. |
+| **Paused by a usage limit** | A matter whose work paused at the unattended limit you set: it reached the limit, or the limit is in USD and a call had no price. | **Resume**, or **Open the matter** to see why or to change the limit. |
 
 The same card shows in several places: under the line that announced it in the main assistant's conversation, in the strip, in a matter board's **Waiting for you**, under the group it came from on the [Panorama](./panorama), and on the delivery's evidence page. Handling it in any of these is the same, and it leaves them all. Each card names the matter and the working group it came from; with the developer view on, it also shows the IDs behind it, such as the mission and the run.
 
 The number of things waiting for you is the same everywhere: beside **Conversation** in the sidebar, on the strip, in the Panorama's top line, in the main assistant's greeting of the day and, on a Mac, on the Dock icon and the menu bar icon.
 
-A delivery waits until it has a verdict, even once you have read it. Two kinds of things do not wait:
+A delivery waits until it has a verdict, even once you have read it. Three kinds of things do not wait:
 
 - What the main assistant tells you without asking anything is news.
 - Questions, deliveries and failures of a matter you closed (or of a matter under one you closed). Closing puts them away; reopening the matter brings them back. See [Closing and reopening](./matters#closing-and-reopening).
+- Work an outside program gave, such as Claude Code, Codex or a script of yours: that program handles the questions, deliveries and failures itself. They sit on the matter's page, where you can step in at any time. Only when the program has not been back for a day does a question or a failure pass to you, with the reason on its card. See [Whoever gives the work settles it](./remote#whoever-gives-the-work-settles-it).
 
 ## Answering questions
 
@@ -48,15 +49,14 @@ When a working group on a matter asks something, the question shows on the matte
 
 ## Notifications
 
-Each question, delivery and failure is told to you once: a system notification while The One is in the background, a message in the window while it is in front. More than three at once arrive as one notification (**N new messages**), which opens the main assistant's conversation. On the home page, what the main assistant hands back is not announced again, since the conversation already shows it. The tray menu's first line counts the questions, finished and failed items still open (**Open** · …) and lists up to five of them, and **Open what waits for you** opens the main assistant's conversation; on a Mac the Dock icon shows how many things wait for you.
+Each question, delivery and failure that waits for you is told to you once: a system notification while The One is in the background, a message in the window while it is in front. More than three at once arrive as one notification (**N new messages**), which opens the main assistant's conversation. On the home page, what the main assistant hands back is not announced again, since the conversation already shows it. The tray menu's first line counts the questions, finished and failed items still open (**Open** · …) and lists up to five of them, and **Open what waits for you** opens the main assistant's conversation; on a Mac the Dock icon shows how many things wait for you.
 
 Some deliveries come in quietly, without a notification. One that waits for your verdict is still in the strip above the conversation, and all of them are in the [Weekly report](./weekly):
 
 - work a trigger started, unless that trigger is set to **Notify me when its work is done** (see [Triggers and running in the background](./triggers));
-- work an outside program gave, since that program receives the delivery itself (see [Phone channel and outside callers](./remote));
 - work an Agent hands back after you told it you do not need to hear when it is done.
 
-Questions and failures never come in quietly. A question that someone else usually answers first only waits a little before it notifies you: three minutes for the main assistant, one minute for an outside program.
+Questions and failures that wait for you never come in quietly. A working group's question only goes to the main assistant first, and notifies you once the assistant leaves it to you or nobody has answered it for three minutes. Work an outside program gave does not notify you, until a question or a failure passes to you.
 
 ## Judging a delivery
 
@@ -77,7 +77,7 @@ You do not have to press a button:
 - A delivery you have looked at and left for 12 hours without asking for changes is **Taken as accepted**.
 - Work still in progress, or failed, with no activity for 7 days is recorded as given up.
 
-Only verdicts you gave, with a button or in your own words, count toward the first-pass rate. Work taken as accepted is counted apart. The first-pass rate is in the [Weekly report](./weekly).
+Only verdicts you gave, with a button or in your own words, count toward the first-pass rate. Work taken as accepted is counted apart, and work an outside program gave counts only when every verdict on it was yours. The first-pass rate is in the [Weekly report](./weekly).
 
 ## The evidence pack
 
@@ -87,7 +87,7 @@ About 15 seconds after each delivery, The One writes an evidence pack for it, so
 | --- | --- |
 | **Conclusion** | What the Agent that delivered wrote, marked as its own account and not evidence. |
 | **Still waiting for you** | Questions the same working group still has open for you on this matter, with a link to answer them. |
-| **Your verdict** | Once it is judged: where it stands, what you said for a rework, and **Change your mind**. While it still waits for you, its card sits under the page's header instead, with the three buttons and whether accepting now counts as a first pass. |
+| **Your verdict** | Once it is judged: where it stands, what you said for a rework, and **Change your mind**. While it still waits for you, its card sits under the page's header instead, with the three buttons and whether accepting now counts as a first pass. For work an outside program gave, this part is called **Verdict** and says which program accepts it or sends it back; you may decide in its place. |
 | **Checks** | Whether tests ran, whether the last one passed, whether files changed after it, and whether every file the Agent names exists. |
 | **What changed** | Files created, modified and deleted since the work began, with the diff. |
 | **Test and check commands** | Tests, builds, type checks and lints with their folder, exit code and output. **Copy command** copies one to run again. |

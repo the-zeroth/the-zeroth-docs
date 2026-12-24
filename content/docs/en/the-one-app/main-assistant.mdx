@@ -11,7 +11,7 @@ Every Space has its own main assistant: **Conversation** in the sidebar, **Main 
 
 The assistant belongs to its Space. One Space is usually enough; when you switch to another in the Space menu of the Teams and tools header, you switch to that Space's assistant, its matters, what waits for you and its weekly report. If Agents are still at work, The One asks first, because switching stops them (**Stop and switch**). See [Spaces](./capabilities/definition-spaces).
 
-The assistant is an Agent like the others. Its role, `main-assistant`, is under **Teams and tools › Roles**. It binds no slot: it works with the main model, at the main model's thinking depth (**Settings › Models and sign-in › Models**; the teams' main model where the teams name one this computer can run), unless you bind that role to a slot or give it a model of its own in a copy of yours. Its conversation lives on the home page, not in All runs.
+The assistant is an Agent like the others. Its role, `main-assistant`, is under **Teams and tools › Roles**. It is set to no kind of work: it works with the main model, at the main model's thinking depth (**Settings › Models and sign-in › Models**; the teams' main model where the teams name one this computer can run), unless you set that role to a kind of work, or give it a model of its own, in a copy of yours. Its conversation lives on the home page, not in All runs.
 
 Coming from 0.4 and wondering where your earlier sessions went? See the [0.5.0 release notes](../start/release-notes/0-5-0).
 
@@ -77,7 +77,7 @@ Work brought by a quiet trigger (one that is not set to tell you) goes on the ma
 
 ## What it may do for you
 
-The assistant holds every control you have on a matter's page. When you ask, it closes or reopens a matter, pauses, resumes or retries a group, and puts a matter's waiting work first. It sets or removes a matter's usage limit, and resumes work paused at one, only on your word. It also keeps cards on the boards: notes, checklists, links, files, readings and panels.
+The assistant holds most of the controls you have on a matter's page. When you ask, it closes or reopens a matter, pauses, resumes or retries a group, and puts a matter's waiting work first. It sets or removes a matter's usage limit, and resumes work paused at one, only on your word. It sets limits in tokens; a limit in USD is yours to set on the matter's page, and so is [a model for one matter only](./matters#a-model-for-this-matter-only). It also keeps cards on the boards: notes, checklists, links, files, readings and panels.
 
 It has full authority over your work, including the sign-ins and saved keys on this computer and the spending the work needs. Nothing waits for your approval. It asks you only when it chooses to, for example when only you know something it needs. What keeps you in control is the record of everything Agents did and the undo that goes with it: see [Action log, undo and stopping](./action-log).
 
@@ -89,7 +89,7 @@ It can improve the Space itself too. Ask for a new template, role or Skill and i
 
 The home page is the conversation with the main assistant. In a wide window an overview sits beside it (see below).
 
-In a new Space where nothing was said yet, **How to start** sits above the box: a paragraph on what becomes of what you say (small things get a straight answer; work that takes effort becomes a matter, goes to a working group and comes back for your verdict), and five lines to start from (**Research**, **Web pages**, **Programs**, **Images**, **On a schedule**). Clicking one puts it in the box for you to change and send; nothing is sent for you, and words you already wrote in the box stay, with the line under them. While the overview is open beside the conversation, the five lines are in its **What it can take on**, and the opening only points there.
+In a new Space where nothing was said yet, **How to start** sits above the box: a paragraph on what becomes of what you say (small things get a straight answer; work that takes effort becomes a matter, goes to a working group and comes back for your verdict), a line with the **Assistant folder** and whether the assistant can change files there, and five lines to start from (**Research**, **Web pages**, **Programs**, **Images**, **On a schedule**). Clicking one puts it in the box for you to change and send; nothing is sent for you, and words you already wrote in the box stay, with the line under them. While the overview is open beside the conversation, the five lines are in its **What it can take on**, and the opening only points there.
 
 ### The sidebar
 
@@ -122,7 +122,7 @@ In a window 1320 pixels wide or more, an overview sits to the right of the conve
 
 - **At work**: the working groups at work, the matter each works for and when it last moved. A row opens that matter.
 - **Delivered lately**: the latest deliveries and which version each is, marked **Your verdict** while they wait for you. A row opens its evidence pack.
-- **Coming up**: when the next triggers fire and for which matter, and any matter stopped at its spending limit. **All**, beside the heading, opens the trigger settings; while every trigger is paused the part says **Triggers are paused**.
+- **Coming up**: when the next triggers fire and for which matter, and any matter **Paused by a usage limit**. **All**, beside the heading, opens the trigger settings; while every trigger is paused the part says **Triggers are paused**.
 - **What it can take on**: the five kinds of work you can hand to the assistant (**Research**, **Web pages**, **Programs**, **Images**, **On a schedule**), each with a first line; a row puts its line into the box, and nothing is sent. **All groups**, beside the heading, opens Teams and tools.
 
 Looking at the conversation marks what the assistant handed back as read.
@@ -144,7 +144,7 @@ Two seconds of the greeting on screen, with the window in front, or **Got it**, 
 - Attach images or files with the paperclip (**Add image or file**), by dropping them on the conversation or by pasting. Images are compressed to fit 5 MB; other files can be up to 10 MB.
 - **Templates** inserts a request template from your Space for you to fill in, such as **Implement a feature**, **Diagnose and fix a problem** or **Review and verify work**.
 - While the overview is not open beside the conversation, **What it can do** sits beside **Templates**: it lists the kinds of work you can hand over, a line goes into the box when you pick it, and **All groups** opens Teams and tools.
-- The button beside **Send** shows the main model and its thinking depth. Open it to change the depth, or to run the main model on a model that a slot or a saved configuration uses; **Manage models** opens the full model settings. Where the teams name a main model this computer can run, the button shows and changes the teams' main model, which cannot be changed on the read-only official teams. See [Models](./capabilities/models).
+- The button beside **Send** shows the main model and its thinking depth. Open it to change the depth, or to run the main model on a model that a kind of work or a saved configuration uses; **Manage models** opens the full model settings. Where the teams name a main model this computer can run, the button shows and changes the teams' main model, which cannot be changed on the read-only official teams. See [Models](./capabilities/models).
 
 Your own words show as your messages, including what you send from your phone (marked **From your phone**). The assistant's replies show in full; what it did on the way folds into one line of plain words that opens into one line per step. When it asks you something, the question is marked **Waiting for your answer**, and **Reply to this** makes what you send next the answer. A line above the first message of each day names the day: **Today** or **Yesterday** with its date, and the date alone for earlier days.
 

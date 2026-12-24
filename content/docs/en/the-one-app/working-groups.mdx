@@ -36,6 +36,7 @@ Each group on a matter has a card in the board's **Working groups** area, titled
 - **Folder**: where it works. Relative paths in its messages and deliveries open from there.
 - Who talked to it last, such as **You talked to it last** or **The main assistant talked to it last**.
 - Messages from other groups, such as "The working group … asked it something".
+- **Last model used**: the model its last reply for this matter really came from.
 - Where its work waits when it serves several matters, and which members keep failing.
 - When closing the matter stopped it mid-work, **It paused when the matter was closed; reopen the matter and it goes on.** (see [Closing and reopening](./matters#closing-and-reopening)).
 
@@ -60,7 +61,7 @@ If the group is busy with another matter's work when you write, your message is 
 ## Pause, resume and retry
 
 - Pause stops the group cooperatively: each member finishes the step at hand, then stops. Its work for other matters stops too. Resume lets it go on.
-- Agents that hit an error do not give up. They retry by themselves, waiting longer each time, up to ten minutes between tries, or longer when the provider says when to try again. The card says which member is failing, what it ran into, since when, and when it tries next. For a failure on the model side, the card has **Try now**, **Change model** and **See why**; for any other, Retry now asks the failing members to go on at once.
+- Agents that hit an error do not give up. They retry by themselves, waiting longer each time, up to ten minutes between tries, or longer when the provider says when to try again. The card says which member is failing, what it ran into, since when, and when it tries next. For a failure on the model side, the card has **Try now**, **Change model** and **See why**; when a model was chosen for this matter or for one above it, **Change model** opens that choice, and otherwise the model settings. For any other failure, Retry now asks the failing members to go on at once.
 - When the network is down or the model service says it is too busy, an Agent first waits where it is, for up to 15 minutes, and goes on once it can; only after that does it retry as above.
 - When only you can fix the problem (a refused key, no access, a plan without that usage, credit used up), the card offers **Open this connection** instead; when the official connection's allowance is used up, it offers **Open my subscription**, to renew or upgrade your plan on your account's subscription page. When the connection's key or sign-in was refused, the failing members retry within seconds of you replacing it there.
 - To stop everything at once, use **Stop All Agents** in the app menu or the tray. See [Action log, undo and stopping](./action-log).
@@ -124,6 +125,8 @@ Review comes after the fact: it never stops the Agents, and they keep working wh
 
 ## Other models for one piece of work
 
-Say so when you want a piece of work done on other models, for example "use the strongest model for this". The main assistant can start that group's run on other models: a slot, the main model, or a configuration it saves first (which then shows under **Other saved model configurations** in Settings), for the whole group or for one of its members, without changing the template (see [Models](./capabilities/models)). The choice applies to that run only, and a group already at work keeps its models. To change the models that every later run uses, give the slot another model or depth, or bind the role to another slot instead (see [Roles](./capabilities/roles)).
+Say so when you want a piece of work done on other models, for example "use the strongest model for this". The main assistant can start that group's run on other models: the main model, the model of a kind of work, or a configuration it saves first (which then shows under **Other saved model configurations** in Settings), for the whole group or for one of its members, without changing the template (see [Models](./capabilities/models)). The choice applies to that run only, and the main assistant does not change the models of a group already at work.
+
+To move a group already at work to another model from its next turn, choose **Change model for this matter only** on the matter's page. It covers all of the matter's working groups and comes before the choices above; see [A model for this matter only](./matters#a-model-for-this-matter-only). To change the models that every later run uses, give the kind of work another model or depth, or set the role to another kind of work (see [Roles](./capabilities/roles)).
 
 A working group can also name the models it was tuned for: where this computer can run them, its Agents run on them; otherwise on the models the teams name, and failing that on this computer's, and an Agent that moves off the group's model gets a runtime notice in its conversation. See [Models](./capabilities/models#models-a-working-group-names).

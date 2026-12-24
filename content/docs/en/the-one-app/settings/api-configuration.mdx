@@ -1,9 +1,9 @@
 ---
 title: Model connections
-description: "Connect model services in Settings › Model connections: the official connection, ChatGPT sign-in, API keys, custom providers, and when a provider refuses."
+description: "Connect model services in Settings › Model connections: the official connection, ChatGPT sign-in, API keys, custom providers, the check before saving, and when a provider refuses."
 ---
 
-**Settings › Models and sign-in › Model connections** holds the connections that Agents send their model requests through: the official connection that comes with a The One membership, your ChatGPT sign-in, API keys for OpenAI, Anthropic and Google Gemini, and any compatible service, including models running on your own computer. A connection only gives access: which model an Agent uses, and through which connection, comes from the main model, a slot or its role. See [Models](../capabilities/models).
+**Settings › Models and sign-in › Model connections** holds the connections that Agents send their model requests through: the official connection that comes with a The One membership, your ChatGPT sign-in, API keys for OpenAI, Anthropic and Google Gemini, and any compatible service, including models running on your own computer. A connection only gives access: which model an Agent uses, and through which connection, comes from the main model, a kind of work, its role, or the model you chose for one matter. See [Models](../capabilities/models).
 
 ![Settings › Models and sign-in › Model connections with one ChatGPT sign-in](/docs-assets/images/0.5/en/api-configuration-overview.png)
 
@@ -27,13 +27,13 @@ The connection's row shows **ChatGPT plan usage**: how much of each limit window
 
 ## API keys
 
-For OpenAI (Responses API), Anthropic (Claude Messages API) or Google Gemini, choose **Add connection**, then **Connect** on the provider, paste the key you created in its console and choose **Save Connection**. To change the key later, choose **Update** on the connection's row; leaving the key field empty keeps the saved key.
+For OpenAI (Responses API), Anthropic (Claude Messages API) or Google Gemini, choose **Add connection**, then **Connect** on the provider, paste the key you created in its console and choose **Connect and save**. It is saved only once the service answers; see [Checked before saving](#checked-before-saving). To change the key later, choose **Update** on the connection's row; leaving the key field empty keeps the saved key.
 
 The Claude Code, Gemini CLI and Antigravity sign-ins of earlier versions were removed in 0.5.0; connect Anthropic or Gemini with an API key instead. See [The One 0.5.0 Release Notes](../../start/release-notes/0-5-0).
 
 ## Custom providers and models on your computer
 
-A **Custom Provider** connects any service that speaks one of three protocols. Choose **Add connection**, then **Add** under **Custom**, and fill in:
+A **Custom provider** connects any service that speaks one of three protocols. Choose **Add connection**, then **Add** under **Custom**, and fill in:
 
 - **Name**: what the connection is called in the list and when you choose a model.
 - **Protocol**: **OpenAI Chat Completions** sends requests to `<Base URL>/chat/completions` and suits most compatible services; the Base URL usually ends in `/v1`. **OpenAI Responses** sends them to `<Base URL>/responses`; choose it only if the service implements that API. **Anthropic Messages** sends them to `<Base URL>/v1/messages`, so leave `/v1` off the Base URL: it is the same value you would give Claude Code as `ANTHROPIC_BASE_URL`.
@@ -47,7 +47,24 @@ Two examples:
 | OpenRouter with your own key | OpenAI Chat Completions | `https://openrouter.ai/api/v1` | API key |
 | Ollama on this computer | OpenAI Chat Completions | `http://127.0.0.1:11434/v1` | No key |
 
-![Adding a Custom Provider: protocol and authentication](/docs-assets/images/0.5/en/api-configuration-custom.png)
+![Adding a Custom provider: protocol and authentication](/docs-assets/images/0.5/en/api-configuration-custom.png)
+
+Then choose **Connect and save** here too.
+
+## Checked before saving
+
+When you choose **Connect and save**, The One first makes a real connection to the service with the address and key you entered, the same way the Agents' model requests go; the button says **Connecting…** meanwhile. The connection is saved only when the service answers, with the notice **Connection saved**. When it does not, you stay on this step with **Could not connect. Nothing saved.** and the reason, sometimes with the HTTP status the service returned. What you entered is still there: correct it, then choose **Retry**. Before 0.5.7 a connection was saved without a check, and a wrong address or key only showed once an Agent was at work.
+
+| The reason | What to do |
+| --- | --- |
+| **Invalid key or access denied.** | Paste the key again, and check that it may use this service. |
+| **Enter the key for this address.** | After changing a connection's address, enter its key again: the saved key is not sent to a new address. |
+| **No model API at this address. A custom service’s address usually ends in /v1.** | Check the Base URL and the protocol. With the two OpenAI protocols it usually ends in `/v1`; with Anthropic Messages it leaves `/v1` off. |
+| **Check the service address.**, or **This address did not answer like a model service. Check it.** | Check the Base URL; it may be the address of a web page. |
+| **Check the address, network and that the server is running.**, or **No response within 12 seconds.** | Check your network. For Ollama or LM Studio on this computer, start it first. |
+| **Too many requests. Try again later.**, **The service returned an error.**, or **The app’s own services are not ready yet. Try again shortly.** | Wait a moment, then choose **Retry**. |
+
+Connecting this way costs nothing and asks no model to reply, so it shows that the address and key work, not that a particular model does. Choosing a model works the same way: saving the main model, or the model of a kind of work or of the teams, or picking **Another model…** on a matter's page connects first (see [Models](../capabilities/models#the-main-model)). When the service does not list the model you entered, you are told so first; if the name is right, choose **Save anyway (not tried)**.
 
 ## Request compression
 
@@ -61,13 +78,13 @@ Compression only saves upload traffic; it does not affect billing.
 
 ## Changes apply at once
 
-Saving a connection takes effect without restarting the app. If the app says the backend could not reload, choose **Restart Backend** in Settings › General.
+Saving a connection takes effect without restarting the app. If the app says the backend could not reload, choose **Restart backend** in Settings › General.
 
-For Agents to use a connection, put the main model on it in **Settings › Models and sign-in › Models**, or choose **Use another model** for a slot and pick the connection there; you can also choose it when you configure a model of its own in a role's **Model and parameters**. **Refresh models**, beside the model you pick, fetches the models the connection offers right now. See [Models](../capabilities/models) and [Roles](../capabilities/roles).
+For Agents to use a connection, put the main model on it in **Settings › Models and sign-in › Models**, or choose **Use another model** for a kind of work and pick the connection there; you can also choose it when you configure a model of its own in a role's **Model and parameters**, or [change the model of one matter](../matters#a-model-for-this-matter-only) on that matter's page. **Refresh models**, beside the model you pick, fetches the models the connection offers right now. See [Models](../capabilities/models) and [Roles](../capabilities/roles).
 
 ## Deleting a connection
 
-Choose the trash icon on the connection's row. If no role names the connection directly, it is deleted at once, without a question. If roles do, a dialog lists them, and **Migrate and Delete** moves them to another available connection (or, when there is none, back to the default). The main model, slots and saved configurations that use the connection keep pointing at it, so give them another connection in Settings › Models and sign-in › Models; any model capacity override you set for the connection is deleted with it.
+Choose the trash icon on the connection's row. If no role names the connection directly, it is deleted at once, without a question. If roles do, a dialog lists them, and **Migrate and delete** moves them to another available connection (or, when there is none, back to the default). The main model, kinds of work and saved configurations that use the connection keep pointing at it, so give them another connection in Settings › Models and sign-in › Models; any model capacity override you set for the connection is deleted with it.
 
 ## When a provider refuses
 
