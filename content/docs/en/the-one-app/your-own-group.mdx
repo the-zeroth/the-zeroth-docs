@@ -22,12 +22,21 @@ All of this is changed in a Space of your own. A new install starts in **My Spac
 
 ## 1. Find a starting point
 
-- **Have the main assistant make it.** Just say so: "We make a report like this every Monday. Set up a working group for it." It looks among the official groups first and adds the one that fits; when none does, it has a new one written.
+- **Have the main assistant make it.** Just say so: "Set up a working group for the product photos that come in every week." When the General group has done the same kind of work for the third time, it also asks you once by itself; see [The group the main assistant makes](#the-group-the-main-assistant-makes) below.
 - **Start from one you have.** On **Teams and tools**, open **⋯ › Save as my own working group…** at the top right of a group's card. The original stays and keeps getting its updates; the copy is yours, and the two do not affect each other.
 - **Start from one somebody shared.** Add a group from the [working groups on the site](https://the-zeroth.com/en/groups), then save it as your own.
 - **Bring one from another tool.** Dify, Agent Spec and Microsoft Declarative Workflow files can be [imported as templates](./capabilities/working-group-templates#import-and-export).
 
 Begin with a single lead. Add a second member only when it can see something the lead cannot; see [When another Agent is worth it](../multi-agent-architecture/evolution).
+
+### The group the main assistant makes
+
+It starts from the General group, or from another one you name. As with **Save as my own working group**, everything in the new group has a name of its own, its version starts at v1.0, and neither group affects the other. Two things are added:
+
+- **A description** that says which kind of work it takes. The main assistant hands that work to it from then on.
+- **A guide to the work**, written from the earlier pieces: how they were done and what you corrected, such as sizes, file names, where things go and what to check before handing over. It is a [Skill](./capabilities/skills-and-prompts) of this group's own, and the lead reads it before it starts; you can read it and change it.
+
+Once the group is there, the main assistant tells you its name and what its guide holds, and the next piece of that work goes to it. Making it is in the change history and can be undone.
 
 ## 2. Write down how your trade does it
 
@@ -44,7 +53,7 @@ Where you write it decides whether it works:
 - What applies only to some of the work becomes a Skill, opened when it is needed. A rule that is always in view works even where it does not apply, and pulls other work off course.
 - What matters at the moment of passing work on goes into the handoff instructions of that connection.
 
-You need not write it yourself. Once a piece of work is the way you want it, tell the main assistant: "Write how this was done into a Skill of this group, and follow it next time."
+You need not write it yourself. A group the main assistant made already has its guide. For any other, once a piece of work is the way you want it, tell the main assistant: "Write how this was done into a Skill of this group, and follow it next time."
 
 When you say "always do it like this", the main assistant keeps it as one of [your rules](./main-assistant#your-standing-rules). Rules apply to every group in the Space, but they do not travel with a group you share. To have one travel with the group, ask the main assistant to write it into a Skill of the group.
 

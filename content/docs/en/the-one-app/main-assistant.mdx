@@ -25,11 +25,23 @@ The assistant decides each time:
 
 A new matter gets a short title and an overview that says where the work should get to, with every result you asked to see. The overview matters: deliveries are later held against it.
 
-In the same step, the assistant hands the work to a working group. The group starts at once, and the assistant stays free for you and your other matters. It picks the group by the descriptions of the Space's working-group templates: the group whose description fits the work best, a group made for that kind of work before one that takes any work, such as data analysis to the Data analysis group or web design to the Design studio; work no other description fits goes to the **General group** (`polished_software_dev`), whose lead does the work itself and checks it the way you will meet it before delivering. Among the templates that fit, it prefers one that has done this kind of work well. When none here fits, it first looks among the official working groups (the ones that come with the app, and those on the site whose signature checks out), adds one that fits, tells you in a line what it added and why, and adds the groups and Plugins it needs; the add is in the change history and can be undone. Only when no official group fits either and the work will come back does it have a new template written (by the **Definitions studio**, `atlas`). It can also tell you when an official group has a new version, but it never updates one for you; see [Add and update working groups](./capabilities/groups).
+In the same step, the assistant hands the work to a working group. The group starts at once, and the assistant stays free for you and your other matters. It picks the group by the descriptions of the Space's working-group templates: the group whose description fits the work best, a group made for that kind of work before one that takes any work, such as data analysis to the Data analysis group or web design to the Design studio; work no other description fits goes to the **General group** (`polished_software_dev`), whose lead does the work itself and checks it the way you will meet it before delivering. Among the templates that fit, it prefers one that has done this kind of work well. When none here fits, it first looks among the official working groups (the ones that come with the app, and those on the site whose signature checks out), adds one that fits, tells you in a line what it added and why, and adds the groups and Plugins it needs; the add is in the change history and can be undone. When no official group fits either and the work will come back, it makes a new one from the General group (see [The group the main assistant makes](./your-own-group#the-group-the-main-assistant-makes)); only when the work needs another division of labor does it have a new template written, by the **Definitions studio** (`atlas`). It can also tell you when an official group has a new version, but it never updates one for you; see [Add and update working groups](./capabilities/groups).
 
 Before it hands the work over, it also checks whether the Plugins that group uses are on this computer. When one is missing and the work needs it, it installs it from the official catalog itself and tells you in a line what and why; the accounts and keys a Plugin needs are yours to give, and it asks for them with a secure setup card. When this computer has no version of the Plugin that runs here, it tells you what the group does without it. See [Plugins and Apps](./capabilities/plugins).
 
 See [Working-group templates](./capabilities/working-group-templates), [Matters and boards](./matters) and [Working groups](./working-groups).
+
+### Work that takes several steps
+
+Some things take several pieces of work, one after another: a different kind of work comes next, or a later piece needs what an earlier one made, such as an analysis of the sales and then slides from its conclusions. When the assistant opens such a matter, it writes the steps in order as a checklist on the board and gives each one to the group made for that kind of work.
+
+When a step is done, it ticks it, gives out the next one at once, and then tells you what came of the step and what has started. It does not wait for your verdict, and it does not ask whether to go on. Only when the next step is yours to decide, or you said you want to look first, does it stop and wait; press **Accept** and it goes on. The checklist is yours to tick and change too.
+
+Should its turn end before it went on (an error, a slip), The One reminds it: when a matter has a step to do and nothing on it has moved for ten minutes, the assistant is asked to look, goes on where it can, and leaves what waits for you as it is. It is reminded once for each step. What was left before the app was closed does not count: whether that goes on is yours to say.
+
+### Work that keeps coming back
+
+Work that no group is made for goes to the general group. The same request with new material, such as each week's product photos or the next supplier's price list, is the same kind of work; several rounds of changes to one thing are not. When the general group has done the same kind of work for the third time, the assistant asks you once, as it reports the delivery, whether to make a working group of your own for it. Say yes, and it makes one from the general group, with a guide written from how the earlier pieces were done and what you corrected; from then on that work goes to it. Say no, and it does not ask again. See [The group the main assistant makes](./your-own-group#the-group-the-main-assistant-makes).
 
 ## Your words, as you said them
 
@@ -61,7 +73,7 @@ When a group hands work back, the assistant holds it against what you asked for:
 
 - When it falls short and the next step is the group's own (find out why, fix, rerun, add what is missing), the assistant sends the group back itself and tells you in a line.
 - When the next step needs you (money, an account or key, a decision only you can make, restarting the app), it asks you one concrete question with the options.
-- When it does what you asked, it tells you what came of it.
+- When it does what you asked, it tells you what came of it; when the matter's checklist has a next step, it gives that out first (see [Work that takes several steps](#work-that-takes-several-steps)).
 
 Its account starts with the conclusion against what you asked, not with "done": whether the work got there and what that means. Then come the numbers that matter, why it fell short when it did, and last the next step: who does what, and what you are to do now. The group's own words are on the board, so the assistant does not repeat them.
 
