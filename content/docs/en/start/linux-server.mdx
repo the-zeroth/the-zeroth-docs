@@ -277,6 +277,8 @@ the-one-server doctor
 
 When `XDG_DATA_HOME` or `XDG_CONFIG_HOME` is set, the folder is `the-one-server` inside it instead. `--data-dir`, `--config-dir` and `--credentials-file` go before the command, as in `the-one-server --data-dir /srv/the-one start`, and every command needs the same ones; the variables are simpler.
 
+The data folder also keeps the action log (`data/agent-actions/`) and an [evidence pack](../the-one-app/needs-you) for each delivery (`data/mission-evidence/`): the files that changed, the commands that ran with their output, and in `delivery.md` the Agent's own account. The server has no page to read them and no command to take changes back.
+
 ## Upgrade and uninstall
 
 `the-one-server --version` says which version is installed. To upgrade, run the install script again. It keeps the version before, which a server that is already running goes on using until you stop and start it, and removes older ones. Under systemd, `systemctl --user restart the-one-server` does the stop and start. Your data and configuration stay as they are.

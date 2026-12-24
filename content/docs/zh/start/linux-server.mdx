@@ -277,6 +277,8 @@ the-one-server doctor
 
 设置了 `XDG_DATA_HOME` 或 `XDG_CONFIG_HOME` 时，目录改为它下面的 `the-one-server`。`--data-dir`、`--config-dir` 和 `--credentials-file` 要写在命令前面，比如 `the-one-server --data-dir /srv/the-one start`，而且每条命令都要给同样的值；用环境变量更省事。
 
+数据目录里还有行动记录（`data/agent-actions/`）和每次交付的[证据包](../the-one-app/needs-you)（`data/mission-evidence/`）：改了哪些文件、运行了哪些命令和它们的输出；`delivery.md` 是 Agent 自己写的交付说明。服务器版没有查看它们的页面，也没有撤回改动的命令。
+
 ## 升级和卸载
 
 `the-one-server --version` 显示装的是哪个版本。升级时再运行一次安装脚本。它会保留上一个版本（已经在跑的服务器停掉再启动之前一直用它），更早的版本删掉。用 systemd 运行时，`systemctl --user restart the-one-server` 就是停掉再启动。你的数据和配置不受影响。
