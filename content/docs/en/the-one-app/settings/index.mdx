@@ -77,7 +77,7 @@ This page shows how much disk the app's data takes, item by item (the database, 
 
 #### Working notes and scratch files
 
-While they work, groups take notes, keep checklists and write files to try things out. Each task has a folder of its own in the app's data, not in your project folder; the only thing new in your folder is what they hand you. The packages installed for a task are removed 14 days after it ends, and the notes stay. In protection mode the packages go after one day.
+While they work, groups take notes, keep checklists, and write scripts and tables to check their results with. Each task has a folder of its own in the app's data, not in your project folder; the only thing new in your folder is what they hand you. The packages installed for a task are removed 14 days after it ends, and the notes stay. In protection mode the packages go after one day.
 
 #### Python and its packages
 
@@ -87,6 +87,8 @@ Working groups use Python for spreadsheets, documents and charts. Where your com
 - The files come from Python's official package index, PyPI, and from GitHub, and from mirrors in China (npmmirror, Alibaba Cloud) where those are slow or out of reach. Each file is checked against its checksum and refused when it does not match.
 - On a Mac without Apple's developer tools, the dialog that asks you to install them no longer appears because of a working group.
 - You can delete this Python at any time: quit the app and remove the `team-python` folder from its data; it is downloaded again when needed.
+
+For web pages and JavaScript projects, The One brings its own Node and npm, with nothing to download. Groups use them where your computer has no Node; a Node of yours is still used first. The packages its npm downloads are kept in the app's data and removed when npm has not been used for 14 days.
 
 The Python environments of Plugins count in this row too.
 

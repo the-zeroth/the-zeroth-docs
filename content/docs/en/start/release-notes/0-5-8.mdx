@@ -21,7 +21,8 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 ## As good on an ordinary computer
 
 - You no longer need to install Python for the working groups that handle spreadsheets, documents and charts. Where your computer has none, The One downloads its own the first time it is needed: about 75 MB, some twenty seconds on a good connection. Any Python of yours stays as it is. Before, a group searched your disk for one, and on a Mac without Apple's developer tools a dialog asked you to install them. See [Python and its packages](../../the-one-app/settings#python-and-its-packages).
-- A group's notes, checklists and scratch files no longer go into your project folder but into the app's own data; the only thing new in your folder is what the group hands you. The packages installed for a task are removed 14 days after it ends.
+- Node and npm, which web pages are built with, need no installing either: The One brings its own. Before, a computer without Node could not build a web project that needs them. The check a page gets before it is handed over uses Microsoft Edge where there is no Chrome.
+- A group's notes and checklists, and the scripts and tables it checks its results with, no longer go into your project folder but into the app's own data; the only thing new in your folder is what the group hands you. The packages installed for a task are removed 14 days after it ends.
 - Slides with speaker notes now open in Preview and Mail on a Mac; PowerPoint opened them before, but Apple's own viewers did not. The Word, Excel and PowerPoint files you are given no longer carry the author name and the date of the library that wrote them.
 - Installing a Plugin on a Mac without Apple's developer tools no longer opens the dialog that asks for them, and the download goes through the network proxy set in your system.
 
@@ -54,5 +55,5 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 ## Linux server
 
 - Going on through several steps, the handling of relays and local models, and the changes to `the-one` are the same on the server.
-- Where the machine has no Python, the one the groups use is downloaded into `team-python/` in the data folder. Start the server with `THE_ONE_TEAM_PYTHON=off` and the groups use only what the machine has.
+- Where the machine has no Python, the one the groups use is downloaded into `team-python/` in the data folder; where it has no Node, they use the one in the bundle. Start the server with `THE_ONE_TEAM_PYTHON=off` and the groups use only what the machine has.
 - In the credentials file, a connection's `metadata` can fix these, which is not needed as a rule: `reasoningField` (the field that carries the thinking depth), `outputLimitField` (the field that carries the output limit), `keyHeader` (how the key is sent) and `promptCaching` (`false` turns prompt caching off).
