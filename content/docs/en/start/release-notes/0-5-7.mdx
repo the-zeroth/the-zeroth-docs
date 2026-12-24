@@ -1,13 +1,13 @@
 ---
 title: The One 0.5.7 Release Notes
-description: 0.5.7, on macOS, Windows and the Linux server, has Agents wait out outages and busy model services, carries on tasks cut off when the app closed, says plainly what went wrong, saves a model connection only once it answers, lets one matter run on a model of its own, shows about what work costs and stops it at your limit, and lets the terminal, Claude Code and Codex hand out work with one command.
+description: "0.5.7: Agents wait out outages by themselves, unfinished tasks carry on, one matter can use its own model and spending limit, and other tools hand out work."
 ---
 
 These notes cover The One 0.5.7 on macOS and Windows and the [Linux server](../linux-server) 0.5.7 released with it. It follows [0.5.6](./0-5-6). One new thing is on by default, so please note it when you upgrade: the command line on this computer can call your working groups directly. See [From the terminal and other programs](#from-the-terminal-and-other-programs).
 
 ## Outages, busy services and silent models
 
-- When the network drops, an Agent waits where it is and goes on as soon as the network is back, for up to 15 minutes; if it is not back by then, the Agent tries again at intervals as before and never gives up. Meanwhile the line above the composer says it is **waiting for the network**. Where another connection can run the model the teams name, the Agent moves to that one instead of waiting on the dead one. See [Agents that stay alive](../../multi-agent-architecture/single-agent/life).
+- When the network drops, an Agent waits where it is and goes on as soon as the network is back, for up to 15 minutes; if it is not back by then, the Agent tries again at intervals as before and never gives up. Meanwhile the line above the composer says it is **waiting for the network**. Where another connection can run the model the teams name, the Agent moves to that one instead of waiting on the dead one. See [Agents that stay alive](../../multi-agent-architecture/single-agent#it-stays-alive).
 - A model service that says it is too busy (too many requests, or too many at the same time) no longer counts as an error: the request is asked again after a while, for up to 15 minutes, and the line says **Model service busy, waiting in line**. From these refusals The One learns how many requests a connection takes at once, and the rest wait their turn, first come first served; once the service has room, they are let through again within a minute. Before, a few refusals in a row made the Agent's turn an error, to be tried again only after a longer wait.
 - When a model has taken a request and nothing at all comes back for 3 minutes, The One closes the connection and sends the same request again; a keep-alive signal from the service counts as something. It used to wait 10 minutes.
 - When an Agent's turn makes no progress for 10 minutes, the turn stops by itself and starts over. Time spent running a tool, waiting for the network or waiting in line for the service does not count, and tool calls that already finished keep their results and are not made again.

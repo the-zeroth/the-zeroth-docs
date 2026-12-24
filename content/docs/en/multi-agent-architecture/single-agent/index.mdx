@@ -1,42 +1,96 @@
 ---
-title: Single Agent
-description: An Agent is determined by three things, its model, its tools and its context; in The One, a role is an Agent with those three written down.
+title: How one Agent works
+description: "An Agent is decided by its model, its tools and its context. What it sees, how it meditates, how a turn ends, and why it survives errors and restarts."
 ---
 
-At the core, every Agent is determined by three things:
+Three things decide what an Agent is:
 
-1. **Model**: the Agent's brain.
-2. **Tools**: the Agent's hands and feet.
-3. **Context**: the Agent's mind, including its system prompt, Skills, memory and the whole conversation so far.
+1. **Model**: its brain.
+2. **Tools**: its hands and feet.
+3. **Context**: its mind, including the system prompt, Skills, memory and the whole conversation so far.
 
-All context affects the model's judgment, not only the system prompt.
+In The One the three are written in a **role**: which model or kind of work it uses, which prompts and Skills it reads, and which built-in tools, external tools and Plugins it holds. Each node of a working-group template binds a role, so one role can appear in many working groups; change it in one place and every later run follows. See [Roles](../../the-one-app/capabilities/roles).
 
-## Model
+## Tools decide what it can do
 
-The recent model race has made one thing clear: the perfect model does not exist yet. Among the strongest models there is no absolute winner. Each has its strengths and weaknesses, and the tasks it does best.
+Without tools even a powerful model is only a chatbot; the boundary of its tools is the boundary of what an Agent can do.
 
-So in The One you choose one **main model**, and each role is set to a **kind of work**: **Planning**, **Coding**, **Vision**, **Writing** or **Fast**. Each runs on the main model at its own thinking depth by default, and can be given a model better suited to it, so every member of a working group can run on the model that suits its part. See [Models](../../the-one-app/capabilities/models).
+That boundary is not fixed when the Agent is built. Every Agent holds three sets of tools for managing itself:
 
-## Tools
+- **Capability management**: while it works, it finds Skills and loads them into itself, attaches external tools already set up in the app, and fetches the full parameters of tools it sees only by name.
+- **Context control**: Skills and files start collapsed, with only a name and a short description; it expands one when it needs it and collapses it again after.
+- **Meditation** (`meditate`): it compresses its own history; see [below](#meditation-compressing-itself-before-it-is-full).
 
-Tools turn an LLM into an actual Agent. Without tools, even a powerful model is still only a chatbot; the boundary of its tools is the boundary of what the Agent can do.
+Its other tools come from its role. A tool says what an Agent **can** do, not what it is **allowed** to do: nothing in The One blocks a call. See [Why there is no approval step](../../the-one-app/action-log#why-there-is-no-approval-step).
 
-That boundary is not fixed when the Agent is built. Every Agent comes with three sets of tools for managing itself:
+## Context decides how well it does it
 
-- **Capability Manager**: while it works, the Agent finds Skills and loads them into itself (it can also scan another repository's Skills), attaches MCP servers already set up in the app, and fetches the full parameters of tools it sees only by name.
-- **Context control**: Skills and files start collapsed, showing only a name and a short description; the Agent expands one when it needs it and collapses it again when it is done.
-- **Meditation** (`meditate`): the Agent compresses its own history; see [Context and meditation](./context).
+All of the context affects the model's judgment, not only the system prompt. Good context makes three things complete, explicit and clear, and leaves out the rest:
 
-Beyond these, an Agent's tools come from its role: built-in tools (reading and writing files, running commands, using the network, creating Agents and sub-Graphs…), MCP servers and Plugins. A tool says what an Agent **can** do, not what it is **allowed** to do: nothing in The One blocks a call, and safety comes from the record and undo; see [No approval step](../record-and-undo).
+1. **Constraints (who am I?)**: its identity, its responsibilities, and what doing the work right looks like.
+2. **Information (where do I come from?)**: what matters for the task, such as the code and documents already in a repository.
+3. **Task (where am I going?)**: the work it is asked to do.
 
-Capabilities also come packaged. A **Plugin** bundles Skills, scripts, MCP servers, apps and connectors; adding it to a role gives that role what the Plugin brings, while the Space keeps only a reference to it. An Agent with the Plugin-authoring tools can build a Plugin and add it to a role itself. See [Plugins and Apps](../../the-one-app/capabilities/plugins).
+Each request to the model carries these parts:
 
-## Roles: Agents written down
+- **System prompt**: the instructions its role wrote, plus its place in the working group: whom it can hand work to, and when.
+- **Skills and files**: collapsed until they are needed.
+- **Memory cards**: each turn, an Agent that holds the memory tools sees up to 20 entries from the Space's memory, the ones most relevant to its latest messages. See [Memory and recall](../../the-one-app/capabilities/memory).
+- **Plan**: the action plan it wrote for itself.
+- **History**: the conversation so far, with its tool calls and their results.
 
-In The One these three things are written in a **role**: which kind of work it is set to (or which model it uses), which prompts and Skills it reads, which built-in tools, MCP servers and Plugins it holds. Each node of a working-group template binds a role, so one role can appear in many working groups; change it in one place and every later run follows the change. See [Roles](../../the-one-app/capabilities/roles).
+The One does not rewrite all of this every turn. It fixes what stays the same for a stretch, called an **epoch**, and appends what changes within it to the end of the history as a "Context update". The model service can then reuse the beginning it has already read instead of re-reading the whole conversation at full price. A new epoch starts when the model or the tools change, when the Agent meditates, or when the updates pile up.
+
+## Meditation: compressing itself before it is full
+
+The context window limits how long an Agent can keep working. Every Agent can **meditate**: a summarizer that inherits its model and thinking settings compresses its history in place, and it carries on with a smaller, cleaner context.
+
+- **Its own decision.** When its history grows past 60k, 100k or 150k tokens (and every 50k after), it gets a note the next time you write to it, saying how large its context is; whether to compress is up to it. It can also hand back with `meditate_after=true` and compress once its turn has ended, while you read the answer.
+- **Automatic when nearly full.** When real usage reaches 85% of the model's working window, meditation starts by itself, so a long-running Agent does not wedge at the limit.
+- **Memory outlives compression.** An Agent that holds the memory tools can `remember` a lesson in the Space's memory before it meditates.
+- **Visible.** Each meditation is recorded in the message timeline.
+
+## How a turn ends
+
+An awake Agent keeps reasoning, calling tools, reading the results and reasoning again (ReAct), until it decides itself that the turn is done. Only a call to one of these tools ends it:
+
+- `sleep_node`: rest until new input arrives.
+- `handoff_work`: pass the work along an edge to the next Agent.
+- `talk_with_human`: answer you or ask you. With `keep_working=true` it only sends you the message, and the turn goes on.
+- `report_task_completion`: a TaskBoard reviewer hands back its verdict on one task.
+- `restart_desktop_application`: restart The One itself, for example after changing its own code.
+
+`ask_choice` and `ask_confirmation` do not end the turn: they wait up to five minutes for you and then carry on, and your answer arrives later as a new message. Plain text does not end it either: it is the Agent thinking aloud, and it reaches no one.
+
+On a complex task, a model that keeps its eyes only on the final goal often runs into the same dead end again and again. So the roles that need it hold a planning tool, `update_action_sequence_plan`: the Agent breaks the task into a sequence of smaller goals, which we call an **Action Sequence**, writes it into its own context and revises it as it goes.
+
+**The host informs, the Agent decides.** The host is The One's runtime. When the work grows costly, the same failure keeps coming back, several turns in a row produce nothing, or the disk runs low, it adds a note to the end of the history; whether to go on, change course or ask is the Agent's call. Notes are only appended: they never rewrite earlier history or end a turn.
+
+## It stays alive
+
+An Agent in The One is not a function that ends once it is called. Every Agent that can run has a life loop of its own that never stops:
+
+- **Awake**: it reasons and acts, turn after turn.
+- **Asleep**: it rests, but it has not gone anywhere. Your message, work handed over by another Agent, an answer or a background result wakes it.
+- **Waiting**: a network that is down, or a model service that says it is too busy, is not an error. The Agent waits where it is, for up to 15 minutes, and then goes on. When a model has taken a request and nothing comes back for 3 minutes, or a turn makes no progress for 10 minutes (running a tool or waiting like this does not count), that request or turn starts over by itself.
+- **In error**: when the model service fails, or still cannot be reached after that wait, it retries with growing waits of up to 10 minutes and never stops trying; when the provider asks it to wait longer, it does. If its credentials were rejected, it tries again within seconds once you change them in Settings; **Try now** does the same.
+
+### The saved state is what counts
+
+Whether an Agent is awake and what it is doing is decided by its saved state, not by anything in memory. So:
+
+- When you quit the app, the computer restarts or the app crashes, nothing is lost. When it opens again, every run comes back as it was saved, but paused. The top of the window says **Interrupted tasks: 2**, and **Resume all** has them go on; with **Resume automatically when I reopen the app** turned on in **Settings › General**, you need not click. Runs a trigger started, tasks another program still waits for, and a restart an Agent asked for go on by themselves.
+- If an Agent that should be running ever loses its loop, the host checks every minute and brings it back.
+- When a new message and the end of a turn arrive at the same moment, the message wins, so a message never sits saved while its Agent sleeps and nobody answers.
+
+### Pausing and interrupting
+
+- **Pausing** is cooperative: the Agent finishes the step it is on and stops between turns. This is the only kind of pause the host itself uses, for example when usage reaches a limit you set.
+- **Interrupting** and **stopping everything** are yours alone, and take effect at once. Once you resume, the Agents that were working carry on. See [Action log, undo and stopping](../../the-one-app/action-log).
+
+An assistant that works for you over the long run cannot give up after one error, and cannot forget its work because the app restarted. That is why it stays alive.
 
 ## Read next
 
-- [Context and meditation](./context): what an Agent sees, and what happens when its context fills up.
-- [ReAct and turns](./react): how an Agent works step by step, and when a turn ends.
-- [Agents that stay alive](./life): an Agent is still there after sleeping, errors and app restarts.
+- [When another Agent is worth it](../evolution)
+- [Prolifera Engineering](../prolifera-engineering): how one Agent becomes several.

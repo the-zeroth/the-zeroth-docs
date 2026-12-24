@@ -35,27 +35,28 @@
 ```text
 content/docs
 +-- zh/                              中文文档
+|   +-- meta.json                    侧栏：分几节、页面按什么顺序
 |   +-- index.mdx                    欢迎
-|   +-- start/                       快速入门、模型与价格、Linux 服务器、发布记录
+|   +-- start/                       快速入门、模型与价格、Linux 服务器、遇到问题时
 |   |   `-- release-notes/           每条版本线一页
 |   +-- the-one-app/                 使用 The One
-|   |   +-- main-assistant.mdx …     主助手、事项、工作组、全景、浏览器、等你、
-|   |   |                            周报、触发器、进化、行动记录、随身通道
+|   |   +-- main-assistant.mdx …     主助手、事项、等你、工作组、全景、触发器、
+|   |   |                            随身通道、浏览器、周报、行动记录
+|   |   +-- your-own-group.mdx       一步一步做一支自己的工作组
+|   |   +-- evolution.mdx            夜间复盘和实验室
 |   |   +-- official-groups/         每个官方工作组一页
-|   |   +-- capabilities/            添加、分享和更新工作组，工作组模板、角色、
-|   |   |                            技能与提示词、MCP、模型、插件、总图、空间、记忆
+|   |   +-- capabilities/            模型、角色、技能与提示词、MCP、插件、模板、
+|   |   |                            添加和分享工作组、总图、空间、记忆
 |   |   `-- settings/                设置、模型连接、所有运行
-|   `-- multi-agent-architecture/    工程思想：总览，然后按阅读顺序
-|       +-- single-agent/            模型、工具和上下文；上下文与冥想；
-|       |                            ReAct 与回合；一直活着的 Agent
-|       +-- evolution/               从单一 Agent 到 Multi-Agent
-|       +-- a-genetic-engineering/   模板即基因
-|       +-- prolifera-engineering/   在运行时长出系统
-|       +-- collaboration.mdx        组内、组间和你
-|       +-- self-evolution.mdx       进化事项和夜间复盘
-|       `-- record-and-undo.mdx      没有审批这一步：记录、撤回、急停
+|   `-- multi-agent-architecture/    背后的想法
+|       +-- single-agent/            一个 Agent 怎样工作
+|       +-- evolution/               什么时候值得多一个 Agent
+|       +-- a-genetic-engineering/   一支团队怎样被完整写下来
+|       `-- prolifera-engineering/   团队怎样在工作中长出来
 `-- en/                              English documentation, same slugs
 ```
+
+侧栏按读者要做的事来排，不按文件夹：每种语言根目录的 `meta.json` 用路径列出页面。没有被任何 `meta.json` 列出的页面，照原来的网址还能打开，但不出现在侧栏、站点地图和 `llms.txt` 里；0.5 以前的发布记录就是这样留着的。页面搬家或并进别的页面时，要把旧网址加进官网的重定向。
 
 ## 草稿与资源
 

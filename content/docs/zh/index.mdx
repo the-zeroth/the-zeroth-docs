@@ -1,44 +1,47 @@
 ---
 title: 欢迎
-description: The One 是一款桌面应用：主助手接下你交代的事，交给在你自己电脑上运行的 AI Agent 工作组去做。比一句回答大的事会变成有自己看板的事项，这份文档从安装讲到跟进和验收。
+description: The One 是一款桌面应用：你向主助手说明想要的结果，它交给专做这类事的 AI Agent 工作组，在你自己的电脑上完成。官方工作组都考过试，你也可以做一支自己的，再分享出去。
 ---
 
-The One 是 The Zeroth 出品的桌面应用，支持 macOS 和 Windows。你把事交代给**主助手**；比一句回答大的事会变成一个**事项**，有自己的看板，主助手把它交给一个**工作组**——一组在你自己电脑上干活的 AI Agent。
+The One 是 The Zeroth 出品的桌面应用，支持 macOS 和 Windows；没有屏幕的 Linux 机器用[服务器版](./start/linux-server)。
 
-文档里的截图来自 macOS 版；Windows 版上不一样的地方，比如快捷键、菜单和托盘，在相关页面里另外写明。没有屏幕的 Linux 机器也能跑 The One，见[在 Linux 服务器上运行 The One](./start/linux-server)。
+你向**主助手**说明想要的结果。一句话能答的，它当场回答；更大的事，它开成一个**事项**，交给专做这类事的**工作组**：一个或几个 AI Agent，带着做这类事要用的分工、技能和工具，在你的电脑上完成，再连同依据交给你验收。
 
-## 侧边栏里有什么
+## 先知道这三点
 
-侧边栏最上面是 **The One**，下面从上到下是：
+- **每一类事有专门的工作组，而且考过试。** 应用自带七个[官方工作组](./the-one-app/official-groups)：通用、数据分析、办公文档、客服、后台运营、前端设计、建站上线。成绩都公开在[官网的成绩单](https://the-zeroth.com/zh/results)上，不如通用组的也照样写明。
+- **工作组是你能打开、能改的文件。** 谁负责什么、会哪些技能、用什么工具和模型，都写在里面。你可以把它改成合自己那一行的一支，再用一个链接分享给别人。见[做一支自己的工作组](./the-one-app/your-own-group)。
+- **模型不限哪一家。** 设一个主模型就够用；也可以让一家的模型定方案，另一家的来做，再换一家检查。见[模型](./the-one-app/capabilities/models)。
 
-- **对话**：这就是主助手。每个空间都有一个常驻的主助手，什么事都先跟它说：能直接回答的它直接回答，更大的事它开成事项，交给工作组，并一直跟进。等你的事都在对话上方那一条里，写着有几件（比如**等你 2 件**），每件一个按钮，点一下就到它的卡片；侧边栏里**对话**旁边的数也是它。
-- **全景**：所有进行中的事项摆在一页上：每个事项的工作组和它们的 Agent，此刻在想、在干活还是在等。
-- **浏览器**：Agent 自己用的浏览器。它在网页上做什么，你都看得到，随时可以接手。
-- **事项**：一个事项就是一块由卡片组成的看板：等你处理的事、按天记下的进展，以及这件事本身——目标、工作组、清单、链接和文件。工作组是按工作组模板（也就是 Graph）组建的一组 Agent；它的提问和交付以卡片出现在看板上，你也可以直接和它对话。
-- **自动做事**：触发器让固定的工作在你离开时也继续推进：定时、Webhook，以及新邮件、新订单、文件或网页的变化；事项也可以有自己的触发器。它打开**设置 › 自动做事**。
-- **周报**：回头看近 7 天：交付了什么、一次过了多少、找了你几次、花了多少，和它自己改了什么。
-- **团队与工具**：工作组和它们由什么组成：角色、技能、提示词和外部工具（MCP），工作组在这里整组添加、分享和更新；还有这台电脑上的插件、应用和模型。在你自己的那份里，主助手和进化实验室也能改进它们。想把一些工作隔开、或者拿来做实验时，页头右边的空间菜单可以再建一个空间，见[空间](./the-one-app/capabilities/definition-spaces)。
-- **设置**：账号和外观、模型和登录、自动做事、手机上的随身通道、行动记录和撤回。
+## 你想做什么
 
-第一次用时，**对话**下面还有**上手**，你走完它才收起来；之后没配好模型时它会回来，想再看也可以点窗口左上角 **…** 菜单里的**重新看上手**。插件自带应用时，还会多出**应用**。
+| 想做的事 | 看这一页 |
+| --- | --- |
+| 装好应用，交出第一件事 | [快速入门](./start/quick-start) |
+| 接上自己的账号、中转站或本地模型 | [模型连接](./the-one-app/settings/api-configuration) |
+| 弄清要花多少钱 | [模型与价格](./start/models-and-pricing) |
+| 看每个官方工作组能接什么、不接什么 | [官方工作组](./the-one-app/official-groups) |
+| 跟进一件事，然后验收 | [事项与看板](./the-one-app/matters)、[等你和交付](./the-one-app/needs-you) |
+| 让固定的工作到点自己开始 | [触发器和后台常驻](./the-one-app/triggers) |
+| 从手机、终端、Claude Code 或 Codex 交给它做事 | [随身通道和对外调用](./the-one-app/remote) |
+| 看它改了什么，把文件放回去，或者停下一切 | [行动记录、撤回和急停](./the-one-app/action-log) |
+| 做一支自己的工作组，分享出去 | [做一支自己的工作组](./the-one-app/your-own-group)、[分享工作组](./the-one-app/capabilities/share-groups) |
+| 应用打不开、连不上模型，或者一件事停住了 | [遇到问题时](./start/getting-help) |
 
-你不在时发生的事不用去哪里找：每天有你没看过的新东西时，主助手先在对话里打个招呼，说上次看过以后发生了什么；早上 8 点应用开着、又有新东西时，还会收到一条系统通知。详见[等你和交付](./the-one-app/needs-you)和[周报](./the-one-app/weekly)。
+## 它在做什么，你都看得到
 
-## 没有黑箱
+[全景](./the-one-app/panorama)一页写着每件事的工作组和 Agent 此刻在想、在用工具，还是在等。点一个工作组，进到它的[剧场](./the-one-app/working-groups#剧场)，能读到每个 Agent 的消息、工具调用和上下文。
 
-多 Agent 的工作，只有看得见才值得信任。在 The One 里，**全景**让你一眼看到所有事项的工作组和 Agent 此刻在做什么，点一个工作组就进到它的**剧场**。在事项的剧场里，你可以看这个事项的工作组怎么干活，读其中每个 Agent 的消息、工具调用和上下文，并逐块审阅每一处改动。Agent 不会每一步都停下来请你批准；它做的每件事都记在**行动记录**里，被它改动或删除的文件可以放回。
+Agent 不会每一步都停下来请你批准。它们的每一次工具调用都记在[行动记录](./the-one-app/action-log)里，改动或删除文件之前先留一份副本，所以改坏了能放回去；你也随时可以停下所有 Agent。
 
-## 从这里开始
+## 背后的想法
 
-- [快速入门](./start/quick-start)：安装 The One，把第一件事交给主助手。
-- [主助手](./the-one-app/main-assistant)和[事项与看板](./the-one-app/matters)：日常工作怎么流转。
-- [全景](./the-one-app/panorama)：所有事项的工作组和 Agent 现在在做什么。
-- [模型与价格](./start/models-and-pricing)：官方模型服务、你自己的模型服务和会员套餐。
-- [团队与工具](./the-one-app/capabilities)：一个空间由什么组成，怎么修改。
-- [Multi-Agent 工程思想](./multi-agent-architecture)：背后的思路，从[单一 Agent](./multi-agent-architecture/single-agent)和[一直活着的 Agent](./multi-agent-architecture/single-agent/life)，到 [A-Genetic Engineering（Agent 基因工程）](./multi-agent-architecture/a-genetic-engineering)、[Prolifera Engineering（增殖式工程）](./multi-agent-architecture/prolifera-engineering)和[没有审批这一步](./multi-agent-architecture/record-and-undo)。
-- [The One 0.5.5 发布说明](./start/release-notes/0-5-5)：最新版本有哪些变化。
+为什么是一组专家，而不是一个什么都做的 Agent；一个 Agent 怎样一直活着；一支工作组怎样被写下来、传给别人：见[背后的想法](./multi-agent-architecture)。用 The One 不必先读它。
 
-## 更多资源
+## 下载、版本和联系我们
 
-- 下载 The One：[the-zeroth.com/zh/download](https://the-zeroth.com/zh/download)
+- 下载：[the-zeroth.com/zh/download](https://the-zeroth.com/zh/download)
+- 每一版改了什么：[发布记录](./start/release-notes)
 - 支持邮箱：support@the-zeroth.com
+
+文档里的截图来自 macOS 版；Windows 上不一样的地方，比如快捷键、菜单和托盘，在相关页面里另外写明。

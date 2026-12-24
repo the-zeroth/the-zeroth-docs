@@ -5,7 +5,22 @@ description: How a Space improves from its own real use, through the nightly rev
 
 A Space can get better at its own work. Two loops do this, both from evidence of real use: the **nightly review**, which runs by itself each night, looks at where Agents kept struggling and makes small changes to memory and Skills; and the **evolution matter**, opened only when you ask, where a lab of three Agents tests one change at a time to your teams, roles, Skills or the main assistant.
 
-Neither loop asks for approval. Every change is recorded, measured afterwards against what it was meant to fix, and can be undone. They change only a Space of your own; the official Space is out of their reach (see the last section). For the idea behind this, see [Self-Evolution](../multi-agent-architecture/self-evolution).
+We call this **Self-Evolution**. Neither loop asks for approval: every change is recorded, measured afterwards against what it was meant to fix, and can be undone. They change only a Space of your own; see [The official Space is out of reach](#the-official-space-is-out-of-reach).
+
+| | The nightly review | The evolution matter |
+| --- | --- | --- |
+| Starts | Every night at 03:30, only when there is new friction or an earlier change to look at | When you ask the main assistant to make the Space better at its work; after that, a census every Monday at 10:00 that skips weeks with nothing new |
+| Worked by | One Agent, the Reviewer | The lab working group: Director, Patcher and Verifier |
+| Changes | A lesson in memory or a Skill; anything deeper becomes a proposal | The smallest layer that failed: memory, a Skill, a role, a template or code |
+| How a change is judged | After it takes effect, before and after, against the friction it targets | Before it ships, against a bar written down beforehand |
+| Where you see it | **What it changed by itself** in the weekly report | The evolution matter's page |
+
+## What keeps it honest
+
+- **Evidence first.** Both loops start from what actually went wrong in this Space's work, and act only on what recurs with a mechanism they can name.
+- **Written down before it is read.** What a change should fix, what it must not break and by when are recorded before its first reading, so a result cannot be picked after the fact.
+- **Small and reversible.** One change at a time, at the smallest layer. The Reviewer's procedure tells it not to repeat a change you undid.
+- **No approval gate.** Inside the loop the Director decides, not you. The lab's instructions tell it to stop at a proposal rather than carry out a high-risk action outside; that is the Agents' own rule, not a gate the host enforces.
 
 ## The nightly review
 
@@ -95,7 +110,7 @@ Below, the board keeps the lab's own cards: its folder, the census, the hypothes
 
 The official Space is read-only: its working-group templates, roles and Skills are kept by The One and updated with new versions. Neither loop can change it: the nightly review's changes to it are refused, and the lab keeps what it finds as proposals, with their evidence, and asks you once whether to copy the Space.
 
-In a copy of the official Space their changes take effect. A new install of The One starts in such a copy, **My Space**; if you are still in the official Space, Get started offers **Make a copy and use it**, and the [Spaces](./capabilities/definition-spaces) page lets you do it any time. A copy made in the app still follows the official one: its built-in parts update with the app, and what you and they changed stays; working groups never change version by themselves, and a new version is offered and taken only when you choose **Update**. A group they changed is still offered new versions; updating replaces those changes, which stay in the change history (see [Add, share and update working groups](./capabilities/groups#new-versions)).
+In a copy of the official Space their changes take effect. A new install of The One starts in such a copy, **My Space**; if you are still in the official Space, Get started offers **Make a copy and use it**, and the [Spaces](./capabilities/definition-spaces) page lets you do it any time. A copy made in the app still follows the official one: its built-in parts update with the app, and what you and they changed stays; working groups never change version by themselves, and a new version is offered and taken only when you choose **Update**. A group they changed is still offered new versions; updating replaces those changes, which stay in the change history (see [Add and update working groups](./capabilities/groups#new-versions)).
 
 ## Related
 

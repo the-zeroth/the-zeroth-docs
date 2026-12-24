@@ -1,67 +1,88 @@
 ---
 title: Quick Start
-description: Install The One, connect a model service, and give the main assistant its first matter, step by step, then follow its working group on the matter's board.
+description: "Hand over your first piece of work in three steps: install The One and sign in, connect a model, and tell the main assistant in one sentence what you want."
 ---
 
-This guide takes you from installing The One to your first matter: the main assistant hands it to a working group, and you follow the work on its board.
+Install it, connect a model, say one sentence, and The One is at work. The first two steps you do only once.
 
 ## 1. Install and sign in
 
 Download The One for macOS (Apple Silicon, macOS 15 or later) or Windows (x64) from the [download page](https://the-zeroth.com/en/download) and install it.
 
-The first time it opens, the window asks you to sign in: choose **Sign in or sign up**, sign in with your The Zeroth account in the browser, and come back to The One. Without an account, sign up for free on the page that opens; it works without a membership too, with your own ChatGPT account or a model API key. Until a model is set up, the app opens on **Get started**, which is in the sidebar too and walks you through the next steps; it stays in the sidebar until you have been through it.
+The first time it opens, choose **Sign in or sign up**, sign in with your The Zeroth account in the browser, and come back to The One. Without an account, sign up for free on that page; you do not need a membership.
 
-The app opens in **Plain White**, the light look the screenshots here use; for the dark **Graphite**, or to follow the system, go to **Settings › General › Appearance**.
+After you sign in, the app opens on **Get started**, which takes you through the next two steps.
 
-## 2. Connect a model service
+## 2. Connect a model
 
-The main assistant and the working groups work with a model, so this comes first.
+The main assistant and the working groups all work with a model. Choose by what you already have:
 
-- With The One membership, the official connection is already there: its card shows your tier and how much usage is left, so choose **Next**. If you have just subscribed and the connection is still on its way, wait a moment and choose **Refresh**.
-- Without a membership, the page offers **Become a member**, which opens the console in your browser. Subscribe there and come back: the page checks again by itself, or choose **I have subscribed, refresh**.
-- Or connect your own: **Sign in with ChatGPT** uses the Codex allowance of your ChatGPT Plus or Pro subscription; add an API key for OpenAI, Anthropic or Gemini; or choose **Enter address** on **Local or custom service** for a service with an OpenAI- or Anthropic-compatible API, or for a model on your own computer, such as Ollama or LM Studio. **Other services** has the full list of services you can connect.
+| You have | In Get started, choose | What it costs |
+| --- | --- | --- |
+| ChatGPT Plus or Pro | **Sign in with ChatGPT** | Counts toward the Codex usage of your ChatGPT plan |
+| An API key from OpenAI, Anthropic or Gemini | That provider, and fill in the key | The provider bills you at its own prices |
+| A relay, your company's gateway, or Ollama or LM Studio on your own computer | **Enter address** beside **Local or custom service** | Whatever that service charges; nothing on your own computer |
+| None of these | **Become a member** | From $20 a month; the official connection appears by itself, with no key to set up |
 
-With the key or the address filled in, choose **Connect and save**. The One first connects to the service and saves only when it answers; when it does not, you stay on this step with the reason, and choose **Retry** once it is put right. See [Checked before saving](../the-one-app/settings/api-configuration#checked-before-saving).
+Then choose **Connect and save**. The One first connects to the service for real and saves only once it answers; when it does not, you stay on this step with the reason, and choose **Retry** once it is put right. Members find the card of the official connection already there and choose **Next**.
 
 ![Connecting a model service in Get started](/docs-assets/images/0.5/en/quick-start-connect.png)
 
-[Models and Pricing](./models-and-pricing) compares the options, and [Model connections](../the-one-app/settings/api-configuration) covers every connection type.
+Now choose the **main model**. Most of the time the provider's flagship model is already filled in, so choose **Save main model** as it is; when the field is empty, pick one. The main assistant and every working group use it. You can change it at any time, or give different kinds of work different models: see [Models](../the-one-app/capabilities/models).
 
-## 3. Choose a main model
+[Models and Pricing](./models-and-pricing) compares the options and their prices. If a service does not connect, see [Model connections](../the-one-app/settings/api-configuration#checked-before-saving).
 
-Choose a **main model**: the main assistant works with it, and the five kinds of work, **Planning**, **Coding**, **Vision**, **Writing** and **Fast**, run on it too, each at its own thinking depth, so every working group has a model. Once a service is connected, the **Model** field already holds that provider's flagship model, as long as its model directory lists it, at **Medium** depth: choose **Save main model** as it is, or pick another. A custom service (a relay, Ollama or LM Studio, for example) starts on one of those flagship models when it lists one, or on its only model; with several models and no flagship among them, the field stays empty and you pick the model yourself.
+## 3. Say the first thing
 
-What you choose here is this computer's main model. The official teams, those in **My Space** included, also name GPT-6.3 Astra, and two of their groups, the Customer service group and the Design studio, name GPT-6.2 Sol: where this computer has a connection that serves them (the official connection, a ChatGPT sign-in, or an OpenAI or OpenRouter key, for example), they run on them. Where GPT-6.2 Sol cannot run, those two groups run on the teams' GPT-6.3 Astra, and this computer's main model runs where the teams name no model, or where none of the models named can run.
-
-You can change it any time from the model button under the main assistant's composer or in **Settings › Models and sign-in › Models**, where you can also give one kind of work a model of its own, for example **Writing** from another provider. To change the model of one matter only, choose it on that matter's page. See [Models](../the-one-app/capabilities/models).
-
-## 4. Check the models the teams name (only when needed)
-
-Some roles name a model or a connection of their own, for example the roles of a working group that came from someone else. When one of them cannot be reached on this computer, Get started adds this step and lists which roles each problem stops. In a copy you can edit, you can switch those roles with **Use the main model**; the read-only official teams cannot have their roles changed, so connect the service they name, or make a copy first and change the copy.
-
-## 5. Make a copy of your own (only on the official teams)
-
-The official teams are read-only: their working groups, roles and Skills are kept by The One and updated with new versions, so whatever the main assistant and the evolution lab find to improve stays a proposal there. A new install of The One starts in a copy of your own, **My Space**: their changes take effect there and you can edit anything yourself. It still follows the official one: its built-in parts update with the app, and when a working group has a new version you are told, and it changes only when you choose **Update**. So a new install does not see this step.
-
-If you upgraded from an earlier version and still use the official Space (the Space menu in the **Teams and tools** header says **Space: Official**), Get started adds the step **Your own copy**: choose **Make a copy and use it** to copy it and move into the copy, which says **Copied: you are using your own copy now**. To add a working group someone gave you, use Teams and tools; see [Add, share and update working groups](../the-one-app/capabilities/groups). For Spaces, see [Spaces](../the-one-app/capabilities/definition-spaces).
-
-## 6. Tell the main assistant the first thing
-
-The last step is **Ready to go**. It starts with the three things that are all you need: **Conversation**, where you tell the main assistant anything first; **Waiting for you**, the groups' deliveries and the questions only you can settle, in the strip above the conversation; and **Panorama**, to see who is working on each thing now and how far it is. Above the box, **Assistant folder** says where the main assistant works and whether it can change files there. Type what you want done and choose **Give it to the main assistant**: the app goes to the home page, where the main assistant answers. Or choose **Look at the home page first**. The home page is **Conversation** in the sidebar. Either way, **Get started** then leaves the sidebar; **Reopen Get started** in the **…** menu at the top left of the window brings it back. Once a model is set up, **Hide Get started** under the progress bar of the steps puts it away too.
+The last step of Get started is **Ready to go**. Write the result you want in the box and choose **Give it to the main assistant**.
 
 ![The last step of Get started](/docs-assets/images/0.5/en/quick-start-ready.png)
 
-## What happens next
+For the first one, choose something small whose result you can judge at a glance. For example:
 
-- The main assistant answers right away. When the request is bigger than one answer, it opens a **matter**, which appears under **Matters** in the sidebar, and hands the work to a working group in the same step.
-- The matter's board fills as the group works: its questions and deliveries arrive as cards. Those that wait for you also show in the conversation, under the line that announces them; the strip above the conversation counts them (for example **2 waiting for you**), and so does the number beside **Conversation** in the sidebar. The main assistant answers the questions it can settle from what you already told it.
-- To see what every working group is doing right now, open **Panorama** in the sidebar; see [Panorama](../the-one-app/panorama).
-- To see about what a matter has cost, or to set a limit on it, look at **Estimated spend** on its page; see [Spending and limits](../the-one-app/matters#spending-and-limits).
-- When the group delivers, the main assistant checks the delivery against what you asked for and tells you the conclusion first. Judge it with **Accept**, **Rework** (your words go back to the group) or **Give up**.
-- When the work is done, close the matter: point at it in the sidebar and choose the close button at its right (a check mark in a circle), or choose **Close matter** on its page. The work for it stops at the step it is at; the matter moves to **Closed** at the foot of the sidebar's list, and reopening it picks the work up again. See [Matters and boards](../the-one-app/matters).
-- The first time you open the app on a day, or come back to it on a new day after an hour or more away, the main assistant greets you in the conversation if there is news you have not seen, with what happened since you last looked. **Got it** puts the greeting away for the rest of the day.
-- To look back at what was delivered this week, how much passed first time, how often you were asked and what it cost, open **Weekly report** in the sidebar; see [Weekly report](../the-one-app/weekly).
+- "Put the invoices in Downloads/invoices into one table: date, issuer, amount. List the ones you are not sure about separately."
+- "Which customers in sales.csv stopped ordering this quarter, and what did they use to buy?"
+- "Make a one-page website for my coffee shop. It has to look good on a phone too. Put it in the folder Sites/cafe."
+- "Read this repository and tell me how to run it locally. If it does not run, find out why and fix it."
+
+Three things make the result fit better: say **what you want to have at the end**, **which folder the material and the result belong in**, and **what must not be touched**. You need not name a working group; the main assistant chooses.
+
+## After you hand it over
+
+1. The main assistant answers right away. Work bigger than one answer becomes a **matter**, which it hands to a working group in the same step. Its name appears under **Matters** in the sidebar.
+2. The group starts. Its progress, questions and deliveries arrive as cards on the matter's board. To see what it is doing right now, open **Panorama**, or the matter's **Theater**.
+3. What needs your decision shows in the strip above the conversation, for example **2 waiting for you**. The main assistant answers the questions it can settle from what you have said.
+4. When the work is done, the main assistant checks it against your request and tells you the conclusion first. You choose **Accept**, **Rework** (with a line on what is wrong) or **Give up**.
+5. When you no longer need it, **close the matter**. Reopen it later and the work goes on from there.
+
+What a matter has cost, roughly, is on its page under **Estimated spend**, where you can also set a limit: see [Spending and limits](../the-one-app/matters#spending-and-limits).
 
 ![The home page: the main assistant's conversation, what waits for you above it and your matters in the sidebar](/docs-assets/images/0.5/en/main-assistant-home.png)
 
-Read on: [The main assistant](../the-one-app/main-assistant), [Matters and boards](../the-one-app/matters), [Working groups](../the-one-app/working-groups), [Waiting for you and deliveries](../the-one-app/needs-you), and the [Weekly report](../the-one-app/weekly).
+## The places in the app
+
+| In the sidebar | What you do there |
+| --- | --- |
+| **Conversation** | Talk to the main assistant. Everything starts here, and what waits for you is above the conversation. |
+| **Panorama** | See on one page who is working on each matter now, and how far it is. |
+| **Browser** | The Agents' own browser. You see what they do on the web and can take over at any time. |
+| **Matters** | A board for each piece of work: its goal, working groups, progress, files and spending. |
+| **Runs by itself** | Triggers: work that starts on a schedule, a webhook, new mail or orders, or a change in a file or web page. |
+| **Weekly report** | The last 7 days: what was delivered, how much passed first time, how often you were asked and what it cost. |
+| **Teams and tools** | The working groups with their roles, Skills and tools, and this computer's Plugins and models. |
+| **Settings** | Your account, appearance, model connections, the phone channel, the action log and undo. |
+
+A Plugin that brings a screen of its own adds **Apps**. The app opens in the light **Plain White**; under **Settings › General › Appearance** you can change to the dark **Graphite** or follow the system.
+
+## Two steps Get started may add
+
+- **Check the models the teams name.** This shows only when a role names a model or connection this computer cannot reach, for example in a working group that came from someone else. It lists the roles affected; choose **Use the main model** to run them, or connect the service they name.
+- **Your own copy.** This shows only after an upgrade from an earlier version that still uses the read-only official Space. Choose **Make a copy and use it**: from then on you and the main assistant can change its working groups, and it still receives the official updates. A new install starts in a copy of your own, **My Space**; see [Spaces](../the-one-app/capabilities/definition-spaces).
+
+Once you are through, **Get started** leaves the sidebar. To see it again, choose **Reopen Get started** in the **…** menu at the top left of the window.
+
+## Read on
+
+- [The main assistant](../the-one-app/main-assistant): how to talk to it and what it does for you.
+- [The official working groups](../the-one-app/official-groups): what each of the seven takes on and what to have ready.
+- [Make a group of your own](../the-one-app/your-own-group): when the same kind of work keeps coming back, write your way of doing it down.

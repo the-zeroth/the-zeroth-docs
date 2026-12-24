@@ -1,9 +1,6 @@
 {
-  "title": "Single Agent",
+  "title": "How one Agent works",
   "pages": [
-    "index",
-    "context",
-    "react",
-    "life"
+    "index"
   ]
 }

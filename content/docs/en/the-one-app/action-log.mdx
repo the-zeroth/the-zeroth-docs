@@ -7,7 +7,13 @@ The One lets Agents act without asking you first. What keeps you in control is a
 
 ## Why there is no approval step
 
-If every action waited for your nod, Agents could not work for you while you are away, and the nod would still not show you what the step did. So nothing blocks, questions or refuses an Agent's call: every call is recorded, every file change can be undone, and recording costs only the moment it takes to look at the files a call touches. The thinking behind this is in [No approval step](../multi-agent-architecture/record-and-undo).
+Many Agent products stop before a "dangerous" action and ask for your approval. The One has no such step: nothing blocks, questions or refuses a tool call.
+
+- An Agent that also works while you are away cannot do so if it waits for your nod at every step.
+- When approvals pile up, people stop reading them and just click "Allow". Approval gives the look of safety, not safety itself.
+- A tool says what an Agent **can** do: read files, change files, run commands, use the network. It does not say what the Agent is **allowed** to do. The One uses these declarations to record calls and tell them apart, never to block them.
+
+Safety comes from three other things: **everything is recorded, it can be put back, and it can be stopped**. The rest of this page takes them in turn. Undo cannot reach beyond this computer: code already pushed or mail already sent has to be taken back some other way, so those actions are marked separately. See [What undo does not cover](#what-undo-does-not-cover).
 
 ## What the action log records
 

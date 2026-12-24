@@ -1,9 +1,6 @@
 {
-  "title": "单一 Agent",
+  "title": "一个 Agent 怎样工作",
   "pages": [
-    "index",
-    "context",
-    "react",
-    "life"
+    "index"
   ]
 }

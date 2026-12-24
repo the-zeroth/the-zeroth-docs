@@ -35,29 +35,31 @@ The canonical documentation lives under `content/docs/en` and `content/docs/zh`.
 ```text
 content/docs
 +-- en/                              English documentation
+|   +-- meta.json                    The sidebar: its sections and the order of pages
 |   +-- index.mdx                    Welcome
-|   +-- start/                       Quick start, models and pricing, Linux server, release notes
+|   +-- start/                       Quick start, models and pricing, Linux server,
+|   |   |                            when something goes wrong
 |   |   `-- release-notes/           One page per release line
 |   +-- the-one-app/                 Using The One
-|   |   +-- main-assistant.mdx …     Main assistant, matters, working groups, Panorama,
-|   |   |                            the browser, waiting for you, the weekly report,
-|   |   |                            triggers, evolution, action log, phone channel
+|   |   +-- main-assistant.mdx …     Main assistant, matters, needs you, working groups,
+|   |   |                            Panorama, triggers, phone channel, browser, weekly
+|   |   |                            report, action log
+|   |   +-- your-own-group.mdx       Making a group of your own, step by step
+|   |   +-- evolution.mdx            The nightly review and the lab
 |   |   +-- official-groups/         One page for each official working group
-|   |   +-- capabilities/            Adding, sharing and updating groups, templates,
-|   |   |                            roles, Skills and prompts, MCP, models, Plugins,
-|   |   |                            Atlas, Spaces, memory
+|   |   +-- capabilities/            Models, roles, Skills and prompts, MCP, Plugins,
+|   |   |                            templates, adding and sharing groups, Atlas, Spaces,
+|   |   |                            memory
 |   |   `-- settings/                Settings, Model connections, All runs
-|   `-- multi-agent-architecture/    Concepts: overview, then in reading order
-|       +-- single-agent/            Model, tools and context; context and meditation;
-|       |                            ReAct and turns; Agents that stay alive
-|       +-- evolution/               From a single Agent to Multi-Agent
-|       +-- a-genetic-engineering/   Templates as genes
-|       +-- prolifera-engineering/   Growing the system at runtime
-|       +-- collaboration.mdx        Within a group, across groups, and you
-|       +-- self-evolution.mdx       Evolution matters and the nightly review
-|       `-- record-and-undo.mdx      No approval step: record, undo, stop
+|   `-- multi-agent-architecture/    The ideas behind it
+|       +-- single-agent/            How one Agent works
+|       +-- evolution/               When another Agent is worth it
+|       +-- a-genetic-engineering/   A team written down in full
+|       `-- prolifera-engineering/   A team that grows while it works
 `-- zh/                              Chinese documentation, same slugs
 ```
+
+The sidebar follows what a reader wants to do, not the folders: `meta.json` at the root of each language lists pages by path. A page that no `meta.json` lists stays reachable at its address but is left out of the sidebar, the sitemap and `llms.txt`; the release notes before 0.5 are kept that way. When a page moves or merges into another, add its old address to the redirects of the website.
 
 ## Drafts and Assets
 

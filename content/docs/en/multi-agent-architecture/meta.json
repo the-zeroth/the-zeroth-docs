@@ -1,13 +1,10 @@
 {
-  "title": "Multi-Agent Architecture",
+  "title": "The ideas behind it",
   "pages": [
     "index",
     "single-agent",
     "evolution",
     "a-genetic-engineering",
-    "prolifera-engineering",
-    "collaboration",
-    "self-evolution",
-    "record-and-undo"
+    "prolifera-engineering"
   ]
 }

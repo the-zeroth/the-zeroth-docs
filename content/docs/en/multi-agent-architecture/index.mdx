@@ -1,21 +1,41 @@
 ---
-title: Multi-Agent Architecture
-description: "The ideas behind The One: what makes an Agent and keeps it alive, when another Agent pays off, and how teams are written down, grow, work together and improve."
+title: Why it works this way
+description: "Why The One uses specialists rather than one agent for everything, why groups are files you can open and share, and why it records instead of asking."
 ---
 
-This section explains why The One is built the way it is. You don't need to read it to use The One; come here when you want the reasoning behind the main assistant, working groups and evolution.
+You do not need this section to use The One. It says why the app is built the way it is.
 
-## Read it in this order
+## The half that is not the model
 
-1. [Single Agent](./single-agent): an Agent is determined by its model, its tools and its context.
-   - [Context and meditation](./single-agent/context): what it sees, and what happens when its context fills up.
-   - [ReAct and turns](./single-agent/react): how it works step by step, and when a turn ends.
-   - [Agents that stay alive](./single-agent/life): it is still there after sleeping, errors and app restarts.
-2. [From Single Agent to Multi-Agent](./evolution): when another Agent is worth adding, and when it is not.
-3. [A-Genetic Engineering](./a-genetic-engineering): how a team is written down in full, so you can reuse it and pass it on.
-4. [Prolifera Engineering](./prolifera-engineering): how a team grows while it works.
-5. [Collaboration: in a group, between groups, and with you](./collaboration): how work passes between Agents, between working groups, and between them and you.
-6. [Self-Evolution](./self-evolution): how a Space gets better at its own work from evidence.
-7. [No approval step](./record-and-undo): Agents act on their own; safety comes from the record, undo and stopping.
+Put the same model into two different ways of working and you get two different results. What it reads first, which tools it has at hand, which rules it must keep and how it checks its work before handing it over: none of that is in the model. Somebody has to arrange it. This layer around the model is called a **harness**, and in The One its unit is the **working group**.
 
-To use these ideas in the app, start with the [Quick Start](../start/quick-start) and [The main assistant](../the-one-app/main-assistant).
+We have measured what it is worth. With the same model on the same public tasks, the Data analysis group scored about ten points above the General group, which takes any work. The Customer service and Back-office groups scored about the same as the General group and were only cheaper. So a specialist is not better by default; a test tells. Every official group's score is on the [report card](https://the-zeroth.com/en/results), also where it falls behind.
+
+## A specialist for each field
+
+One agent that does everything either knows no field's rules or carries every field's rules with it. The second is worse: a rule that is always in view works even where it does not apply, and pulls other work off course.
+
+So The One keeps them apart. Each working group carries only the roles, Skills and checks of its own field, and the [main assistant](../the-one-app/main-assistant) works like a triage desk: it reads what each group says it is for and gives your work to the one that fits. When a field finds a better way of working, that one group is replaced and nothing else changes.
+
+## Written by the people who know the field
+
+How a tax return should be done, a contract read or a film cut is best known by the people who do it, not by us.
+
+That is why a working group is ordinary files, not a black box. Its roles, prompts, Skills, tools and models can all be opened and changed; the whole group carries a version number and goes to someone else with one link. When they build on it, theirs says where it came from. This way of writing a team down is called [A-Genetic Engineering](./a-genetic-engineering); to do it yourself, see [Make a group of your own](../the-one-app/your-own-group).
+
+Where we want to get to: for every field a working group made by people who know it, tested, and open to anyone.
+
+## No side taken on models
+
+No model is best at everything, and the leader keeps changing. A working group says how the work of a field is done; the model is a part you can swap. Any vendor's can be connected, and the roles of one group can each use a different one. Having another vendor's model do the checking has one more advantage: two vendors' models seldom go wrong in the same place. See [Models](../the-one-app/capabilities/models).
+
+## A record instead of approvals
+
+An Agent that also works while you are away cannot wait for your nod at every step, and when approvals pile up, people just click "Allow". The One never blocks an Agent's call. It records every one, keeps a copy before a file is changed, and lets you stop everything at any time. See [Why there is no approval step](../the-one-app/action-log#why-there-is-no-approval-step).
+
+## Read next
+
+- [How one Agent works](./single-agent): what decides it, what it sees, how a turn ends, and why it is still there after errors and restarts.
+- [When another Agent is worth it](./evolution): copies of the same Agent only go wrong in the same place.
+- [A-Genetic Engineering](./a-genetic-engineering): how a team is written down in full, so it can be reused and passed on.
+- [Prolifera Engineering](./prolifera-engineering): how a team grows while it works.

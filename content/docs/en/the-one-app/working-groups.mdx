@@ -25,7 +25,7 @@ The official Space comes with templates for common kinds of work. On boards and 
 
 What to ask each official group for, what to have ready and where its scores are: see [The official working groups](./official-groups).
 
-Working groups this Space lacks can be added as a whole on Teams and tools: official ones that come with the app or sit on the official catalog on the site, and other people's from a site link or a file. Each group has its own version, and a new version is offered and taken only when you choose (see [Add, share and update working groups](./capabilities/groups)).
+Working groups this Space lacks can be added as a whole on Teams and tools: official ones that come with the app or sit on the official catalog on the site, and other people's from a site link or a file. Each group has its own version, and a new version is offered and taken only when you choose (see [Add and update working groups](./capabilities/groups)).
 
 A group can take more than one piece of work. When you want something else on the same matter, the main assistant gives it to the group already there, which keeps what it has learned. A group at work on one matter can also take another matter's work after its current work is handed back (see below). On **Teams and tools**, each group's card names the open matters it works for, such as **Working for 2**, with their titles under it (see [Teams and tools](./capabilities)).
 
@@ -95,6 +95,14 @@ A group reads and writes the board of its matter, and of the matters above, unde
 ## Inside a group
 
 Larger templates have a lead who can split the work further: a TaskBoard that hands parts to workers (one worker per task, with another Agent checking it), or a sub-Graph, a smaller team for one part. Some leads also copy a member at work, which gives a **Clone**: a new Agent with the same setup, context and tools, which then works on its own. All of it is the group's own work. What it spends, changes and asks counts toward the group's matter, and Theater shows it inside the group.
+
+Work passes between the Agents of a group in five ways:
+
+- **Handoff** (`handoff_work`): an Agent gives work, files or a request to an Agent it is connected to by an edge. The sender goes to sleep; the receiver wakes with what it was handed and nothing else of the sender's context.
+- **Parallel wake-up** (`activate_node`): an Agent wakes another in the group and carries on without waiting for it. A lead uses it to have a member work beside it from the start.
+- **Shared files**: the Agents of a group work in the same folder and read what the others wrote.
+- **TaskBoard**: tasks are planned in layers, each with a worker and an Agent that checks it. The tasks of one layer run in parallel, and the results go back to the Agent that started the board when the layer is done.
+- **Sub-Graph**: an Agent opens another template as a smaller team and acts as its human, answering its questions with `reply_to_subgraph`.
 
 On the [Panorama](./panorama) a clone sits indented under the Agent it was copied from, marked **Clone**; a TaskBoard layer and a team the group opened each sit in a dashed box inside the group, and a TaskBoard layer counts its tasks, such as **Branches ×3**. Finished branches are no longer drawn one by one: they fold into one line, **Branches done: N**, which opens the theater where their history is.
 

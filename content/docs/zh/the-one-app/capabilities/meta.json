@@ -2,13 +2,6 @@
   "title": "团队与工具",
   "pages": [
     "index",
-    "groups",
-    "working-group-templates",
-    "roles",
-    "skills-and-prompts",
-    "mcp",
-    "models",
-    "plugins",
     "atlas",
     "definition-spaces",
     "memory"

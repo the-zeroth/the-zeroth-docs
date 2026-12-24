@@ -2,7 +2,6 @@
   "title": "设置",
   "pages": [
     "index",
-    "api-configuration",
     "all-runs"
   ]
 }

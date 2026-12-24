@@ -1,0 +1,74 @@
+---
+title: Make a group of your own
+description: "Write your trade's way of working down as a working group: start from an existing one, add rules, checks, tools and models, test it on past work, and share it."
+---
+
+When the same kind of work keeps coming back and you repeat your requirements every time, it is worth making a working group for it. The group remembers how you want it done, the main assistant hands it that kind of work from then on, and you can give it to others.
+
+You do not start from a blank page. Most of the time you take an existing group and change it until it fits your trade, and the main assistant can do the changing.
+
+## What a working group is made of
+
+| Part | What it says | Where to change it |
+| --- | --- | --- |
+| Description | What it takes on and what it does not. The main assistant chooses groups by this text | [Working-group templates](./capabilities/working-group-templates) |
+| Roles | What each member is responsible for and which tools it holds | [Roles](./capabilities/roles) |
+| Skills | Ways of doing things, opened only when the work calls for them; they can carry scripts and sample files | [Skills and prompts](./capabilities/skills-and-prompts) |
+| Tools | Built-in tools, external tools connected to your own systems, and Plugins | [External tools (MCP)](./capabilities/mcp), [Plugins and Apps](./capabilities/plugins) |
+| Models | Your main model, or the models the group says it was tuned for | [Models](./capabilities/models) |
+| Handoffs | With several members, who can pass work to whom, and what they pass | [Working-group templates](./capabilities/working-group-templates) |
+
+All of this is changed in a Space of your own. A new install starts in **My Space**; if you still use the read-only official Space, choose **Make a copy** on **Teams and tools** first.
+
+## 1. Find a starting point
+
+- **Have the main assistant make it.** Just say so: "We make a report like this every Monday. Set up a working group for it." It looks among the official groups first and adds the one that fits; when none does, it has a new one written.
+- **Start from one you have.** On **Teams and tools**, open **⋯ › Save as my own working group…** at the top right of a group's card. The original stays and keeps getting its updates; the copy is yours, and the two do not affect each other.
+- **Start from one somebody shared.** Add a group from the [working groups on the site](https://the-zeroth.com/en/groups), then save it as your own.
+- **Bring one from another tool.** Dify, Agent Spec and Microsoft Declarative Workflow files can be [imported as templates](./capabilities/working-group-templates#import-and-export).
+
+Begin with a single lead. Add a second member only when it can see something the lead cannot; see [When another Agent is worth it](../multi-agent-architecture/evolution).
+
+## 2. Write down how your trade does it
+
+What is worth writing is what an outsider does not know and you keep correcting:
+
+- **What counts as right**: sizes, formats, names, where things go, how many decimals.
+- **Which source wins**: which document is authoritative, and what to do when two of them disagree.
+- **What to check before handing over**: whatever can be a script that runs should be one.
+- **When to stop and ask you.**
+
+Where you write it decides whether it works:
+
+- What holds for everything the role does goes into its prompt, as short as you can make it.
+- What applies only to some of the work becomes a Skill, opened when it is needed. A rule that is always in view works even where it does not apply, and pulls other work off course.
+- What matters at the moment of passing work on goes into the handoff instructions of that connection.
+
+You need not write it yourself. Once a piece of work is the way you want it, tell the main assistant: "Write how this was done into a Skill of this group, and follow it next time."
+
+When you say "always do it like this", the main assistant keeps it as one of [your rules](./main-assistant#your-standing-rules). Rules apply to every group in the Space, but they do not travel with a group you share. To have one travel with the group, ask the main assistant to write it into a Skill of the group.
+
+## 3. Connect tools and models
+
+- **For your company's own systems**, such as tickets, spreadsheets or a database, add an external tool and give it only to the roles that need it. When there is a Plugin for the system, the Plugin is less work.
+- **Let every role use the main model at first.** Once the group has produced results, try splitting: one vendor's model to plan, another's to do the work, a third's to check it. See [Models](./capabilities/models).
+
+## 4. Test it on work you have done before
+
+The official groups are tested before they are published, and yours can be too. Pick three to five pieces of work whose right result you know:
+
+1. Put the material into a new folder, repeat the request exactly as it was, and name this group.
+2. Give the same request to the General group by name, in another folder.
+3. Compare the two results: which is closer to the right one, what each cost (**Estimated spend** on the matter's page), and how often you had to send each back.
+
+If yours is no better than the General group, do not use it yet. The usual reasons are too many rules, or rules in a place that is always in view. Change one thing at a time and test it on the same work again.
+
+## 5. Let it get better
+
+- When you judge a delivery, use **Rework** to say exactly what is wrong. When the same thing goes wrong a second time, have the main assistant write it into a Skill of the group.
+- The [nightly review](./evolution#the-nightly-review) looks for places where real work kept getting stuck, makes small changes and lists them in the weekly report.
+- Every change is in the Space's change history, so one that made things worse can be undone.
+
+## 6. Give it to others
+
+Share it on the site and you get a link; whoever opens it can add the group to their own The One. Share it as **Only you** first, add it to another Space as a trial, and then make it public. See [Share a working group](./capabilities/share-groups).

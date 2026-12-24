@@ -1,13 +1,10 @@
 {
-  "title": "Multi-Agent 工程思想",
+  "title": "背后的想法",
   "pages": [
     "index",
     "single-agent",
     "evolution",
     "a-genetic-engineering",
-    "prolifera-engineering",
-    "collaboration",
-    "self-evolution",
-    "record-and-undo"
+    "prolifera-engineering"
   ]
 }
