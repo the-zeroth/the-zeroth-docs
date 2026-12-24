@@ -1,0 +1,58 @@
+---
+title: When something goes wrong
+description: What the app's messages mean and what to do about each, how to take back what an Agent changed, and how to reach us.
+---
+
+The One usually names the problem itself: in the line at the top of the window, on the matter, or under the reply that failed. Look for its words below. If they are not here, go to [Ask us](#ask-us).
+
+## No answer from the assistant or a group
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **No model connection yet**, or **The main assistant has no model yet** | Nothing on this computer can run an Agent yet. | Connect a model as in [step 2 of the quick start](./quick-start#2-connect-a-model-service). |
+| A connection **rejected its credentials** | The key or the sign-in no longer works. | Update the key or sign in again under **Settings › Models and sign-in › Model connections**. The work then goes on by itself. |
+| **The model's usage limit is reached** | The model account has used up its allowance for now. | Wait, and it goes on by itself once the allowance is back, or choose another model under **Settings › Models and sign-in › Models**. |
+| A connection **is out of credit** | The account has no balance left, or the key has reached its own limit. | Add credit or raise the key's limit with the provider, or use another connection. |
+| **The model service is busy**, or **The provider is limiting requests** | There are too many requests for the moment. | Nothing. The Agent waits its turn and goes on. |
+| **Check the service address and model ID** | The service at your address does not know this model, or this address. | Compare both with the provider's own page. [Custom providers](../the-one-app/settings/api-configuration#custom-providers-and-models-on-your-computer) says what to enter. |
+| **Could not connect** | The model service cannot be reached from this computer. | Check the network and the address. |
+
+An Agent that cannot reach its model does not give up: it keeps trying on its own, and **Try now** under the reply tries at once. What the app does when a provider refuses is under [When a provider refuses](../the-one-app/settings/api-configuration#when-a-provider-refuses).
+
+## Work has stopped
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Paused by a usage limit** | A limit you set on the matter was reached. | Resume it there, and the count starts over. See [Spending and limits](../the-one-app/matters#spending-and-limits). |
+| **Interrupted tasks** | The app closed while they were running. | Choose to go on with them. To have that happen by itself, turn on **Resume automatically when I reopen the app** in **Settings › General**. |
+| **Every trigger is paused** | You paused them, or stopped all Agents. | Resume them under **Settings › Runs by itself › Background & triggers**. Times missed meanwhile are not made up. |
+| A question waits for you | An Agent cannot go on without your answer. | Answer it in the line above the conversation. See [Waiting for you and deliveries](../the-one-app/needs-you). |
+
+Agents work on this computer, so they stop while it sleeps or is off. While work is in progress The One keeps the computer from going to sleep on its own; closing a laptop's lid still puts it to sleep.
+
+## An Agent changed something it should not have
+
+Open **Settings › Data and undo › Action log**, find the run or the call, and undo it; you see a preview before anything changes. Copies of changed files are kept for 7 days. Mail that was sent, code that was pushed and money that was paid cannot be taken back. See [Undoing](../the-one-app/action-log#undoing).
+
+To stop everything at once, choose **Stop All Agents** in the **The One** menu on macOS (Cmd+Shift+.) or in the tray menu on Windows.
+
+## The app itself
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Needs your attention** at the top of the window | The part of The One that works in the background did not recover by itself. | Choose **Restart Backend** in **Settings › General**. If that does not help, quit The One and open it again. |
+| **Only … of disk space is left** | The disk is nearly full, so large writes are paused. | Free some space. **Settings › Data and undo › Storage** shows what The One keeps. |
+| **Update check failed** | The app could not read which version is the newest. | Try again later, or install the newest version from the [download page](https://the-zeroth.com/en/download) over the old one. |
+
+On a Linux server, `the-one-server doctor` checks the installation and says how to fix what it finds: [Check the setup](./linux-server#check-the-setup).
+
+## Ask us
+
+1. In **Settings › General**, choose **Export Diagnostics**. It saves one file with a one-page summary and the app's latest logs. Keys, e-mail addresses and your user name are taken out first. The logs can still hold file names and parts of your conversations, so look through them before you send the file.
+2. Write to [support@the-zeroth.com](mailto:support@the-zeroth.com). Attach the file and say which version you run (**Settings › General**, under **Software updates**), when it happened, what you did and what you expected.
+
+For other matters:
+
+- payments and refunds: [billing@the-zeroth.com](mailto:billing@the-zeroth.com)
+- your data and your account: [privacy@the-zeroth.com](mailto:privacy@the-zeroth.com)
+- a mistake in these docs: [an issue on GitHub](https://github.com/the-zeroth/the-zeroth-docs/issues)
