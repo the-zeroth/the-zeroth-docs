@@ -113,7 +113,7 @@ The One 没开时，这些工具也在：调用它们会说 The One 没有在运
 
 每个结果都写着下一步该做什么，调用的程序据此决定是接着等、回答问题还是收交付。
 
-任务因为模型用不了而停着时，`check_task`、`run_team` 和 `reply_to_task` 不等到时间就回来，说明为什么：Key 或登录被拒绝、账号没有权限、额度用完、连接删掉或关掉了。这些只有你能处理，结果里写着去应用的哪一页；处理好以后 Agent 十分钟内自己接着做，不用重新派活。用量限制到点会自己恢复的，写明什么时候恢复。A2A 里，要你处理的任务是 `TASK_STATE_AUTH_REQUIRED`。
+任务因为模型用不了而停着时，`check_task`、`run_team` 和 `reply_to_task` 不等到时间就回来，说明为什么：Key 或登录被拒绝、账号没有权限、额度用完、连接删掉或关掉了。这些只有你能处理，结果里写着去应用的哪一页；处理好以后 Agent 十分钟内自己接着做，不用再派一次。用量限制到点会自己恢复的，写明什么时候恢复。A2A 里，要你处理的任务是 `TASK_STATE_AUTH_REQUIRED`。
 
 `the-one` 用命令做同样的事：`teams`、`run`、`check`、`reply`、`accept`、`rework`、`drop`、`tasks`、`wait`、`stop`、`matters`、`move`、`matter` 和 `ask`；`the-one status` 看应用开着没有，`the-one start` 打开它，`the-one --help` 列出全部。`--wait` 改等多少秒（最多 600），`--json` 输出原始字段。退出码说明进展：0 交付了，2 要人来（团队在问，或者任务暂停着），3 还在做，1 失败或出错；`accept` 和 `drop` 有一个任务没办成也是 1。
 

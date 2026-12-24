@@ -1,0 +1,49 @@
+---
+title: The One 0.5.8 Release Notes
+description: In 0.5.8 the main assistant carries a request of several steps through, giving each step to the group made for it, and offers a working group of your own when the same work comes back a third time. Models behind relays, gateways and local servers think as deep as you chose, use the prompt cache and compact long tasks. Coding tools find The One's tools even when it is opened after them. Released together on macOS, Windows and the Linux server.
+---
+
+These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../linux-server) 0.5.8 released with it. It follows [0.5.7](./0-5-7). One change affects usage, so please note it when you upgrade: models reached through a relay, a gateway or a local server now really think as deep as you chose. See [Relays, gateways and local models](#relays-gateways-and-local-models).
+
+## The main assistant goes on by itself
+
+- When you ask for something that takes several steps, such as an analysis of the sales and then slides from its conclusions, the main assistant writes the steps as a checklist on the board. When a step is done it gives out the next one at once and then tells you the result, without another word from you. Before, it stopped after the first piece and waited. See [Work that takes several steps](../../the-one-app/main-assistant#work-that-takes-several-steps).
+- Each step goes to the group made for that kind of work, so a different kind of work goes to a different group. Before, everything that followed on a matter stayed with its first group, most often the General group.
+- When you press **Accept** and the checklist has a next step, it goes on. When the next step is yours to decide, or you said you want to look first, it still stops and waits for you.
+- Should it miss one: when a matter has a step to do and nothing on it has moved for ten minutes, The One asks it to look, once for each step.
+- It calls working groups by the names you see in the app, such as General group and Data analysis group.
+
+## A working group of your own for one kind of work
+
+- When the same request comes back with new material and the General group has done it for the third time, the main assistant asks you once, as it reports the delivery, whether to make a working group of your own for that work. Say yes, and it makes one from the General group, with a guide written from how the earlier pieces were done and what you corrected; that work goes to it from then on. Say no, and it does not ask again. You can also ask for one without waiting. See [The group the main assistant makes](../../the-one-app/your-own-group#the-group-the-main-assistant-makes).
+- The group is yours: change it, export it, or [share it](../../the-one-app/capabilities/share-groups) for others to use.
+
+## Relays, gateways and local models
+
+- The thinking depth you choose for a model now counts behind relays, gateways and local servers too. Most of them did not know the field The One sent, so an Agent thought less than you had chosen and nothing showed it. The same task may therefore take more time and tokens than before; to save, choose a lower depth.
+- An Agent sends the whole conversation again at every step. The One now asks the gateway to cache the part that has not changed, for OpenAI's models, for Claude and for the models on Vercel AI Gateway. Before, it asked only at OpenAI's and OpenRouter's own addresses.
+- A long task can only be compacted in time when The One knows how much the model takes at once. It now reads what vLLM, llama-server, Ollama and LM Studio say about that, and where a service says nothing, it goes by what is published for a model of that name. Before, an unknown length meant no compaction: the service refused the task halfway, and on Ollama the oldest messages dropped out without a word.
+- A reply that breaks off is asked for again. Some gateways close such a reply as if it were complete, so half a sentence counted as the answer and tool calls were lost.
+- When the service address is wrong and a web page comes back, the app says that the address is wrong and which end of it to look at; it used to be an empty answer.
+- When the credit is used up, the app says so and waits for you; after a top-up, **Try now** goes on at once. Some services used to be reported as refusing access, and others as busy, which the Agent waited out for nothing.
+- Tool calls that a service sends without a number, or several under one number, all arrive.
+- With DeepSeek, Kimi and Gemini 3 in the OpenAI Chat format, the model's reasoning goes back with the next step, so work with several tool calls no longer ends at the second one.
+- When a relay moves a conversation to another account, the conversation goes on; every later step used to be refused.
+- Services in the Anthropic format: when the key is refused as `x-api-key`, it is tried once as Bearer (vLLM takes only that), and the address may end in `/v1` or not.
+
+## From the terminal and other programs
+
+- Open the coding tool first and The One later, and the tools are still there: while The One is closed, a call says that it is not running and how to open it, and once it is open they work in the same session. Before, that session never had them. See [Outside callers](../../the-one-app/remote#set-it-up).
+- When a task another program gave stands still because its model cannot be used, the program is told at once why, and which page of the app puts it right; the Agent then goes on by itself. It used to read as still working. See [What a program can do](../../the-one-app/remote#what-a-program-can-do).
+- A coding tool gives The One work only when you name The One or one of its working groups. It used to do so when it thought the work suited one.
+- `the-one` says everything in English. `the-one start` comes back once the models are loaded, and just after the app opens `the-one status` says `still loading` instead of not connected.
+- Files a delivery names with their full path are now checked on macOS and Linux too: when one is missing or empty, the group is asked to put it right before the work is handed over. Only Windows did this before.
+
+## Other changes
+
+- The tray menu and the count of times you were needed in the weekly report include only what is yours to handle; questions a program handles for work it gave are left out.
+
+## Linux server
+
+- Going on through several steps, the handling of relays and local models, and the changes to `the-one` are the same on the server.
+- In the credentials file, a connection's `metadata` can fix these, which is not needed as a rule: `reasoningField` (the field that carries the thinking depth), `outputLimitField` (the field that carries the output limit), `keyHeader` (how the key is sent) and `promptCaching` (`false` turns prompt caching off).
