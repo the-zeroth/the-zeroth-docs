@@ -76,6 +76,8 @@ the-one ask "要说的话"                         # 和主助手说话
 
 要在 Claude Code 或 Codex 里用，点页面上的**接到 Claude Code**或**接到 Codex**：The One 把自己写进它的用户配置，对你的所有项目都生效，重新打开它就能用。想自己动手，就在终端运行 `claude mcp add --scope user --transport stdio the-one -- the-one mcp` 或 `codex mcp add the-one -- the-one mcp`；别的能用命令启动 MCP 服务器的客户端，命令也是 `the-one mcp`。
 
+The One 没开时，这些工具也在：调用它们会说 The One 没有在运行、怎么打开，打开以后在同一个会话里马上能用，不用重开那个程序。
+
 管这条路的开关是**允许本机命令行直接用**，默认开着：以你的系统账号运行的程序，都能调用你的全部团队，包括让它们改文件、运行命令。它们凭一份只有你的账号读得到的临时凭据来调用，The One 每次启动都换一份。不想要就关掉它，已经接下的活照常做完。直连的程序共用一个身份，看得到彼此派的任务；要分开，或者只让某个程序调用几支团队，就给它单独发令牌。
 
 删掉 macOS 版应用之前，先运行 `the-one uninstall-cli`，去掉它加在终端启动文件里的那一行；Windows 版卸载时会自己去掉。
@@ -110,6 +112,8 @@ the-one ask "要说的话"                         # 和主助手说话
 - `talk_to_assistant` 和主助手说话。
 
 每个结果都写着下一步该做什么，调用的程序据此决定是接着等、回答问题还是收交付。
+
+任务因为模型用不了而停着时，`check_task`、`run_team` 和 `reply_to_task` 不等到时间就回来，说明为什么：Key 或登录被拒绝、账号没有权限、额度用完、连接删掉或关掉了。这些只有你能处理，结果里写着去应用的哪一页；处理好以后 Agent 十分钟内自己接着做，不用重新派活。用量限制到点会自己恢复的，写明什么时候恢复。A2A 里，要你处理的任务是 `TASK_STATE_AUTH_REQUIRED`。
 
 `the-one` 用命令做同样的事：`teams`、`run`、`check`、`reply`、`accept`、`rework`、`drop`、`tasks`、`wait`、`stop`、`matters`、`move`、`matter` 和 `ask`；`the-one status` 看应用开着没有，`the-one start` 打开它，`the-one --help` 列出全部。`--wait` 改等多少秒（最多 600），`--json` 输出原始字段。退出码说明进展：0 交付了，2 要人来（团队在问，或者任务暂停着），3 还在做，1 失败或出错；`accept` 和 `drop` 有一个任务没办成也是 1。
 
