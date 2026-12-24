@@ -1,0 +1,87 @@
+---
+title: The One 0.5.7 Release Notes
+description: 0.5.7, on macOS, Windows and the Linux server, has Agents wait out outages and busy model services, carries on tasks cut off when the app closed, says plainly what went wrong, and lets the terminal, Claude Code and Codex hand out work with one command.
+---
+
+These notes cover The One 0.5.7 on macOS and Windows and the [Linux server](../linux-server) 0.5.7 released with it. It follows [0.5.6](./0-5-6). One new thing is on by default, so please note it when you upgrade: the command line on this computer can call your working groups directly. See [From the terminal and other programs](#from-the-terminal-and-other-programs).
+
+## Outages, busy services and silent models
+
+- When the network drops, an Agent waits where it is and goes on as soon as the network is back, for up to 15 minutes; if it is not back by then, the Agent tries again at intervals as before and never gives up. Meanwhile the line above the composer says it is **waiting for the network**. Where another connection can run the model the teams name, the Agent moves to that one instead of waiting on the dead one. See [Agents that stay alive](../../multi-agent-architecture/single-agent/life).
+- A model service that says it is too busy (too many requests, or too many at the same time) no longer counts as an error: the request is asked again after a while, for up to 15 minutes, and the line says **Model service busy, waiting in line**. From these refusals The One learns how many requests a connection takes at once, and the rest wait their turn, first come first served; once the service has room, they are let through again within a minute. Before, a few refusals in a row made the Agent's turn an error, to be tried again only after a longer wait.
+- When a model has taken a request and nothing at all comes back for 3 minutes, The One closes the connection and sends the same request again; a keep-alive signal from the service counts as something. It used to wait 10 minutes.
+- When an Agent's turn makes no progress for 10 minutes, the turn stops by itself and starts over. Time spent running a tool, waiting for the network or waiting in line for the service does not count, and tool calls that already finished keep their results and are not made again.
+
+## Carrying on after a close
+
+- When tasks were still going as you closed the app, the app crashed or the computer restarted, the top of the window says **Interrupted tasks: 2** the next time it opens, and **Resume all** carries them on. To skip the click, turn on **Resume automatically when I reopen the app** under **Unfinished tasks** in **Settings › General** (off by default). Tasks you paused or stopped yourself are not among them.
+- Tasks another program gave and still waits for carry on without a click, and so does the work of triggers, as before.
+- Before an interrupted Agent goes on, it is told that its last step may already have taken effect: it should check the saved results, the files and any outside effects first, and not repeat what was done or may have been done.
+- After the app restarts its own backend, the tasks that were running are woken one by one, and those that cannot be woken are tried again after a while until all of them go on. It used to stop after three tries and leave the rest for you to resume.
+
+## Errors in plain words
+
+- When a reply does not get through, the line above the composer says what went wrong, when the next try comes and which one it is, with **Try now**, **Change model** and **See why** beside it; the line goes away once the model answers. A working group's card on a matter's board says the same, and **Try now** there asks the failing members to try at once.
+- The reasons are told apart better, for example **this account cannot use the model**, **the provider could not find this model** and **the model or service address was not found**; **See why** says what to check.
+- While the app's backend restarts, does not answer or finds the database busy, one line at the top of the window says how things stand: first **Recovering**, then **Recovered**, which goes away after a few seconds, or **Needs your attention**, with what to do, when it cannot recover by itself. When the backend has stopped and does not come up, the error window offers **Restart Services**.
+- The startup window says which step it is at and how many seconds have passed.
+- **Export Diagnostics** adds a one-page summary, `summary.txt`: how often the backend stalled, restarted by itself or did not answer, how often it waited for the database and how often model requests failed, and when each last happened. Keys, tokens, e-mail addresses and the user name in paths are taken out of the bundle first.
+
+## Staying responsive on a busy disk
+
+- When another program keeps the disk busy, The One still answers: other Agents, pages and health checks no longer wait while the database and files are read and written. On Windows, definition and Plugin files that have not changed are no longer read again and again.
+- A backend that is only slow is waited for instead of restarted as if it were stuck: it takes 3 minutes without a single answer, or 15 while the disk is slow. A restart stops the tasks that are running and reads everything again from the same busy disk.
+- A slow start gets up to 7 minutes (it was 90 seconds) before it is reported as failed.
+- With very many runs, Panorama still reads what each Agent is doing; the backend used to refuse that request for its length.
+
+## From the terminal and other programs
+
+- The app now comes with a command, `the-one`. Once 0.5.7 is installed or has been opened for the first time, it works in any new terminal, without a token: `the-one teams` lists your working groups, `the-one run TEAM "what to do"` gives one a task, and `the-one ask "what you want to say"` talks to the main assistant. See [Outside callers](../../the-one-app/remote#outside-callers).
+- It is on by default: any program running under your system account can call all your working groups this way, including to have them change files and run commands. If you do not want that, turn off **Allow direct access from the local command line** in **Settings › Phone and other programs › Outside callers**; work already taken on still finishes, and tokens you issued keep working.
+- On the same page, **Connect to Claude Code** and **Connect to Codex** write The One into that tool's configuration, for all your projects; reopen the tool and it is there. Before, you copied a configuration with a token in it yourself.
+- These programs can talk to the main assistant too. What they say goes into the conversation you see, marked with where it came from, such as “From Command line”. While the main assistant is busy, messages wait in line and go one at a time, and each program gets the answer to its own message. Signing in, entering keys and approving stay with you, in the app. If you do not want this, turn off **Let outside programs talk to the main assistant**.
+- A task can be given a name, listed, waited for together with others until any of them changes, and stopped: `the-one run --name`, `the-one tasks`, `the-one wait` and `the-one stop`. Stopping asks the working group to stop and wrap up; nothing is cut off. When a task is paused and needs you to resume it, `the-one check` says so instead of reporting it as still working.
+- When a program adds a message while the working group is still busy (`the-one reply`), the task counts as delivered only once the group has really answered it. Before, the result of the turn already under way was taken for the answer.
+- Project files a delivery names in quotes or code marks, such as `out/report.pdf`, are looked up, and the result says which are missing or empty. On Windows full paths are looked up too, and when a file named that way is missing or empty, the working group is asked to fix it and hand the work in again.
+
+## Keeping outside work together
+
+- When the same program gives a second task in the same project folder, both go under one matter, named after the folder and the program, and later tasks in that folder join them. Before, every task opened a matter of its own, and one project filled the whole list.
+- A program can also say where a task belongs: `the-one run --under Game/Houses` creates the levels that are missing. `the-one matters`, `the-one move` and `the-one matter` list, move, rename and close the matters it opened.
+- The Matters overview is now a tree you can expand and collapse, and a matter with sub-matters says how many of them are in progress, wait for you and are done. Drag a matter onto another one, or tick several and choose **Move selected (3)**, to put them under it; the **⋯** menu of each row has **Move under…** and **Move to top level**. See [The Matters overview](../../the-one-app/matters#the-matters-overview).
+
+## Models and connections
+
+- When you first connect OpenAI (an API key or Sign in with ChatGPT) or the official model service and have no main model yet, the main model starts on GPT-6.3 Astra at **Medium** depth, the same as the official teams name; where the account's model list does not have it, on GPT-6.2 Sol. A main model you already chose stays as it is. See [The main model](../../the-one-app/capabilities/models#the-main-model).
+- Connections that speak the OpenAI Responses protocol (an OpenAI API key, Sign in with ChatGPT, and custom providers set to that protocol) now send their requests compressed first, and go back to uncompressed by themselves when the service does not accept it: this saves upload traffic and does not affect billing. To settle on one, choose **Always compress** or **Never compress** under **Request compression** on the connection; the default is **Auto (recommended)**. See [Request compression](../../the-one-app/settings/api-configuration#request-compression).
+- The connection of the official model service now shows as **Official Model Service**, with **Included with your membership** under it.
+
+## Agents and working groups
+
+- Agents can look at larger PNG images: one over 5 MiB (up to 64 MiB and about 16 million pixels) is shrunk or re-encoded in memory, and the original file stays as it is; an Agent can also look at one region of a PNG at its original size to see the details. Images over 5 MiB used to be refused; JPEG, WebP and GIF files still have to stay within 5 MiB.
+- When an Agent asks for too many lines of a file, it gets the page that fits, with how many lines are left and where to read on, instead of a refusal; asking for too much context around search results works the same way. Text that Windows PowerShell saved as UTF-16 can be read too.
+- Where the size of a model's context cannot be looked up, as is common with custom providers, compacting an Agent's history after it hands back, or when asked, goes by the length the service last accepted. It no longer cuts the history up for the smallest window, works on it for a long time and then fails.
+- The General group 8.1: its lead can now use the Blender Control Plugin. For 3D work such as props, buildings and scenes, it builds scenes, renders and exports with the Blender installed on your computer; without the Plugin it works as before. The official Space already holds this version; in other Spaces with the General group, its card offers **New version v8.1 · Update**, and nothing changes until you choose it. See [Plugins and Apps](../../the-one-app/capabilities/plugins#official-plugins).
+
+## Windows
+
+- Plugins that use a service connection, such as Image Generation, Payments and Sites, can now reach their services on Windows. Before, The One could not tell which Plugin was asking and refused every request.
+- On a Chinese Windows, Chinese text no longer comes out garbled on its way through a Plugin: The One has every Python Plugin that runs from source read and write UTF-8, those made by others included. A Plugin packed as a program needs a new version; for the official ones, see [Plugin updates](#plugin-updates).
+- When a command cannot be started, the Agent gets the error at once instead of being stuck on that step.
+
+## Plugin updates
+
+Plugins update in the Plugin library, apart from the app's version. These new versions are already there; where you have the Plugin, choose **Update** under **Installed** in the **Extension Center**:
+
+- **Payments 0.2.2**: when the answer to a refund was lost and the refund is asked for again, it is made once; before, it could be made twice. On a Chinese Windows, Chinese product names no longer come out garbled.
+- **Sites 0.2.2**: when the answer to a deploy or a domain registration is lost, the Plugin says that the result is uncertain, keeps a receipt and has the Agent look first; it used to say that the request had not been sent. On a Chinese Windows, folders with Chinese names can be deployed.
+- **Image Generation 0.5.8**: on Windows, when several pictures are made at once, their requests now go out instead of all failing; a request that was never sent says that nothing was sent or billed. Once Midjourney has accepted a job, the Plugin no longer fails and loses the job's number. On a Chinese Windows, pictures saved in folders with Chinese names can be opened.
+- **Mailbox 0.2.2** and **Video Production 0.4.4**: on a Chinese Windows, Chinese mail and Chinese production briefs go through as written.
+
+## Linux server
+
+- `run --assistant` no longer ends before the working group starts: in 0.5.6, when the main assistant had just given out the work and the group had not started yet, the command sometimes finished as failed (exit code 1).
+- The install script adds a second command, `the-one`, which gives work to the running server and talks to the main assistant without a token. When the commands' folder is not on your `PATH`, the script adds it, for terminals opened afterwards; `--uninstall` removes both commands and keeps the data. See [the server](../linux-server#give-a-running-server-work).
+- `start` waits up to 8 minutes (it was 6), which gives the first start on a slow machine more time.
+- Requests on `openai-responses` connections are sent compressed first by default, and go back to uncompressed when the service does not accept it; `"requestCompression"` in the credentials file can be `"auto"` (the default), `"gzip"` or `"off"`. In `requests.jsonl`, every request on such a connection now gives the bytes its body took.
+- How outages, busy services, silent models and a busy disk are handled, looking at images and reading files, and the General group 8.1 are the same on the server.

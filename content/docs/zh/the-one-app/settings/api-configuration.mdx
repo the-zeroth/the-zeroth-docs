@@ -49,6 +49,16 @@ OpenAI（Responses API）、Anthropic（Claude Messages API）或 Google Gemini�
 
 ![添加自定义提供商：协议和认证方式](/docs-assets/images/0.5/zh/api-configuration-custom.png)
 
+## 请求压缩
+
+走 OpenAI Responses 协议的连接（OpenAI API Key、ChatGPT 账号登录，以及选了 **OpenAI Responses** 的自定义提供商）有一项**请求压缩**：ChatGPT 登录的直接在那一行上选，别的点**更新**再选。
+
+- **自动（推荐）**：先压缩了再发，服务不认就自动改回不压缩。默认是它。
+- **总是压缩**：只给确认能解压请求的服务用，服务不认时请求会失败。
+- **不压缩**：从不压缩。
+
+压缩只省上传流量，不影响计费。
+
 ## 改动立即生效
 
 保存连接后马上生效，不用重启应用。如果提示后端没能热更新，到设置 › 通用点**重启后端**。

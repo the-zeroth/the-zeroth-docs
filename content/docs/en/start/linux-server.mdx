@@ -19,9 +19,9 @@ Alpine comes without curl; use wget instead:
 wget -qO- https://updates.the-zeroth.com/server/linux/install.sh | sh
 ```
 
-As a normal user, the program goes to `~/.local/lib/the-one-server` and the command to `~/.local/bin/the-one-server`; as root, to `/opt/the-one-server` and `/usr/local/bin`. If the command's folder is not on your `PATH`, the script prints the line to add.
+As a normal user, the program goes to `~/.local/lib/the-one-server` and two commands to `~/.local/bin`: `the-one-server` runs the server itself, and `the-one` gives work to a running one (see [Give a running server work](#give-a-running-server-work)); as root, they go to `/opt/the-one-server` and `/usr/local/bin`. If the commands' folder is not on your `PATH`, the script adds it to your shell's startup files, for terminals opened afterwards. If another command named `the-one` is already there, the script does not replace it: it stops and tells you.
 
-The script takes options: `--version VERSION` installs a given version, `--archive FILE` installs a package you already have, and `--prefix` and `--bin-dir` choose the folders. Through the pipe, put them after `sh -s --`:
+The script takes options: `--version VERSION` installs a given version, `--archive FILE` installs a package you already have, `--prefix` and `--bin-dir` choose the folders, and `--uninstall` removes the two commands (see [Upgrade and uninstall](#upgrade-and-uninstall)). Through the pipe, put them after `sh -s --`:
 
 ```sh
 curl -fsSL https://updates.the-zeroth.com/server/linux/install.sh | sh -s -- --version VERSION
@@ -46,6 +46,8 @@ The server reads model credentials from two places only, never from the command 
 ```
 
 `provider` is `anthropic`, `openai`, `openrouter`, `gemini` or `custom`. A connection's id is its `id`, or its provider when it has none. A custom connection needs a `base_url`, and its `api_family` is `openai-chat-completions` (the default), `openai-responses` or `anthropic-messages`. `"auth_type": "none"` is for a custom server that takes no credentials, such as Ollama, LM Studio or vLLM on the same machine. When the environment and the file both have a connection with the same id, the environment's wins. The server needs no The Zeroth account and has no official connection: its models come from these credentials. Which model it uses is set as described in [Choose the models](#choose-the-models) below.
+
+On connections whose `provider` is `openai`, and custom ones whose `api_family` is `openai-responses`, requests are sent compressed first by default, and uncompressed when the service does not accept it; this only saves upload traffic. To settle on one, give the connection `"metadata": {"requestCompression": "gzip"}` (always compress) or `"off"` (never).
 
 Agents never see the keys: the server hands them to the backend in memory, and they are not in the environment of the commands Agents run.
 
@@ -136,7 +138,7 @@ the-one-server stop     # returns once the server has really stopped
 the-one-server serve    # in the foreground, until Ctrl-C
 ```
 
-`start` waits up to 6 minutes and `stop` up to 1 minute; `--timeout` changes either, in seconds. Without a main model, `start` and `serve` do not start and tell you to choose one with `model set main` or to pass `--model`. If the server is already running, `start` only says so and keeps its model; to change models, use `model set` (see [Choose the models](#choose-the-models)). `status --json` prints the same as JSON, and `serve --verbose` also prints the backend's output. The backend's local address takes a free port; `start`, `serve` and `run` take `--port` to choose one.
+`start` waits up to 8 minutes and `stop` up to 1 minute; `--timeout` changes either, in seconds. Without a main model, `start` and `serve` do not start and tell you to choose one with `model set main` or to pass `--model`. If the server is already running, `start` only says so and keeps its model; to change models, use `model set` (see [Choose the models](#choose-the-models)). `status --json` prints the same as JSON, and `serve --verbose` also prints the backend's output. The backend's local address takes a free port; `start`, `serve` and `run` take `--port` to choose one.
 
 Exit codes: 0 done; 1 failed, for example the server did not start or stop, or a sign-in or a Plugin change did not go through; 2 a configuration problem, such as missing credentials, no main model chosen, a credentials file with the wrong mode, or a slot, depth or connection `model set` cannot use; 3 a command that needs a running server (`status`, `sign-in`, `plugins`) found none.
 
@@ -181,7 +183,7 @@ Progress goes to stderr, one line per step (`--quiet` leaves it out). Once the w
 - `delivery.md`: the full delivery, followed by the questions asked and how they were answered;
 - `run.json`: the result, the questions and answers, the usage, and which tracked files changed in git;
 - `trajectory.json`: what each Agent saw and did;
-- `requests.jsonl`: one line per model request of the run, oldest first: the Agent, model and connection, input tokens and those read from the prompt cache, output and reasoning tokens, cost and time taken, and how many images it carried and their bytes; on a connection that compresses its request bodies (an `openai-responses` connection whose `metadata` in the credentials file says `"requestCompression": "gzip"`), also the bytes each request body took. Numbers and labels only, no prompt, reply or error text; `requests` in `run.json` gives the totals.
+- `requests.jsonl`: one line per model request of the run, oldest first: the Agent, model and connection, input tokens and those read from the prompt cache, output and reasoning tokens, cost and time taken, and how many images it carried and their bytes; on `openai-responses` connections, also the bytes each request body took. Numbers and labels only, no prompt, reply or error text; `requests` in `run.json` gives the totals.
 - `.gitignore`: so git ignores the folder.
 
 The team's session folder, with its notes, lists and scratch files, is not in your folder but in the server's data folder (`~/.local/share/the-one-server/sessions/`), so none of it mixes with your project. Each task becomes a [matter](../the-one-app/matters) of its own, named after its first line and closed once done; `--matter MATTER_ID` adds it to an existing one. The command follows that matter itself, so the working group's questions and deliveries do not wake the main assistant (with `--assistant` this is different; see below).
@@ -202,6 +204,19 @@ the-one-server run "Fix the failing tests and say what caused them" --workdir /s
 With `--assistant`, the task does not go straight to a working group: it goes to the Space's [main assistant](../the-one-app/main-assistant) as your message, as if you said it in the app. The assistant decides which matter it belongs to and which working group does it, so `--assistant` does not go with `--team` or `--matter` (exit code 1). The command follows the assistant and the groups it gives work to until the work is handed back and they all rest; when your message corrects or adds to an earlier delivery, the assistant passes it to the same group, and the command follows that group. A group's questions reach the assistant first: as for you in the app, the command takes up a question, as `--on-question` says, only once the assistant leaves it to you or has not answered it in time.
 
 The delivery is each group's hand-back in full, followed by the assistant's last words to you; when the assistant gives the work to no group and answers itself, its answer is the delivery. In `run.json`, `team` reads `main_assistant` and `groups` lists every group it gave work to. When the command ends, it freezes those groups' runs; the assistant's own conversation goes on.
+
+### Give a running server work
+
+While the server runs, the same user gives it work directly with `the-one`, without a token:
+
+```sh
+the-one teams                                                              # the working groups you can give work
+the-one run polished_software_dev "what to do" --project-path /srv/app     # give one a task
+the-one check TASK_ID                                                      # wait for it again
+the-one ask "what you want to say"                                         # talk to the main assistant
+```
+
+Unlike `the-one-server run`, it does not return only at the delivery: it waits up to 50 seconds by default, then tells you the task's id while the working group goes on in the server. All its commands, the exit codes and how to connect Claude Code and Codex are in [Outside callers](../the-one-app/remote#outside-callers). If the server's data folder was moved, give `the-one` the same `THE_ONE_SERVER_DATA_DIR`. Any program running as the server's user can call it this way.
 
 ## MCP servers that need a sign-in
 
@@ -265,11 +280,12 @@ When `XDG_DATA_HOME` or `XDG_CONFIG_HOME` is set, the folder is `the-one-server`
 
 `the-one-server --version` says which version is installed. To upgrade, run the install script again. It keeps the version before, which a server that is already running goes on using until you stop and start it, and removes older ones. Under systemd, `systemctl --user restart the-one-server` does the stop and start. Your data and configuration stay as they are.
 
-To uninstall, stop the server and delete the program and its command:
+To uninstall, stop the server, remove the two commands and the line added to your `PATH`, then delete the program:
 
 ```sh
 the-one-server stop
-rm -rf ~/.local/lib/the-one-server ~/.local/bin/the-one-server
+curl -fsSL https://updates.the-zeroth.com/server/linux/install.sh | sh -s -- --uninstall
+rm -rf ~/.local/lib/the-one-server
 ```
 
-If you set up the service, run `systemctl --user disable --now the-one-server` instead of `stop`, and delete its unit file. As root, the program and command are `/opt/the-one-server` and `/usr/local/bin/the-one-server`. Delete `~/.local/share/the-one-server` and `~/.config/the-one-server` as well if you also want its data and credentials gone.
+If you set up the service, run `systemctl --user disable --now the-one-server` instead of `stop`, and delete its unit file. As root, the program is in `/opt/the-one-server`. If you installed with `--prefix` or `--bin-dir`, give them to `--uninstall` as well. Delete `~/.local/share/the-one-server` and `~/.config/the-one-server` as well if you also want its data and credentials gone.

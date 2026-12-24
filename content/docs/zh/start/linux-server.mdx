@@ -19,9 +19,9 @@ Alpine 默认没有 curl，改用 wget：
 wget -qO- https://updates.the-zeroth.com/server/linux/install.sh | sh
 ```
 
-普通用户安装时，程序装到 `~/.local/lib/the-one-server`，命令放在 `~/.local/bin/the-one-server`；用 root 安装则是 `/opt/the-one-server` 和 `/usr/local/bin`。命令所在的目录不在 `PATH` 里时，脚本会打印要加的那一行。
+普通用户安装时，程序装到 `~/.local/lib/the-one-server`，两条命令放在 `~/.local/bin`：`the-one-server` 管服务器本身，`the-one` 给正在跑的服务器派活（见[给在跑的服务器派活](#给在跑的服务器派活)）；用 root 安装则是 `/opt/the-one-server` 和 `/usr/local/bin`。命令所在的目录不在 `PATH` 里时，脚本把它加进你的 shell 启动文件，新开的终端生效。那里已经有一条别的 `the-one` 时，脚本不覆盖它，停下来告诉你。
 
-脚本有几个选项：`--version VERSION` 安装指定版本，`--archive FILE` 安装手上已有的安装包，`--prefix` 和 `--bin-dir` 指定目录。经管道运行时，把选项写在 `sh -s --` 后面：
+脚本有几个选项：`--version VERSION` 安装指定版本，`--archive FILE` 安装手上已有的安装包，`--prefix` 和 `--bin-dir` 指定目录，`--uninstall` 去掉两条命令（见[升级和卸载](#升级和卸载)）。经管道运行时，把选项写在 `sh -s --` 后面：
 
 ```sh
 curl -fsSL https://updates.the-zeroth.com/server/linux/install.sh | sh -s -- --version VERSION
@@ -46,6 +46,8 @@ curl -fsSL https://updates.the-zeroth.com/server/linux/install.sh | sh -s -- --v
 ```
 
 `provider` 可以是 `anthropic`、`openai`、`openrouter`、`gemini` 或 `custom`。连接的 id 就是它的 `id`，没写时是供应商名。`custom` 连接要写 `base_url`，`api_family` 是 `openai-chat-completions`（默认）、`openai-responses` 或 `anthropic-messages` 之一。`"auth_type": "none"` 给不需要凭据的自定义服务用，比如同一台机器上的 Ollama、LM Studio 或 vLLM。环境变量和文件里有同一个 id 的连接时，以环境变量为准。服务器不需要 The Zeroth 账号，也没有官方连接：它用的模型都来自这些凭据。用哪个模型，见下面的[选模型](#选模型)。
+
+`provider` 是 `openai` 的连接，以及 `api_family` 写了 `openai-responses` 的自定义连接，请求默认先压缩再发，服务不认就改回不压缩，只省上传流量。要固定一种，在这条连接里写 `"metadata": {"requestCompression": "gzip"}`（总是压缩）或 `"off"`（从不压缩）。
 
 Agent 看不到这些密钥：服务器只在内存里把它们交给后端，Agent 运行的命令的环境变量里也没有。
 
@@ -136,7 +138,7 @@ the-one-server stop     # 等服务器真的停下才返回
 the-one-server serve    # 在前台运行，按 Ctrl-C 停
 ```
 
-`start` 最多等 6 分钟，`stop` 最多等 1 分钟，都可以用 `--timeout` 改（单位是秒）。还没选主模型时，`start` 和 `serve` 不启动，提示你用 `model set main` 选一个，或者加 `--model`。服务器已经在跑时，`start` 只说一声，不换模型；要换，用 `model set`（见[选模型](#选模型)）。`status --json` 以 JSON 打印同样的内容，`serve --verbose` 把后端的输出也打印出来。后端的本机地址默认用一个空闲端口，`start`、`serve` 和 `run` 都可以用 `--port` 指定。
+`start` 最多等 8 分钟，`stop` 最多等 1 分钟，都可以用 `--timeout` 改（单位是秒）。还没选主模型时，`start` 和 `serve` 不启动，提示你用 `model set main` 选一个，或者加 `--model`。服务器已经在跑时，`start` 只说一声，不换模型；要换，用 `model set`（见[选模型](#选模型)）。`status --json` 以 JSON 打印同样的内容，`serve --verbose` 把后端的输出也打印出来。后端的本机地址默认用一个空闲端口，`start`、`serve` 和 `run` 都可以用 `--port` 指定。
 
 退出码：0 成功；1 失败，比如服务器没起来或没停下，登录或插件改动没完成；2 配置不对，比如缺凭据、没选主模型、凭据文件权限不对，或者 `model set` 给的槽、深度或连接不对；3 需要服务器在跑的命令（`status`、`sign-in`、`plugins`）发现它没在跑。
 
@@ -181,7 +183,7 @@ the-one-server run "修好失败的测试，并说明原因" --workdir /srv/app
 - `delivery.md`：交付全文，后面附这次的提问和回答；
 - `run.json`：结果、提问和回答、用量，以及 git 里哪些已跟踪的文件变了；
 - `trajectory.json`：每个 Agent 看到了什么、做了什么；
-- `requests.jsonl`：这次运行的每次模型请求一行，按先后排：哪个 Agent、模型和连接，输入 token 和其中从提示词缓存读出的、输出和推理 token，费用和耗时，带了几张图、多少图片字节；连接压缩请求体时（凭据文件里 `openai-responses` 连接的 `metadata` 写了 `"requestCompression": "gzip"`），还有每个请求体实际发出的字节数。只有数字和标签，没有提示、回复和错误原文；`run.json` 的 `requests` 写着合计。
+- `requests.jsonl`：这次运行的每次模型请求一行，按先后排：哪个 Agent、模型和连接，输入 token 和其中从提示词缓存读出的、输出和推理 token，费用和耗时，带了几张图、多少图片字节；`openai-responses` 的连接上，还有每个请求体实际发出的字节数。只有数字和标签，没有提示、回复和错误原文；`run.json` 的 `requests` 写着合计。
 - `.gitignore`：让 git 忽略这个目录。
 
 团队的会话文件夹（它的笔记、清单和临时文件）不在这个文件夹里，而在服务器的数据目录里（`~/.local/share/the-one-server/sessions/`），不会混进你的项目。每个任务都会成为一个独立的[事项](../the-one-app/matters)，以任务的第一行命名，做完就自动关上；`--matter MATTER_ID` 把它放到已有的事项上。这件事由命令自己跟着，所以工作组的提问和交付不会叫醒主助手（加 `--assistant` 时不一样，见下）。
@@ -202,6 +204,19 @@ the-one-server run "修好失败的测试，并说明原因" --workdir /srv/app 
 加 `--assistant`，任务就不直接交给某个工作组，而是作为你的话交给这个空间的[主助手](../the-one-app/main-assistant)，和你在应用里对它说话一样：开哪个事项、交给哪个工作组都由它定，所以不能和 `--team`、`--matter` 一起用（退出码 1）。命令跟着主助手和它派了活的工作组，直到活交回、大家都歇下来；这句话是在纠正或补充上一份交付时，主助手把它转给原来的组，命令也跟着那个组。工作组的提问先到主助手那里：和你在应用里一样，只有它把问题留给你、或者没来得及答时，命令才照 `--on-question` 处理。
 
 交付是各组交回的全文，后面跟着主助手最后对你说的话；主助手没派活、自己答了的，它的回答就是交付。`run.json` 的 `team` 写着 `main_assistant`，`groups` 列出它派了活的每个组。收工时冻结的是这些组的运行，主助手的那段对话接着在。
+
+### 给在跑的服务器派活
+
+服务器在跑时，同一个用户用 `the-one` 直接给它派活，不用令牌：
+
+```sh
+the-one teams                                                          # 能派活的工作组
+the-one run polished_software_dev "要做的事" --project-path /srv/app   # 派一个活
+the-one check TASK_ID                                                  # 接着等它
+the-one ask "要说的话"                                                 # 和主助手说话
+```
+
+和 `the-one-server run` 不一样，它不等到交付才返回：默认最多等 50 秒，还没做完就告诉你任务编号，工作组在服务器上接着做。全部命令、退出码，以及怎样接到 Claude Code 和 Codex，见[对外调用](../the-one-app/remote#对外调用)。服务器换过数据目录的，给 `the-one` 设同样的 `THE_ONE_SERVER_DATA_DIR`。以服务器的用户运行的程序，都能这样调用它。
 
 ## 需要登录的 MCP 服务器
 
@@ -265,11 +280,12 @@ the-one-server doctor
 
 `the-one-server --version` 显示装的是哪个版本。升级时再运行一次安装脚本。它会保留上一个版本（已经在跑的服务器停掉再启动之前一直用它），更早的版本删掉。用 systemd 运行时，`systemctl --user restart the-one-server` 就是停掉再启动。你的数据和配置不受影响。
 
-卸载时先停掉服务器，再删掉程序和命令：
+卸载时先停掉服务器，去掉两条命令和加进 `PATH` 的那一行，再删掉程序：
 
 ```sh
 the-one-server stop
-rm -rf ~/.local/lib/the-one-server ~/.local/bin/the-one-server
+curl -fsSL https://updates.the-zeroth.com/server/linux/install.sh | sh -s -- --uninstall
+rm -rf ~/.local/lib/the-one-server
 ```
 
-如果设置了服务，用 `systemctl --user disable --now the-one-server` 代替 `stop`，再删掉它的 unit 文件。用 root 安装的程序和命令在 `/opt/the-one-server` 和 `/usr/local/bin/the-one-server`。如果连数据和凭据也不要了，再删掉 `~/.local/share/the-one-server` 和 `~/.config/the-one-server`。
+如果设置了服务，用 `systemctl --user disable --now the-one-server` 代替 `stop`，再删掉它的 unit 文件。用 root 安装的程序在 `/opt/the-one-server`。安装时用过 `--prefix` 或 `--bin-dir` 的，`--uninstall` 也要带上。如果连数据和凭据也不要了，再删掉 `~/.local/share/the-one-server` 和 `~/.config/the-one-server`。

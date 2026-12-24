@@ -49,6 +49,16 @@ Two examples:
 
 ![Adding a Custom Provider: protocol and authentication](/docs-assets/images/0.5/en/api-configuration-custom.png)
 
+## Request compression
+
+Connections that speak the OpenAI Responses protocol (an OpenAI API key, Sign in with ChatGPT, and custom providers set to **OpenAI Responses**) have a **Request compression** choice: on the row itself for a ChatGPT sign-in, and under **Update** for the others.
+
+- **Auto (recommended)**: requests go out compressed first, and uncompressed from then on if the service does not accept it. This is the default.
+- **Always compress**: only for a service you know can unpack requests; when it cannot, the requests fail.
+- **Never compress**: requests are never compressed.
+
+Compression only saves upload traffic; it does not affect billing.
+
 ## Changes apply at once
 
 Saving a connection takes effect without restarting the app. If the app says the backend could not reload, choose **Restart Backend** in Settings › General.

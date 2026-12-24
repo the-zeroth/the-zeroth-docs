@@ -1,9 +1,9 @@
 ---
 title: Phone channel and outside callers
-description: Reach your main assistant from your phone through Agent Room, and let Claude Code, Codex, A2A agents and scripts on this computer give work to your teams.
+description: Reach your main assistant from your phone through Agent Room, and let the terminal, Claude Code, Codex, A2A agents and scripts on this computer talk to it and give work to your teams.
 ---
 
-Two ways to give The One work without sitting at its window. The **Phone channel** puts The One in your private Agent Room room, so you can talk to the main assistant and answer Agents' questions from your phone. **Outside callers** lets programs on this computer, such as Claude Code, Codex or your own scripts, hand work to your teams and get the delivery back.
+Two ways to give The One work without sitting at its window. The **Phone channel** puts The One in your private Agent Room room, so you can talk to the main assistant and answer Agents' questions from your phone. **Outside callers** lets the terminal and programs on this computer, such as Claude Code, Codex or your own scripts, hand work to your teams, get the delivery back and talk to the main assistant.
 
 Both only open a way in. The Agents still run on your computer with the same freedom as always, and what they do goes into the action log, where it can be undone (see [Action log, undo and stopping](./action-log)).
 
@@ -59,39 +59,69 @@ The channel's own messages in the room are in Chinese only. That covers the welc
 
 ## Outside callers
 
-**Settings › Phone and other programs › Outside callers** lets programs on this computer use your teams as a tool: list them, give one a task, wait for the delivery and answer its questions. Use it when you are already working in Claude Code or Codex and want a team in The One to take a job such as a deployment, a document or a fixed routine, without switching windows.
+**Settings › Phone and other programs › Outside callers** lets the terminal and programs on this computer use your teams as a tool: list them, give one a task, wait for the delivery and answer its questions. They can talk to the main assistant too. Use it when you are already working in Claude Code or Codex and want a team in The One to take a job such as a deployment, a document or a fixed routine, without switching windows.
 
-A team here is one of the active Space's working-group templates, and the built-in chat and atlas are offered too. Each program uses a token issued on this page.
+A team here is one of the active Space's working-group templates; the built-in Definitions studio (`atlas`) is among them.
 
 ### Set it up
 
+The app comes with a command, `the-one`. Once The One is installed or has been opened for the first time, it works in any new terminal, without a token:
+
+```sh
+the-one teams                                      # the teams you may call
+the-one run polished_software_dev "what to do"     # give a task; waits up to 50 seconds
+the-one ask "what you want to say"                 # talk to the main assistant
+```
+
+To use it in Claude Code or Codex, press **Connect to Claude Code** or **Connect to Codex** on the page: The One writes itself into that tool's user configuration, for all your projects, and is there once you reopen the tool. To do it yourself, run `claude mcp add --scope user --transport stdio the-one -- the-one mcp` or `codex mcp add the-one -- the-one mcp` in a terminal; for any other client that starts its MCP servers as commands, the command is `the-one mcp` as well.
+
+The switch for this is **Allow direct access from the local command line**, on by default: any program running under your system account can call all your teams, including to have them change files and run commands. They call with a temporary credential that only your account can read, and The One makes a new one at every start. Turn the switch off if you do not want this; work already taken on still finishes. Programs connected directly share one identity and see each other's tasks; to keep one apart, or to let it call only some teams, issue it a token of its own.
+
+Before you delete the macOS app, run `the-one uninstall-cli` to take out the line it added to your shell's startup files; the Windows uninstaller does this by itself.
+
+### Issue a token to another program
+
+MCP clients that only connect to an address, agents that speak A2A, and scripts that need permissions of their own use a token. Open **Other programs** on the page:
+
 1. Fill in **Name of the new token** with the program it is for, and press **Issue token**. Tick **Only the selected teams** to limit it.
-2. The token is shown this once. The setup commands under it already contain it.
+2. The token is shown this once. The setup under it already contains it.
 3. Add The One to your program:
 
 | Program | How |
 | --- | --- |
-| Claude Code | Run the command the page shows, `claude mcp add --scope user --transport http the-one http://127.0.0.1:8014/mcp --header "Authorization: Bearer <token>"`. Every project of yours on this computer can then use it. |
+| Claude Code | Merge the JSON the page shows into its user configuration file. Do not paste it into a terminal, where the token would stay in the command history. |
 | Codex | Add the four lines the page shows to `~/.codex/config.toml`. The last one approves the tools' calls, without which `codex exec` refuses them. |
 | Other MCP clients | Streamable HTTP at `http://127.0.0.1:8014/mcp`, with the header `Authorization: Bearer <token>`. |
-| A2A agents | A2A 1.0 at `http://127.0.0.1:8014/a2a`. New work goes to chat unless the message names a team; each team is also an agent of its own at that address plus `/` and the team's id. The page has a Python example with the official a2a-sdk. |
-| Terminals, scripts, CI | **Install the-one**: a single Python file (Python 3.9 or later) put in the app's data folder, with the commands to add it to your PATH. It also runs as a stdio MCP server for clients that start their servers as commands. |
+| A2A agents | A2A 1.0 at `http://127.0.0.1:8014/a2a`. New work goes to the General group (`polished_software_dev`) unless the message names a team; each team is also an agent of its own at that address plus `/` and the team's id. The page has a Python example with the official a2a-sdk. |
+| Terminals, scripts | **Install the-one** saves the token just issued in the settings file of `the-one`; add `--manual` to use it, as in `the-one teams --manual`. The `THE_ONE_TOKEN` environment variable gives it one too. Once the saved token is revoked, issue a new one and press **Update** while it is still on the page. |
 
-Installing the-one also writes the token just issued on the page into a settings file beside it, so it needs no token when it runs; one installed without a token takes one from `--token` or the `THE_ONE_TOKEN` environment variable. Once the token it carries is revoked, issue a new one and press **Update** while the new token is still on the page.
+The entry takes calls only on this computer (127.0.0.1). It prefers port 8014, takes another one when that is in use, and the page shows its address. It opens while direct access is on or a token exists, and The One must be running for it to answer. Change the port on the page, or set 0 to turn off all access. When the port changes, the command line and the tools connected through it follow by themselves; programs with a fixed address need the new one.
 
-The entry takes calls only on this computer (127.0.0.1), on port 8014 by default. It opens once a token exists, and The One must be running for it to answer. Change the port on the page, or set 0 to turn the entry off; programs already set up then need the new address.
-
-![Settings › Phone and other programs › Outside callers: the entry, tokens, and how to use it in Claude Code or Codex](/docs-assets/images/0.5/en/remote-outside-callers.png)
+{/* screenshot pending: ![Settings › Phone and other programs › Outside callers: the local command line, connecting Claude Code and Codex, the entry, and Other programs folded](/docs-assets/images/0.5/en/remote-outside-callers.png) */}
 
 ### What a program can do
 
-Over MCP it gets four tools: `list_teams` lists the teams its token may use, `run_team` gives one a task (optionally with a project folder and a matter; without a folder, the team works in the app's data folder), `check_task` waits for it, and `reply_to_task` answers the team's question or asks for more. Each result says what to do next, so the calling program knows whether to wait, answer or read the delivery.
+Over MCP it gets these tools:
 
-`the-one` offers the same as commands: `the-one teams`, `the-one run TEAM "what to do"`, `the-one check TASK` and `the-one reply TASK "answer"`. Its exit code says how it stands: 0 delivered, 2 the team asks something, 3 still working, 1 failed or an error.
+- `list_teams` lists the teams it may call, `run_team` gives one a task (optionally with a name, a project folder and a matter; without a folder, the team works in the app's data folder), `check_task` waits for it, and `reply_to_task` answers the team's question or asks for more;
+- `list_tasks` lists the tasks it gave, `wait_for_tasks` waits until any of them changes, and `stop_task` asks the team to stop and wrap up, without cutting it off;
+- `list_matters`, `arrange_matters` and `update_matter` list, move, rename and close the matters it opened;
+- `talk_to_assistant` talks to the main assistant.
+
+Each result says what to do next, so the calling program knows whether to wait, answer or read the delivery.
+
+`the-one` offers the same as commands: `teams`, `run`, `check`, `reply`, `tasks`, `wait`, `stop`, `matters`, `move`, `matter` and `ask`. `the-one status` says whether the app is running, `the-one start` opens it, and `the-one --help` lists everything. `--wait` sets how many seconds to wait (600 at most), and `--json` prints the raw fields. The exit code says how it stands: 0 delivered, 2 a person is needed (the team asks something, or the task is paused), 3 still working, 1 failed or an error.
+
+### Talking to the main assistant
+
+What `the-one ask` and `talk_to_assistant` say goes into the main assistant's conversation in the active Space, marked with where it came from, such as “From Command line”. While the main assistant is busy, messages wait in line and go one at a time. The program gets the answer to its own message and, when the main assistant gave working groups work for it, each group's task id to follow. Signing in, entering keys and approving stay with you, in the app. While you have paused the main assistant, or it is stopped at a usage limit, the messages wait until you resume it in the app.
+
+To keep programs from talking to the main assistant, turn off **Let outside programs talk to the main assistant**; a token limited to some teams cannot do it anyway.
 
 ### What you see in The One
 
-- Each task is a matter on your board: a new one titled with the task's first line, or the matter the program names. The team works on it as a working group, and the program follows it, so the main assistant is not woken for its questions and deliveries. The matter closes itself once the work is delivered, and reopens when the program says more.
+- Each task is a matter on your board. Without instructions it is a new one, titled with the task's name or, without a name, its first line; the program can also name the matter it belongs to, or the one it goes under (such as `--under Game/Houses`). When the same program gives a second task in the same project folder, both go under one matter named after the folder and the program, such as `site · the-one`, and later tasks in that folder join them. The team works on it as a working group, and the program follows it, so the main assistant is not woken for its questions and deliveries. The matter closes itself once the work is delivered, and reopens when the program says more.
+- After the app is closed and opened again, the tasks a program still waits for carry on by themselves.
 - What the team receives starts with a line saying who sent it, the token's name and the program, such as `[Message from an outside caller: Claude Code (…)]`.
 - Questions also show in the strip above the conversation, where you can answer them yourself. The program usually answers within seconds, so a question notifies you only once it has been open for a minute.
 - Deliveries go back to the program without notifying you. Failures notify you at once.
@@ -101,7 +131,7 @@ Over MCP it gets four tools: `list_teams` lists the teams its token may use, `ru
 
 - The page lists each token's name, its last four characters, when it was issued, and when and by which program it was last used.
 - **Revoke** takes effect at once. Tasks already given still finish, and their results stay in The One.
-- A program with a token can have your teams do anything they can do on this computer. Give tokens only to programs you trust, and revoke the ones you no longer use.
+- A program that can call your teams, connected directly or with a token, can have them do anything they can do on this computer. Run only programs you trust, and revoke tokens you no longer use.
 
 ## Related
 

@@ -60,7 +60,8 @@ If the group is busy with another matter's work when you write, your message is 
 ## Pause, resume and retry
 
 - Pause stops the group cooperatively: each member finishes the step at hand, then stops. Its work for other matters stops too. Resume lets it go on.
-- Agents that hit an error do not give up. They retry by themselves, waiting longer each time, up to ten minutes between tries, or longer when the provider says when to try again. The card says which member is failing, what it ran into, since when, and when it tries next. Retry now asks the failing members to go on at once.
+- Agents that hit an error do not give up. They retry by themselves, waiting longer each time, up to ten minutes between tries, or longer when the provider says when to try again. The card says which member is failing, what it ran into, since when, and when it tries next. For a failure on the model side, the card has **Try now**, **Change model** and **See why**; for any other, Retry now asks the failing members to go on at once.
+- When the network is down or the model service says it is too busy, an Agent first waits where it is, for up to 15 minutes, and goes on once it can; only after that does it retry as above.
 - When only you can fix the problem (a refused key, no access, a plan without that usage, credit used up), the card offers **Open this connection** instead; when the official connection's allowance is used up, it offers **Open my subscription**, to renew or upgrade your plan on your account's subscription page. When the connection's key or sign-in was refused, the failing members retry within seconds of you replacing it there.
 - To stop everything at once, use **Stop All Agents** in the app menu or the tray. See [Action log, undo and stopping](./action-log).
 
