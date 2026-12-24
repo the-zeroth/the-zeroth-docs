@@ -42,6 +42,7 @@ content/docs
 |   |   +-- main-assistant.mdx …     Main assistant, matters, working groups, Panorama,
 |   |   |                            the browser, waiting for you, the weekly report,
 |   |   |                            triggers, evolution, action log, phone channel
+|   |   +-- official-groups/         One page for each official working group
 |   |   +-- capabilities/            Adding, sharing and updating groups, templates,
 |   |   |                            roles, Skills and prompts, MCP, models, Plugins,
 |   |   |                            Atlas, Spaces, memory

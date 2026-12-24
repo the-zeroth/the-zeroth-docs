@@ -1,0 +1,48 @@
+---
+title: General group
+description: The group for any hands-on work - code, scripts, files, systems, research and pictures. One lead does the work, checks it as you will meet it, and delivers.
+---
+
+Most work comes here: the main assistant gives a request to this group unless a more specialised one fits. One lead owns the whole task alone. Its template is `polished_software_dev`.
+
+## What to ask it for
+
+- "Sign-in fails now and then in this repository. Find the cause and fix it."
+- "Add CSV export to the reports page, with tests."
+- "Compare the five most-used open-source vector databases on licence, hosting and price, with sources."
+- "Rename the photos in this folder by the date they were taken, and list the ones that have no date."
+
+Name the folder or the repository. Numbers in your request, such as a size, a speed or a date, are treated as part of what you ask, and are measured before delivery.
+
+## What to have ready
+
+- **For code**: the repository, with whatever it needs to build and run its tests.
+- **For research**: the question, and any files or sites it should start from. Searches go through your model provider's own web search, or through your Tavily account with the Tavily Search Plugin.
+- **For the rest**: these Plugins add to what it can do, once you have installed them: Visual Check, Image Generation, Blender Control, Payments, Sites and Mailbox. See [Plugins and Apps](../capabilities/plugins).
+
+## How it works
+
+1. It reads the code, files and tests the work touches, and works out how the result will be checked, before the first change.
+2. It settles the details itself, and asks only when your request cannot be met any other way.
+3. It keeps the changes you already have in the folder and follows the project's own conventions.
+4. It runs the finished work the way it will be used, on the inputs your request describes. Behaviour that has to stay the same gets a test.
+5. It writes one short note in `.zeroth/knowledge/`: how the project is laid out, built and tested. The next piece of work starts from it. The note stays out of your commits unless the repository already tracks that folder.
+
+It works alone, and brings in sub-agents only when you ask for them.
+
+## What comes back
+
+What it built or changed, how it checked that, and any limits that remain. In the matter's **Review** you can accept, reject or comment on each block of a change. See [Review](../working-groups#review).
+
+## When another group fits better
+
+- The answer is in tables or a database: [Data analysis group](./data-analysis).
+- A workbook, document or deck has to keep its layout and formulas: [Office documents group](./office-documents).
+- A public page has to look good: [Design studio](./design-studio). Everyday dashboards, forms, settings and admin screens stay here.
+- A site goes online: [Site launch team](./site-launch).
+
+## Limits
+
+- It does not wait for your approval, and a push to a remote cannot be taken back. If it should not push, say so.
+- It cannot vouch for a source it cites. Open the ones a decision rests on.
+- The tests it was measured with cover terminal work and code, not research. The scores are on [its page](https://the-zeroth.com/en/groups/the-zeroth/polished_software_dev).

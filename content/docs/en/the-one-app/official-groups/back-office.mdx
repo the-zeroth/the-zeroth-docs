@@ -1,0 +1,45 @@
+---
+title: Back-office group
+description: Carries out HR, IT, mail, calendar and shared-drive requests in your company's applications, under its written policy, and reads every change back.
+---
+
+One operator works for the person who is signed in, and can carry one request across two applications. Its template is `back_office_ops`.
+
+## What to ask it for
+
+- "Set up our new colleague's accounts and take them through onboarding by the rules."
+- "Set this ticket to high impact, work out its priority by our matrix, and tell the person who raised it."
+- "Move Thursday's team meeting to Friday at 10:00 and add the two new people."
+
+Put the choices that matter into the request: it asks nothing while it works.
+
+## What to have ready
+
+- **The policy, in writing**, given with the request.
+- **The applications' tools.** The group brings none of its own for a particular HR or ticketing product. Add them to its role as an [MCP server](../capabilities/mcp) or a [Plugin](../capabilities/plugins), in a Space of your own.
+- **Your access.** It acts as the person who is signed in, and each application decides what that person may do.
+
+## How it works
+
+1. It reads the whole policy and what each tool does.
+2. It numbers the changes your request asks for: each record to create, change, delete or send is one item, with the values you gave.
+3. It looks up every record an item touches, and checks the policy's conditions for it: required fields, allowed values, approvals, limits.
+4. It makes the changes in order, so that a record another one points to exists first, and reads each one back.
+5. At the end it compares the records with its list.
+
+Nothing outside the list is touched, and a missing fact is never made up. A setting you left open, such as a meeting's length, takes the application's default, and the answer names it.
+
+## What comes back
+
+An answer, item by item: what was done, with the records' identifiers, and what was not done and why. An item the policy forbids is not made, and the answer names the rule.
+
+## When another group fits better
+
+- The request comes from a customer about their own order, booking or account: [Customer service group](./customer-service).
+- The work is in files rather than in an application: [Office documents group](./office-documents) or [General group](./general).
+
+## Limits
+
+- The Action log records every call, but it can put back files only. A record changed in an application has to be changed back there.
+- When an application refuses a change, the group reports it and does not look for another way to make it.
+- Its scores are on [its page](https://the-zeroth.com/en/groups/the-zeroth/back_office_ops). In that test the group is given each task's own tools and works in test copies of the applications.

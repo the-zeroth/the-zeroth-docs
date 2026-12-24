@@ -1,0 +1,45 @@
+---
+title: Site launch team
+description: Puts a website online with its domain, payment links and mail. An engineer makes the changes, and an orchestrator checks the live site independently.
+---
+
+The orchestrator plans the launch and never changes anything while it checks, so nobody accepts their own work. Its template is `site_deployment_ops`.
+
+## What to ask it for
+
+- "Put this site online at my domain, with the payment links working."
+- "Roll the site back to yesterday's version."
+- "Turn off the link for the old price and make one for the new price."
+- "Customers got errors last night. Here are the logs and metrics. Find out why."
+
+## What to have ready
+
+- **The site**, as files in a folder or a project that builds.
+- **A Cloudflare account** for hosting, domains and DNS, with the Sites Plugin. For another host, such as Vercel, the team uses that host's own command-line tool if you are signed in to it.
+- **A Creem or Stripe account**, if the site takes payments, with the Payments Plugin. Creem is the seller of record and handles sales tax; with Stripe that stays with you.
+- **A mailbox**, if mail should go out, with the Mailbox Plugin.
+
+When an account is missing, the team goes on with the rehearsal and asks for the account with a secure setup card. What you type there is stored encrypted on your computer, and no Agent sees it.
+
+## How it works
+
+1. The orchestrator settles what goes where: the project, the host, the domain, what is sold and at what price, who is written to. What you left open gets a sensible default, which it names.
+2. The engineer rehearses on your computer: the site is served locally, a payment is tried without money, and mail reaches nobody.
+3. Payments then run in the provider's test mode, and after that live.
+4. The orchestrator checks the live site: pages and deep links, the domain and its certificate, what an anonymous visitor can open, and whether each payment link leads to the right product, amount and currency. What fails goes back to the engineer.
+
+## What comes back
+
+The live address, what was changed, what the checks found, and how each outside step can be undone: the version to go back to, the link to turn off, the refund, or the earlier DNS value.
+
+## When another group fits better
+
+- The pages do not exist yet, or should look better: [Design studio](./design-studio).
+- Customers' requests after the launch: [Customer service group](./customer-service).
+- A back end, accounts or a shop system of your own: [General group](./general).
+
+## Limits
+
+- It does not ask before it publishes, changes DNS, turns on a payment link or sends mail. If a step should wait for you, or spending has a ceiling, say so in the request.
+- Sent mail cannot be recalled, and registering a domain charges your Cloudflare account with no refund.
+- Its scores are on [its page](https://the-zeroth.com/en/groups/the-zeroth/site_deployment_ops). They measure finding the cause of recorded server incidents, not launching a site.

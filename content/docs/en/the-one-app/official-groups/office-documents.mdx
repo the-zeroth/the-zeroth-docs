@@ -1,0 +1,48 @@
+---
+title: Office documents group
+description: Changes and makes spreadsheets, Word documents and slides. It works on a copy, compares every changed cell with the original and recalculates formulas.
+---
+
+One specialist owns the files alone, from reading their structure to handing them back. Its template is `office_documents`.
+
+## What to ask it for
+
+- "Move this quote into the new layout without breaking a formula."
+- "Find the mistakes in this budget and fix them. List what you would question but left alone."
+- "Fill in the monthly report template from these two exports."
+- "Turn this report into slides, in our template."
+
+Say where the answer goes when that matters: the sheet, the cells, the column.
+
+## What to have ready
+
+- **The files**, and the template if the result should follow one.
+- **LibreOffice**, if you can install it. With it, the group recalculates workbooks and looks at rendered pages. Without it, the group reads the formulas as text and says what was not recalculated or rendered. Microsoft Office is not needed.
+- **Python 3** on your computer; the files are changed with code.
+
+## How it works
+
+1. It reads the structure first. For a workbook that means its sheets, used ranges, formulas, merged cells, tables, names, charts and hidden sheets.
+2. It makes the change on a copy, and keeps the original to compare with.
+3. It compares the two workbooks cell by cell. A change you did not ask for is undone before delivery.
+4. Where formulas are involved, it recalculates the workbook and lists every formula that ends in an error.
+5. It renders the changed pages of a document or a deck and looks at them.
+
+**When you ask it to find mistakes**, it fixes the places where the file disagrees with itself: a formula unlike its neighbours, a typed number where the others compute, a range that stops short, a sign or a unit the wrong way round. The author's assumptions, methods and wording stay as they are, and the delivery names the ones it would question.
+
+## What comes back
+
+The finished files, what was changed and where, how it was checked, and any limits that remain.
+
+## When another group fits better
+
+- You want an answer from raw data, not a changed file: [Data analysis group](./data-analysis).
+- The slides are web pages, or the page has to look like a designer made it: [Design studio](./design-studio).
+
+## Limits
+
+- It cannot write tracked changes in a Word document. When you ask for them, it says so.
+- Saving a workbook can lose shapes, form controls, and some chart and pivot table details. The comparison counts the charts and images on both sides.
+- Macros survive only when the workbook is saved as `.xlsm`.
+- It can write newer Excel functions such as `XLOOKUP`. Whether they can be recalculated here depends on your LibreOffice version; one it does not know shows up as an error.
+- Its scores are on [its page](https://the-zeroth.com/en/groups/the-zeroth/office_documents). They come from spreadsheet tasks; documents and slides were not measured.

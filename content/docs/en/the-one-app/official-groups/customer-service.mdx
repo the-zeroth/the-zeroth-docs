@@ -1,0 +1,47 @@
+---
+title: Customer service group
+description: Handles your customers' requests under your written policy. One agent identifies the customer, checks your records before any change, and closes each request.
+---
+
+One agent serves the customer from the first message to the last, on orders, bookings, accounts, plans and refunds. Its template is `customer_service`.
+
+## What to ask it for
+
+- "Answer these customers by our refund policy."
+- "A customer wants to move a booking to Friday. Check the fare rules and change it if they allow it."
+- "This customer says the parcel never arrived. Look up the order and tell them what we can do."
+
+## What to have ready
+
+- **Your policy, in writing.** It is what the group goes by, so it should say how a customer is identified, what may be changed or refunded and under which conditions, which changes need the customer's yes, and when a person takes over.
+- **A way to your records.** In the official Space the group has files, commands and the network. To give it your order system, add an [MCP server](../capabilities/mcp), or the Payments Plugin, to its role in a Space of your own.
+- **A way to your customers.** The Mailbox Plugin, added to its role in the same way, reads and answers mail. To answer new mail as it comes in, ask the main assistant for a [trigger](../triggers) on the mailbox.
+
+## How it works
+
+1. It reads the whole policy before its first answer, and the parts that govern a change again before it makes that change.
+2. It lists everything the customer wants, and closes each item: done, refused with the rule that forbids it, or handed to a person as the policy says.
+3. It identifies the customer the way the policy requires. Until then, nothing of theirs is changed.
+4. It takes facts from your records: dates, status, payment, earlier refunds. What a customer says is checked against them.
+5. It makes one change at a time. It says what will change, what that costs or refunds and to which payment method, takes the customer's yes where the policy asks for one, makes the change and reads it back.
+
+It answers in the customer's language and keeps replies short.
+
+## What comes back
+
+A short summary: what was done, what was refused and why, and what was handed to a person.
+
+## When another group fits better
+
+- The request comes from inside the company, about its own staff, tickets or calendars: [Back-office group](./back-office).
+- You want to know what customers complain about most: [General group](./general) for their messages, [Data analysis group](./data-analysis) for tables.
+
+## Limits
+
+- Within the policy it does not wait for your approval. The policy is where you set its limits.
+- A refund that was paid and a message that was sent cannot be taken back.
+- It does not promise what the policy or the records do not support: compensation, an exception, a price, a delivery date.
+- It never asks for passwords, full card numbers or security codes.
+- It does not answer while your computer is off.
+- It names the model it was tested with and uses that one where a connection of yours offers it. See [Models a working group names](../capabilities/models#models-a-working-group-names).
+- Its scores are on [its page](https://the-zeroth.com/en/groups/the-zeroth/customer_service). In that test a model plays the customer.

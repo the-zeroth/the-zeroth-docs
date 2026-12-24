@@ -1,0 +1,48 @@
+---
+title: Data analysis group
+description: Answers from your own files and databases. One analyst reads the data and its documents first, computes with code it keeps, and checks every join.
+---
+
+One analyst owns the whole analysis alone. To give it work by name, say "give this to the Data analysis group". Its template is `data_analysis`.
+
+## What to ask it for
+
+- "These three sales tables don't agree. Find out where, and give me one I can use."
+- "Which customers stopped ordering this quarter, and what did they buy before?"
+- "Draw monthly revenue by region from sales.db and save the chart as a PNG."
+- "Did the new checkout page sell more, or is the difference chance?"
+- "Predict next month's orders for each shop, and say how far off the model was on data it had not seen."
+
+Say which file the result should go into and in what form, when that matters: the columns and their order, the precision, the kind of chart.
+
+## What to have ready
+
+- **The data**, in a folder or a database: CSV, TSV, Excel, Parquet, JSON, SQLite or DuckDB.
+- **Whatever explains it**: a readme, a data dictionary, a codebook. Where such a document defines a term in your question, that definition is used.
+- **Python 3** on your computer. The analysis runs there with pandas. No Plugin is needed.
+
+## How it works
+
+1. It profiles every table it will use: columns and their types, missing values, ranges, the most common values, possible keys.
+2. It writes down which columns and which rule define each term in your question.
+3. It computes with a script or a notebook in the work folder, never by hand, and runs it again from the start before delivery.
+4. Before it joins two tables it checks the keys: repeated ones, ones found on one side only, and ones that differ by a space or a capital letter.
+5. It reads the output back the way you will, and compares it with what you asked for. Every number in the answer is copied from the code's output.
+
+## What comes back
+
+The answer first; then where the files and the code are, how the result was checked, and any limits that remain.
+
+When some records look wrong and nothing says to correct them, the result uses them as supplied. The delivery names the problem and gives the corrected figure beside it, so you can choose.
+
+## When another group fits better
+
+- The workbook itself is what you want changed, with its layout and formulas intact: [Office documents group](./office-documents).
+- The figures are on the web, not in your files: [General group](./general).
+
+## Limits
+
+- It works from the data you supply. It does not fetch other copies of it or look for a ready-made answer.
+- A result does not refresh by itself. For the same figures every week, ask the main assistant for a [trigger](../triggers).
+- What the analyst reads goes to the model service you chose. With a model that runs on your computer, it stays there.
+- Its scores on a public benchmark of data science tasks are on [its page](https://the-zeroth.com/en/groups/the-zeroth/data_analysis).
