@@ -18,6 +18,13 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - When the same request comes back with new material and the General group has done it for the third time, the main assistant asks you once, as it reports the delivery, whether to make a working group of your own for that work. Say yes, and it makes one from the General group, with a guide written from how the earlier pieces were done and what you corrected; that work goes to it from then on. Say no, and it does not ask again. You can also ask for one without waiting. See [The group the main assistant makes](../../the-one-app/your-own-group#the-group-the-main-assistant-makes).
 - The group is yours: change it, export it, or [share it](../../the-one-app/capabilities/share-groups) for others to use.
 
+## As good on an ordinary computer
+
+- You no longer need to install Python for the working groups that handle spreadsheets, documents and charts. Where your computer has none, The One downloads its own the first time it is needed: about 75 MB, some twenty seconds on a good connection. Any Python of yours stays as it is. Before, a group searched your disk for one, and on a Mac without Apple's developer tools a dialog asked you to install them. See [Python and its packages](../../the-one-app/settings#python-and-its-packages).
+- A group's notes, checklists and scratch files no longer go into your project folder but into the app's own data; the only thing new in your folder is what the group hands you. The packages installed for a task are removed 14 days after it ends.
+- Slides with speaker notes now open in Preview and Mail on a Mac; PowerPoint opened them before, but Apple's own viewers did not. The Word, Excel and PowerPoint files you are given no longer carry the author name and the date of the library that wrote them.
+- Installing a Plugin on a Mac without Apple's developer tools no longer opens the dialog that asks for them, and the download goes through the network proxy set in your system.
+
 ## Relays, gateways and local models
 
 - The thinking depth you choose for a model now counts behind relays, gateways and local servers too. Most of them did not know the field The One sent, so an Agent thought less than you had chosen and nothing showed it. The same task may therefore take more time and tokens than before; to save, choose a lower depth.
@@ -42,8 +49,10 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 ## Other changes
 
 - The tray menu and the count of times you were needed in the weekly report include only what is yours to handle; questions a program handles for work it gave are left out.
+- **Settings → Data and undo → Storage** has two new rows: **Working notes and scratch files**, and **Python and its packages**.
 
 ## Linux server
 
 - Going on through several steps, the handling of relays and local models, and the changes to `the-one` are the same on the server.
+- Where the machine has no Python, the one the groups use is downloaded into `team-python/` in the data folder. Start the server with `THE_ONE_TEAM_PYTHON=off` and the groups use only what the machine has.
 - In the credentials file, a connection's `metadata` can fix these, which is not needed as a rule: `reasoningField` (the field that carries the thinking depth), `outputLimitField` (the field that carries the output limit), `keyHeader` (how the key is sent) and `promptCaching` (`false` turns prompt caching off).

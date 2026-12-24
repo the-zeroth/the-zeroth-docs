@@ -73,7 +73,24 @@ Every tool call an Agent makes is recorded here, and files Agents changed or del
 
 ### Storage
 
-This page shows how much disk the app's data takes, item by item (the database, command output, tool results, logs, the action log and its trash, evidence packs and sent requests), and how long each is kept. When free space runs low, the title bar warns you and working Agents are told. Lower still, protection mode stops saving full command output and database snapshots and removes expired files at once; Agents keep running.
+This page shows how much disk the app's data takes, item by item (the database, command output, tool results, logs, the action log and its trash, evidence packs, sent requests, working notes and scratch files, and Python with its packages), and how long each is kept. When free space runs low, the title bar warns you and working Agents are told. Lower still, protection mode stops saving full command output and database snapshots and removes expired files at once; Agents keep running.
+
+#### Working notes and scratch files
+
+While they work, groups take notes, keep checklists and write files to try things out. Each task has a folder of its own in the app's data, not in your project folder; the only thing new in your folder is what they hand you. The packages installed for a task are removed 14 days after it ends, and the notes stay. In protection mode the packages go after one day.
+
+#### Python and its packages
+
+Working groups use Python for spreadsheets, documents and charts. Where your computer has no Python that works, The One downloads one of its own when an Agent first runs a command, with the packages most work needs (pandas, matplotlib, and those that read and write Excel, Word, PowerPoint and PDF files): about 75 MB, and about 270 MB once installed. Where you have Python, that happens only when a group needs these packages.
+
+- Any Python of yours stays as it is and is still used first. Other packages a group installs go into the folder of that one task.
+- The files come from Python's official package index, PyPI, and from GitHub, and from mirrors in China (npmmirror, Alibaba Cloud) where those are slow or out of reach. Each file is checked against its checksum and refused when it does not match.
+- On a Mac without Apple's developer tools, the dialog that asks you to install them no longer appears because of a working group.
+- You can delete this Python at any time: quit the app and remove the `team-python` folder from its data; it is downloaded again when needed.
+
+The Python environments of Plugins count in this row too.
+
+#### Plugin workspaces
 
 **Plugin workspaces** hold what Plugins download, render and keep in their browsers; **Clear** deletes a workspace for good. The page also counts the Docker data and the git worktrees that Agents leave outside the app, but never deletes them: it gives you the command to run in a terminal yourself.
 
