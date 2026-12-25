@@ -17,8 +17,8 @@ Say where the answer goes when that matters: the sheet, the cells, the column.
 ## What to have ready
 
 - **The files**, and the template if the result should follow one.
-- **LibreOffice**, if you can install it. With it, the group recalculates workbooks and looks at rendered pages. Without it, the group reads the formulas as text and says what was not recalculated or rendered. Microsoft Office is not needed.
-- **Python 3** on your computer; the files are changed with code.
+- **LibreOffice**, if you can install it. With it, the group recalculates workbooks and draws the pages it checks. Without it, the group reads the formulas as text, and on a Mac it looks at the pages through the system's own Quick Look, which leaves out the charts in a sheet and only estimates where a Word page ends; on Windows and Linux it cannot see the pages. It says what was not recalculated or not seen. Microsoft Office is not needed.
+- No Python to install. Where your computer lacks the packages the group uses, The One downloads a Python of its own that has them (see [Python and its packages](../settings#python-and-its-packages)).
 
 ## How it works
 
@@ -26,7 +26,7 @@ Say where the answer goes when that matters: the sheet, the cells, the column.
 2. It makes the change on a copy, and keeps the original to compare with.
 3. It compares the two workbooks cell by cell. A change you did not ask for is undone before delivery.
 4. Where formulas are involved, it recalculates the workbook and lists every formula that ends in an error.
-5. It renders the changed pages of a document or a deck and looks at them.
+5. It draws the changed pages, looks at them one by one and corrects what is wrong.
 
 **When you ask it to find mistakes**, it fixes the places where the file disagrees with itself: a formula unlike its neighbours, a typed number where the others compute, a range that stops short, a sign or a unit the wrong way round. The author's assumptions, methods and wording stay as they are, and the delivery names the ones it would question.
 

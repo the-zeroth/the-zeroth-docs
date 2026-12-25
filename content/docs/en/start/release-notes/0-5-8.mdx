@@ -26,6 +26,18 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - Slides with speaker notes now open in Preview and Mail on a Mac; PowerPoint opened them before, but Apple's own viewers did not. The Word, Excel and PowerPoint files you are given no longer carry the author name and the date of the library that wrote them.
 - Installing a Plugin on a Mac without Apple's developer tools no longer opens the dialog that asks for them, and the download goes through the network proxy set in your system.
 
+## See the pages of Word, Excel and PowerPoint files in the app
+
+- Open a Word, Excel or PowerPoint file under **Review → Outputs** and you see its pages, without opening Office first. LibreOffice draws them where it is installed. Without it, a Mac draws them with its own Quick Look; on Windows and Linux, install LibreOffice first, which is free. A line under the pages says what could not be drawn exactly, such as charts missing from a sheet. See [Review](../../the-one-app/working-groups#review).
+- The Office documents group now checks its slides, documents and workbooks by looking at these pages before it hands them over. On a computer without LibreOffice it used to draw a picture of its own from the file, which was not what you saw when you opened it.
+- The Agents of every working group can look through the PDF and Office files you give them in the same way.
+
+## Closing the app and opening it again
+
+- A trigger that comes due after the app is opened again, and work queued for a group that is at rest, now start by themselves. They used to stand still until you sent that group a message; what stood still before the update starts by itself too.
+- When the app closed while an Agent was waiting to retry a failing model service, its task is now counted under **Interrupted tasks**, and **Resume all** goes on with it. It used to be left out, and stayed where it was.
+- A group that has finished its work reads **Waiting for wake-up** in **All runs**, no longer **Frozen**. What you paused, or stopped with the emergency stop, still waits for you.
+
 ## Relays, gateways and local models
 
 - The thinking depth you choose for a model now counts behind relays, gateways and local servers too. Most of them did not know the field The One sent, so an Agent thought less than you had chosen and nothing showed it. The same task may therefore take more time and tokens than before; to save, choose a lower depth.
@@ -49,6 +61,9 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 
 ## Other changes
 
+- When a model service is busy and requests queue, replies to you go first and upkeep such as naming a run goes last; the conversation says how many requests are ahead. An Agent you pause while it waits in the queue stops at once.
+- Condensing a very long history while the service is busy no longer starts over every ten minutes.
+- While a command is running, **All runs** says **running** and its output keeps coming. The output used to stop after its first lines, sometimes under a note that the command was done.
 - The tray menu and the count of times you were needed in the weekly report include only what is yours to handle; questions a program handles for work it gave are left out.
 - **Settings → Data and undo → Storage** has two new rows: **Working notes and scratch files**, and **Python and its packages**.
 
