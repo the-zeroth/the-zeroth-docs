@@ -108,6 +108,8 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - The main assistant keeps the tools it hardly uses put away and fetches one when it needs it. At the start of a conversation each of its steps carries a fifth less; in our side-by-side runs of the same requests, the cost was 13% to 22% lower and the results were no worse.
 - When a model service is busy and requests queue, replies to you go first and upkeep such as naming a run goes last; the conversation says how many requests are ahead. An Agent you pause while it waits in the queue stops at once.
 - Condensing a very long history while the service is busy no longer starts over every ten minutes.
+- When a history has grown too long and condensing it fails, the Agent goes on with its work and tries again a few steps later. It used to stop there for good. Tool output that condensing moves into files is no longer lost either.
+- A busy disk no longer holds up the whole app. Every Agent used to wait while the app read its own records: with 40 groups at work on a very slow disk, that added up to 52 seconds in our test, and now to none.
 - An Agent that calls a tool by a wrong name is told which ones come closest, and an error that keeps coming back is pointed out again after a while. It used to be pointed out once, and some Agents tried hundreds of times for nothing.
 - While a command is running, **All runs** says **running** and its output keeps coming. The output used to stop after its first lines, sometimes under a note that the command was done.
 - The tray menu and the count of times you were needed in the weekly report include only what is yours to handle; questions a program handles for work it gave are left out.
@@ -115,6 +117,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - The copies The One keeps before an Agent changes a file now have a limit: 50 GB together, and never more than a tenth of the disk; the least useful go first. On computers that copy files whole, such as Windows, they used to pile up and could take hundreds of gigabytes. See [the trash](../../the-one-app/action-log#the-trash).
 - An Agent can look closely at one part of a JPEG or WebP picture, not only of a PNG, and a screenshot of a very long or very sharp page no longer fails for being too large.
 - Columns, buttons and words that a small window cut off are whole again, and menus no longer show the page through them.
+- [Atlas](../../the-one-app/capabilities/atlas) opens large enough to read: its zones run in columns like a newspaper, so the whole Space is drawn larger, and the names of groups, folders and roles stay readable from afar. It used to open so small that no name could be read.
 - **Settings → Data and undo → Storage** has three new rows: **Working notes and scratch files**, **Pictures of file pages**, and **Python and its packages**.
 
 ## Linux server
