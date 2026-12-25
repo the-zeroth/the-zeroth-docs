@@ -25,7 +25,7 @@ One connection per service is enough for all its models. Which kinds of API the 
 
 Keys and sign-ins are kept on this computer, encrypted by the system, and a key is sent only to the server you entered it for. Spaces and model settings only refer to a connection; they never hold its key.
 
-**Models that only decide**, at the end of the list, is TypeSafe / Jev: it picks from the options it is given, writes no text and cannot be the main model. The Claude Code, Gemini CLI and Antigravity sign-ins ended with 0.5.0; connect Anthropic and Gemini with an API key.
+**Models that only decide**, at the end of the list, is TypeSafe / Jev: it picks from the options it is given, writes no text and cannot be the main model. The Claude Code, Gemini CLI and Antigravity sign-ins do not work here; connect Anthropic and Gemini with an API key.
 
 ### The service address
 
@@ -33,7 +33,7 @@ Paste the address the way the service gives it. It may end in `/v1` or not, and 
 
 - Without `https://` in front, The One uses `https://`; for an address on this computer or in your local network it uses `http://`.
 - Some services only have `http`. Type `http://` in front of those yourself. Such a connection is not encrypted, so others may read your key on its way; where a service has `https`, do not use `http`.
-- If the address belongs to another service in the list, the form says so, with a button that takes you to that service's own entry, which asks only for a key.
+- If it is an address of OpenAI, Anthropic or Google Gemini, or a page on DeepSeek's or Vercel's website, the form says so, with a button that takes you to that service's own entry, which asks only for a key.
 
 ### Models on this computer
 
@@ -106,7 +106,7 @@ Saving a connection takes effect without restarting the app. If the app asks you
 
 For Agents to use a connection, choose a model on it for the main model or a kind of work in **Settings › Models and sign-in › Models**, or only for one [role](../capabilities/roles) or [one matter](../matters#a-model-for-this-matter-only). **Refresh models**, beside the model you pick, fetches the models the connection offers right now.
 
-The models the teams name move to a new connection by themselves. The official teams name GPT-6.3 Astra: when the service you connect is the only one here that lists it, those teams run on it there, and that service bills you for it. See [Models the teams name](../capabilities/models#models-the-teams-name).
+The official teams name GPT-6.3 Astra. When you choose another main model and that one can run on your connections, the app asks which of the two should run, and you can change it any time in **Settings › Models and sign-in › Models**. Until you settle it, the teams run on it where OpenAI is connected, and OpenAI bills you for it; when OpenRouter, a relay, a gateway or a service on this computer lists it, the teams do not move there by themselves. See [Two sets of settings, and which one is in use](../capabilities/models#two-sets-of-settings-and-which-one-is-in-use).
 
 To change the key or the address, choose **Edit** on the row; leaving the key field empty keeps the saved key.
 
@@ -146,7 +146,7 @@ So the choice starts on **Automatic**: when you save, The One finds out which fo
 
 If you choose a format yourself, every model on the connection uses that one, even when it is refused.
 
-A connection added before 0.5.8 keeps the format it had; only where the service says that a model needs Responses does that model move to it. To leave the choice to The One, choose **Edit**, set this to **Automatic** and save.
+A connection added in an older version keeps the format it had; only where the service says that a model needs Responses does that model move to it. To leave the choice to The One, choose **Edit**, set this to **Automatic** and save.
 
 ### Key, thinking depth, output limit and caching
 

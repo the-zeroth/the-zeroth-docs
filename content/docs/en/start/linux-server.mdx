@@ -116,7 +116,16 @@ The main model runs on the connection that `--connection` (or `THE_ONE_CONNECTIO
 
 ### Models the official Space names
 
-The official Space the server uses names the models its teams run on (see [Models](../the-one-app/capabilities/models#the-official-space-and-its-copies)): the main model `openai/gpt-6.3-astra`, with the five kinds of work following it at the depths they ship with, and `openai/gpt-6.2-sol` for the main model and all five kinds of work of the Customer service group, `customer_service`, and the Design studio, `frontend_design_studio`. These models run where a connection on the server serves them, an OpenAI or OpenRouter key in the environment and a custom connection that lists them included; the main model and kinds of work in `settings.json` run only where they cannot (those two groups first fall back to the official Space's models). When `start`, `serve` or `run` is given `--model`, `--effort` or `--connection` (or the matching variables), that run ignores the models the official Space and the groups name: see [For one run only](#for-one-run-only). `status` and `start` say which main model actually runs.
+The official Space the server uses names the models its teams run on (see [Models](../the-one-app/capabilities/models#the-official-space-and-its-copies)): the main model `openai/gpt-6.3-astra`, with the five kinds of work following it at the depths they ship with, and `openai/gpt-6.2-sol` for the main model and all five kinds of work of the Customer service group, `customer_service`, and the Design studio, `frontend_design_studio`. Whether these run or the ones in `settings.json` is up to you:
+
+```sh
+the-one-server model use space      # what the official Space and the groups name, wherever a connection here serves it, a relay or a local service that lists it included
+the-one-server model use computer   # always the main model and kinds of work in settings.json
+```
+
+Until you choose, they run only on a direct connection of the model's maker or on OpenRouter, an OpenAI or OpenRouter key in the environment included; a custom connection that lists them is not used by itself, so the model you chose does not give way. Where the server cannot run them, the ones in `settings.json` always run (those two groups first fall back to the official Space's models). The choice is kept in `settings.json` as `models_from`, and a running server applies it within about 10 seconds. A server of 0.5.7 or earlier does not know that field and does not start with it: remove it before you go back to such a version.
+
+When `start`, `serve` or `run` is given `--model`, `--effort` or `--connection` (or the matching variables), that run ignores the models the official Space and the groups name: see [For one run only](#for-one-run-only). `status` and `start` say which main model actually runs, and why the official Space's does not when it does not.
 
 ### For one run only
 
@@ -127,7 +136,7 @@ The official Space the server uses names the models its teams run on (see [Model
 
 A server started with `--model` or `THE_ONE_MODEL` keeps that main model for as long as it runs, so `model set main` applies only after you stop and start it; changes to the kinds of work still apply within about 10 seconds.
 
-Agents can change the models too, for example when you ask the main assistant to give writing another model: changes to the main model and the kinds of work go into `settings.json` and survive a restart, and configurations Agents save by name go into `model-presets.json` in the same folder. On an upgrade from a version without the five kinds of work, the preset an Agent had made active is the main model: the first `start`, `model set` or change by an Agent moves it into `settings.json`, once.
+Agents can change the models too, for example when you ask the main assistant to give writing another model, or to use the models the official Space names: changes to the main model, the kinds of work and `models_from` go into `settings.json` and survive a restart, and configurations Agents save by name go into `model-presets.json` in the same folder. On an upgrade from a version without the five kinds of work, the preset an Agent had made active is the main model: the first `start`, `model set` or change by an Agent moves it into `settings.json`, once.
 
 ## Start, check and stop
 

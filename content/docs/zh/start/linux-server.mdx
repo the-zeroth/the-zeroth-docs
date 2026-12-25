@@ -116,7 +116,16 @@ the-one-server model set coding --effort default   # 回到出厂深度（对 ma
 
 ### 官方空间写明的模型
 
-服务器用的官方空间写明了团队用哪些模型（见[模型](../the-one-app/capabilities/models#官方空间和它的副本)）：主模型 `openai/gpt-6.3-astra`，五个工作类型跟着它、用出厂深度；客服组 `customer_service` 和前端设计组 `frontend_design_studio` 的主模型和五个工作类型都写明用 `openai/gpt-6.2-sol`。服务器上有连接能跑这些模型时就用它们，环境变量里的 OpenAI 或 OpenRouter 密钥、模型列表里有它们的自定义连接也算；`settings.json` 里的主模型和工作类型只用在它们跑不了的时候（那两个组先改用官方空间的，再用 `settings.json` 的）。`start`、`serve` 和 `run` 用了 `--model`、`--effort` 或 `--connection`（或对应的环境变量）时，这次运行不看官方空间和工作组写的模型，见下面的[只为一次运行换](#只为一次运行换)。`status` 和 `start` 写着主模型实际用的是哪个。
+服务器用的官方空间写明了团队用哪些模型（见[模型](../the-one-app/capabilities/models#官方空间和它的副本)）：主模型 `openai/gpt-6.3-astra`，五个工作类型跟着它、用出厂深度；客服组 `customer_service` 和前端设计组 `frontend_design_studio` 的主模型和五个工作类型都写明用 `openai/gpt-6.2-sol`。用它们，还是用 `settings.json` 里的，由你定：
+
+```sh
+the-one-server model use space      # 用官方空间和工作组写明的，服务器上有连接能跑时；中转站和本机服务列着它们也算
+the-one-server model use computer   # 总用 settings.json 里的主模型和工作类型
+```
+
+没定过时，它们只在厂商直连和 OpenRouter 上用，环境变量里的 OpenAI 或 OpenRouter 密钥也算；自定义连接列着它们，也不会自己用上，免得你选的模型被换掉。服务器上跑不了它们时，用的总是 `settings.json` 里的（那两个组先改用官方空间的）。选择写在 `settings.json` 的 `models_from` 里，服务器在跑时大约 10 秒内用上；0.5.7 和更早的服务器不认识这一项，读到了不启动，回到旧版本之前先把它删掉。
+
+`start`、`serve` 和 `run` 用了 `--model`、`--effort` 或 `--connection`（或对应的环境变量）时，这次运行不看官方空间和工作组写的模型，见下面的[只为一次运行换](#只为一次运行换)。`status` 和 `start` 写着主模型实际用的是哪个；官方空间写的那个没在用时，还写着为什么。
 
 ### 只为一次运行换
 
@@ -127,7 +136,7 @@ the-one-server model set coding --effort default   # 回到出厂深度（对 ma
 
 用 `--model` 或 `THE_ONE_MODEL` 起的服务器，这次运行的主模型一直是它们给的，`model set main` 要等它停掉再启动才用上；对工作类型的修改照样在 10 秒左右用上。
 
-Agent 也能改模型，比如你让主助手给写作换一个模型：主模型和工作类型的修改写进 `settings.json`，重启后照用；Agent 按名字存的配置在同一个文件夹的 `model-presets.json` 里。从还没有这五个工作类型的版本升级时，Agent 以前激活的那套预设就是主模型：第一次 `start`、`model set` 或 Agent 改模型时，它被搬进 `settings.json`，只搬这一次。
+Agent 也能改模型，比如你让主助手给写作换一个模型，或者改用官方空间写明的模型：主模型、工作类型和 `models_from` 的修改写进 `settings.json`，重启后照用；Agent 按名字存的配置在同一个文件夹的 `model-presets.json` 里。从还没有这五个工作类型的版本升级时，Agent 以前激活的那套预设就是主模型：第一次 `start`、`model set` 或 Agent 改模型时，它被搬进 `settings.json`，只搬这一次。
 
 ## 启动、查看和停止
 

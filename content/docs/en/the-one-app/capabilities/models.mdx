@@ -25,10 +25,17 @@ The choice for a matter is yours to make on its page. The rest you can leave to 
 
 **Settings › Models and sign-in › Models** has two parts:
 
-- On top, **Models the teams name**: the models the teams say they were tuned for. These travel with the Space.
+- On top, **Models the teams name**: the models the teams say they were tuned for. These travel with the Space. The official teams name GPT-6.3 Astra, and so does **My Space**.
 - Below, **This computer’s models**: the main model and kinds of work you chose for this computer.
 
-Where the teams name a model and a connection here can run it, the upper part is used; otherwise the lower one. The official teams name GPT-6.3 Astra, and so does **My Space**. In those Spaces, as long as this computer can run it, change models in the upper part; a change in the lower part alone makes no difference there.
+Which of the two is in use is up to you, for this computer only:
+
+- **What the teams name**: where the teams name a model and a connection here can run it, the upper part is used; for the rest, the lower one. To run something else then, change the upper part; a change in the lower part alone makes no difference.
+- **Your own choice**: the main assistant and every working group run on the lower part, whatever the teams or a group name.
+
+You settle it when you choose a main model. When yours is not the one the teams name, and theirs can run on your connections, the form asks **The teams name a main model too. Which one should run?** Both answers say which connection it runs on and who bills for it. At the first setup your own is selected to begin with. When you pick the very model the teams name, nothing is asked and theirs is used. To change it later, choose **Use the teams’ models** in the upper part, or **Use your own choice, …** at its foot, or tell the main assistant.
+
+After an update from an older version, until you settle it, everything is as before: what the teams name runs wherever the official connection or OpenAI (an API key or a ChatGPT sign-in) can run it. When OpenRouter, a relay, a gateway or a service on this computer lists it, the teams do not move there by themselves, so the model you chose does not give way while that service bills for another.
 
 Wherever the app says which model runs, it means the one that really does. When there is no model connection yet, or no main model that can run, a line at the top of the window says so and links to the fix.
 
@@ -53,7 +60,9 @@ Under **Main model** in **This computer’s models**, choose:
 1. **Model connection**: the connection its requests go through; see [Model connections](../settings/api-configuration).
 2. **Model**: pick one from the provider's model directory; **Refresh models** fetches the current list. If it is not listed, type the model ID yourself.
 3. **Thinking depth**: how hard the model thinks before it answers, from **Minimal** to **Maximum**, as far as the model offers them; or **Auto (the model's own default)**.
-4. **Advanced settings**: some models also offer a thinking summary, a thinking token budget, a reasoning mode, or service tiers such as **Fast (priority)** and **Flex**. For providers that report no context size, you can set it here.
+4. **Advanced settings**: some models also offer a thinking summary, a thinking token budget, a thinking mode, or service tiers such as **Fast (priority)** and **Flex**. When the provider does not say how much the model reads at once or writes at most, or gets it wrong, enter it under **How much the model reads and writes**.
+
+When yours is not the model the teams name, a question below asks which one should run: see [Two sets of settings, and which one is in use](#two-sets-of-settings-and-which-one-is-in-use).
 
 Choose **Save main model**. The One first makes a real connection and saves only when it gets through; when it does not, it says why and the old main model stays. When the service does not list this model and the name is right, choose **Save anyway (not tried)**. Connecting this way asks no model to reply; see [Checked before saving](../settings/api-configuration#checked-before-saving).
 
@@ -99,36 +108,37 @@ This computer looks in this order and uses the first connection that is usable a
 2. the official connection (members of The One only);
 3. the connection this computer's main model uses;
 4. a direct connection of the model's provider: OpenAI (an API key or a ChatGPT sign-in), Anthropic, Gemini or TypeSafe;
-5. any other service that lists the model: OpenRouter, a relay or gateway, or Ollama or LM Studio on this computer.
+5. any other service that lists the model: OpenRouter, a relay or gateway, or Ollama or LM Studio on this computer. These count only once you have chosen the teams' models.
 
 Whether a service has the model is read from its model list. A name with its maker in front counts too: `gpt-6.3-astra` and `openai/gpt-6.3-astra` are the same model, while names ending in `-mini` or `-high` are other models. A service without a list counts only when this computer's own model settings already run that model on it.
 
 ### When it cannot run
 
-When a connection turns out not to run the model (no answer at all, its key refused, access denied, out of credit, the provider has no such model, or a relay that lists it turns the Agent's requests down), the Agent's next turn moves to the next connection that serves it, or to this computer's own settings when none does. The connection passed by is tried again after 30 minutes, or when the connections change. A rate limit or a passing provider error does not move it.
+When a connection turns out not to run the model (no answer at all, its key refused, access denied, out of credit, the provider has no such model, or a relay that lists it turns the Agent's requests down), the Agent's next turn moves to the next connection that serves it, or to this computer's own settings when none does. The connection passed by is tried again after 30 minutes, or when the connections change. A rate limit or a passing provider error does not move it. Once a relay has answered an Agent with this model, a request it refuses later concerns that Agent alone, and the others keep using it.
 
 A kind of work with no model of its own runs on the teams' main model, at the depth the teams give it or else the depth it ships with. A Space without the file, such as a new empty one, runs on this computer's models.
 
 ### The official Space and its copies
 
-The official Space names GPT-6.3 Astra: the main model at **Medium** depth, and the five kinds of work following it at the depths they ship with. It names no connection, so on a member's computer it runs on the official connection; otherwise on a connection here that serves it (a ChatGPT sign-in, OpenAI, or OpenRouter or a relay that lists it), which bills you for it; and with none of them, on this computer's models.
+The official Space names GPT-6.3 Astra: the main model at **Medium** depth, and the five kinds of work following it at the depths they ship with. It names no connection, so on a member's computer it runs on the official connection; otherwise on a connection here that serves it, which bills you for it; and with none of them, on this computer's models.
 
 Copies that follow official updates carry the same file, **My Space** included. When the official models change, a copy where you never changed them takes the new ones; where you did, yours stay and the official version waits for you in Teams and tools. See [Spaces](./definition-spaces#following-official-updates).
 
 ### Seeing and changing them in Settings
 
-**Models the teams name** is about the teams of the Space in use, with a line for the main model and each kind of work. One this computer runs says on which connection; one it cannot run says what runs instead. Where a connection should have run it and did not, the line says which one and why; change the connection and it is tried again at once.
+**Models the teams name** is about the teams of the Space in use, with a line for the main model and each kind of work. One this computer runs says on which connection; one it cannot run says what runs instead. Where a connection should have run it and did not, the line says which one and why; change the connection and it is tried again at once. While your own choice of models is in use, this part is one sentence and **Use the teams’ models**.
 
 - In a copy you can edit, choose **Change** on a line, pick the model, then **Save**. Another model is saved only once its service answers.
 - Each change is one entry in the Space's change history and can be undone.
-- When the teams name no models yet, choose **Choose models for the teams**; to stop naming any, choose **Stop naming models for the teams and use this computer’s** at the bottom.
+- To run your own choice on this computer only, choose **Use your own choice, …** at the bottom; what the teams name stays as it is.
+- When the teams name no models yet, choose **Choose models for the teams**; to stop naming any, choose **Stop naming models for the teams** at the bottom. That changes the teams, also when they are copied or shared.
 - The official teams are read-only: choose **Duplicate to edit** and change them in your own copy.
 
 ## Models a working group names
 
 A working group can also name the models it was tuned for. They are written the same way, but in the group's template, so they go with the group when it is exported, shared and updated. Of the groups that come with the app, the Customer service group and the Design studio name GPT-6.2 Sol, which they were measured on. The other five name none and run on GPT-6.3 Astra with the official teams, which they were measured on.
 
-A group's Agents run first on the model the group names; when this computer cannot run it, on the one the teams name; and otherwise on this computer's. When an Agent moves, a notice in its conversation says which model the group was tuned for and which one runs now.
+A group's Agents run first on the model the group names; when this computer cannot run it, on the one the teams name; and otherwise on this computer's. While your own choice of models is in use, what the group names is passed over too. When an Agent moves, a notice in its conversation says which model the group was tuned for and which one runs now.
 
 A model this computer cannot run does not stop the group being added: the review before adding says, for each model, whether it runs here. See [Add and update working groups](./groups#the-review-before-adding).
 
@@ -143,11 +153,11 @@ When a model is chosen in several places, the first of these applies:
 5. **The template**: the model menu in the toolbar of the [template editor](./working-group-templates), only for nodes whose roles name no model of their own.
 6. **The main model**, for everything else.
 
-The main model and the kinds of work here are the working group's where it names them, then the teams', then this computer's; one that cannot run is passed over.
+The main model and the kinds of work here are the working group's where it names them, then the teams', then this computer's; one that cannot run is passed over. While your own choice is in use, only this computer's count.
 
 ## On another computer
 
-**This computer’s models** are stored on your computer, not in a [Space](./definition-spaces). Roles and templates hold only the name of a kind of work, so a Space carried to another computer runs on that computer's settings.
+**This computer’s models** are stored on your computer, not in a [Space](./definition-spaces), and so is the choice between the teams' models and your own. Roles and templates hold only the name of a kind of work, so a Space carried to another computer runs on that computer's settings.
 
 Roles that name a saved configuration or a particular connection are different: the other computer may not have it, and they cannot run until you change them. The **Check the models the teams name** step of **Get started** lists them and offers **Use the main model**.
 

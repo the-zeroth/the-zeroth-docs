@@ -25,11 +25,11 @@ First come the working groups, one card for each; the card opens the group's own
 
 - the group's name, where it comes from, and what it does in a line. The groups that come with the app have plain names, such as **General group**; other groups show the name they give themselves (a copy you saved as your own shows the name you gave it), or their template's ID when they give none;
 - its roles by name on one line, the lead first and marked **Lead**, with +N for those the line does not hold;
-- whether it is at work: **Working for 2** with the open matters it works for under it, each with its status dot and opening its board, or **Standing by**; then its version, such as **v8.0**. A group taken from an official version or someone's share that you changed since also says **My changed version**;
+- what it has in hand: **Working for 2** while it works, **Waiting for you: 1** when it stopped for your answer or your verdict, **Did not finish: 1** when it came to a halt before the end. Those matters stand under it, each with its status dot and opening its board. With none, it says **Standing by**; then its version, such as **v8.0**. A group taken from an official version or someone's share that you changed since also says **My changed version**;
 - when a new version is offered, a button at its foot, such as **New version v1.7 · Update**, which opens the review in place (see [New versions](#new-versions) below);
 - the **⋯** (More) menu at its top right, with **Share…**, **Export to a file…**, **Save as my own working group…** and **Remove…**, and **Restore v1.6…** on a group you changed: see [Add and update working groups](./groups#the-more-menu-on-a-card).
 
-Beside the heading is how many groups there are, such as **14, those at work first**, or **14, none at work now** while none is working. The groups at work come first, under **At work · N**, the one working for the most matters first; the rest stand under **Standing by · N**, the groups that come with the app in a fixed order, broad work first, and your own last. Every group is listed.
+Beside the heading is how many groups there are, such as **14, those with open matters first**, or **14, none at work now** when none has any. The groups with open matters come first, under **With open matters · N**, the one with the most first; the rest stand under **Standing by · N**, the groups that come with the app in a fixed order, broad work first, and your own last. Every group is listed.
 
 At the heading's right are **Add a working group** (not on the read-only official teams) and **See what each group is doing now**. **Add a working group** brings in a whole working group: an official one at once, someone's file or site link after you look at its review; see [Add and update working groups](./groups). **See what each group is doing now** opens [Panorama](../panorama): the groups on every open matter and their Agents, on one page. A matter's own page draws its groups too (see [Working groups](../working-groups)).
 
@@ -60,7 +60,7 @@ The block starts with **Installed on this computer; every working group can use 
 | --- | --- | --- |
 | **Plugins** | Official and local Plugins, and the tools and connections they bring; it says how many are installed. | [Plugins and Apps](./plugins) |
 | **Apps** | The application screens that Plugins bring, which **Apps** in the sidebar opens too; it says how many can be opened. | [Plugins and Apps](./plugins) |
-| **Models** | Which provider's model the main model and each kind of work use, and how hard it thinks; it names the main model that runs and its depth, such as **Main model GPT-6.3 Astra · Medium** (the teams' main model, where they name one and this computer runs it). This place opens **Settings › Models and sign-in › Models**, which starts with **Models the teams name**. | [Models](./models) |
+| **Models** | Which provider's model the main model and each kind of work use, and how hard it thinks; it names the main model that runs and its depth, such as **Main model GPT-6.3 Astra · Medium** (the teams' main model, while that one is in use). This place opens **Settings › Models and sign-in › Models**, which starts with **Models the teams name**. | [Models](./models) |
 
 ## The Space menu
 
@@ -89,7 +89,7 @@ Without the developer view you still reach them: Atlas is the **Atlas** tab abov
 
 ## What lives in the Space, and what does not
 
-The working groups, and the roles, prompts, Skills and external tools under **What they are made of**, are files in the Space you are using (the active Space); switch Spaces and you switch the whole set, with its main assistant, matters, triggers and runs. The **Plugins**, **Apps** and **Models** (this computer's main model and kinds of work) under **Tools on this computer** belong to no Space: every Space shares them. The teams can also name the models they were tuned for, which run where this computer can run them (see [Models](./models#models-the-teams-name)).
+The working groups, and the roles, prompts, Skills and external tools under **What they are made of**, are files in the Space you are using (the active Space); switch Spaces and you switch the whole set, with its main assistant, matters, triggers and runs. The **Plugins**, **Apps** and **Models** (this computer's main model and kinds of work) under **Tools on this computer** belong to no Space: every Space shares them. The teams can also name the models they were tuned for; whether those run or your own choice does is up to you (see [Models](./models#two-sets-of-settings-and-which-one-is-in-use)).
 
 Every Space comes with four built-in templates: the **Main assistant**, the **Definitions studio**, the **Nightly review** and the **Self-improvement lab**. They are the shared base every working group uses and they follow the app; working groups are added, shared and updated as a whole. What lives in a Space and what lives on this computer, where new things belong, and what each built-in template does: see [Spaces](./definition-spaces).
 
@@ -98,7 +98,7 @@ Every Space comes with four built-in templates: the **Main assistant**, the **De
 - **You**, in each place's editor, or as a whole from a working group's More menu (export, save as your own, restore, remove), and with **Update** on its card for a new version. The editors of templates, roles, prompts, Skills and external tools have **Source**, which shows the definition's file as it is saved, read-only, with its path.
 - **The main assistant**, when you ask it to. It writes new definitions and changes existing ones itself, or gives the authoring to the Definitions studio (`atlas`). When no working group here fits a piece of work, it first looks among the official groups and adds one that fits; when none does and the work will come back, it has a new template written; when a lesson is worth reusing, it and other Agents with the authoring tools write it as a Skill.
 - **The Director bar** at the bottom of the Atlas canvas, which writes and changes working-group templates, roles, prompts, Skills, external tools (MCP) and Plugins in front of you (see [Atlas](./atlas)).
-- **The evolution lab**, when you ask the Space to get better at its own work. It changes the smallest layer that failed: memory, a Skill, a role, a template or code.
+- **The Self-improvement lab**, when you ask the Space to get better at its own work. It changes the smallest layer that failed: memory, a Skill, a role, a template or code.
 - **The nightly review**, which looks each night at where Agents kept struggling and turns what repeats into a lesson in memory or a better Skill. The weekly report's **What it changed by itself** shows each change, and you can undo it there.
 
 The last two are explained in [Evolution: the lab and the nightly review](../evolution).
@@ -111,13 +111,13 @@ The official Space is read-only. While you use it (**Official** in the Space men
 
 | What | In the official Space |
 | --- | --- |
-| Models | You can change this computer's main model and kinds of work: they are saved on this computer, outside every Space. The models the official teams name (GPT-6.3 Astra) can only be looked at: where this computer can run them, they run; to change them, make a copy first. |
+| Models | You can change this computer's main model and kinds of work: they are saved on this computer, outside every Space. The models the official teams name (GPT-6.3 Astra) can only be looked at; whether they run or your own choice does is up to you, and to change them, make a copy first. |
 | Working groups | They cannot be added, removed, saved as your own, restored or updated, nor added from a site link; you can export them to a file and share them on the site. |
 | Working-group templates | You can open them, validate them, **Export** them and run one with **Start a task**; changing, creating, deleting or importing templates needs a copy, which **Duplicate to edit** in the editor's notice makes. |
 | Roles, prompts and Skills | Their editors are read-only, with a notice at the top that starts **These are the official ones, and read-only** and offers **Duplicate to edit**; Skills cannot be imported either. |
 | External tools (MCP) | Read-only: adding or changing a server needs a copy first. |
 | Plugins | They install on this computer, and the roles that name one use it once it is installed; but you cannot add a Plugin to a role there: make a copy first. |
 
-Whatever the main assistant or the evolution lab finds to improve in the official Space stays a proposal. **Duplicate to edit** copies the whole Space and switches to the copy, saying **Copied: you are using your own copy now**; you, the main assistant and the evolution lab can change it. The copy still follows the official one: its built-in parts update with the app, and when a working group has a new version you are told, and it changes only when you choose **Update**. See [Spaces](./definition-spaces).
+Whatever the main assistant or the Self-improvement lab finds to improve in the official Space stays a proposal. **Duplicate to edit** copies the whole Space and switches to the copy, saying **Copied: you are using your own copy now**; you, the main assistant and the evolution lab can change it. The copy still follows the official one: its built-in parts update with the app, and when a working group has a new version you are told, and it changes only when you choose **Update**. See [Spaces](./definition-spaces).
 
 Seen through [A-Genetic Engineering](../../multi-agent-architecture/a-genetic-engineering), the Space is your gene bank: the complete definition of every reusable working group lives here and is edited here; and a working group, with its roles, prompts and Skills, can also be exported, shared and updated as a whole, carrying where it comes from.

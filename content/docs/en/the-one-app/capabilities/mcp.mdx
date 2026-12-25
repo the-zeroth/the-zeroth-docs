@@ -14,7 +14,7 @@ Choose **Add server**. The form, **Connect a custom MCP server**, starts with th
 **STDIO** runs a program on this computer:
 
 - **Launch command** and **Arguments**, for example a command that starts with `npx`.
-- **Environment variables** to hand to the program, and **Environment passthrough** for variables it should receive from The One's own environment. Few can come through that way; see **Secrets and sharing** below.
+- **Environment variables** to hand to the program, and **Environment variables passed on from this computer** for variables it should receive from The One's own environment. Few can come through that way; see **Secrets and sharing** below.
 - **Working directory**. Without one, the server gets a folder of its own in the app's data, so its scratch files stay out of your projects.
 
 A STDIO server runs with your user account's rights: it can read and change files, use the network and start other programs. The page marks it **Full local access**; the environment settings only decide which values it receives and are not a sandbox.
@@ -107,7 +107,7 @@ Panels are isolated: they cannot reach the app, your files or the app's tokens, 
 
 A server's settings are a file in the Space's `mcp_servers` folder. When you export the Space, values that may be secrets are removed from these files, so the person who receives it fills in their own. An exported or shared working group carries no server settings, only the names of the servers it uses; a Space that lacks them cannot add the group (see [Add and update working groups](./groups)). Sign-in tokens never leave this computer. See [Spaces](./definition-spaces).
 
-Put a key a server needs straight into **Headers** or **Environment variables**, or use an OAuth sign-in. The fields named after environment variables (**Environment passthrough**, **Headers from environment variables**, **Bearer token environment variable** and the two OAuth ones) read the environment of The One's own background process. In the desktop app that holds only a few system variables such as `HOME`, `PATH` and `LANG`; variables you export in a shell profile such as `~/.zshrc` never reach it.
+Put a key a server needs straight into **Headers** or **Environment variables**, or use an OAuth sign-in. The fields named after environment variables (**Environment variables passed on from this computer**, **Headers from environment variables**, **Bearer token environment variable** and the two OAuth ones) read the environment of The One's own background process. In the desktop app that holds only a few system variables such as `HOME`, `PATH` and `LANG`; variables you export in a shell profile such as `~/.zshrc` never reach it.
 
 ## Protocol versions
 

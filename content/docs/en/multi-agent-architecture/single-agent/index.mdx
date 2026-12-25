@@ -79,7 +79,7 @@ An Agent in The One is not a function that ends once it is called. Every Agent t
 
 Whether an Agent is awake and what it is doing is decided by its saved state, not by anything in memory. So:
 
-- When you quit the app, the computer restarts or the app crashes, nothing is lost. When it opens again, every run comes back as it was saved. Work in progress on a matter that is still open, runs a trigger started, tasks another program still waits for, and a restart an Agent asked for go on by themselves. The rest waits: the top of the window says **Interrupted tasks: 2**, and **Resume all** has them go on. To have everything go on by itself, or everything ask you first, change **Resume automatically when I reopen the app** in **Settings › General**.
+- When you quit the app, the computer restarts or the app crashes, nothing is lost. When it opens again, every run comes back as it was saved. Work in progress on a matter that is still open, runs a trigger started, tasks another program still waits for, and a restart an Agent asked for go on by themselves. Commands an Agent has running, such as the local server behind a preview, end with the app; when the Agent wakes, it is told which ones, and starts again those it still needs. The rest waits: the top of the window says **Interrupted tasks: 2**, and **Resume all** has them go on. To have everything go on by itself, or everything ask you first, change **Resume automatically when I reopen the app** in **Settings › General**.
 - If an Agent that should be running ever loses its loop, the host checks every minute and brings it back.
 - When a new message and the end of a turn arrive at the same moment, the message wins, so a message never sits saved while its Agent sleeps and nobody answers.
 
