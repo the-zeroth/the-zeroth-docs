@@ -21,7 +21,7 @@ The first line gives the week's main news, such as **Delivered: 5 · Not done: 1
 | --- | --- |
 | **Delivered** | Work handed in during these 7 days, each piece of work once; when some was not done, **Not done: N** under it. |
 | **Passed first time** | The share of work you accepted at its first delivery, such as "4 of 5 judged". Only work you judged yourself counts; without any, it says **No delivery judged yet**. |
-| **Asked you** | How often Agents chose to ask you, with how often per delivery under it. |
+| **Asked you** | How often Agents chose to ask you, with how much was delivered in the same days under it. |
 | **Spent** | What these 7 days cost, with the tokens under it. |
 
 Fewer questions and more first passes mean the Agents get the work right on their own.
@@ -49,12 +49,12 @@ On the right are the **Readings**:
 
 ## Triggers
 
-**Triggers** covers the triggers you and your Agents set up: how often they fired, how many tasks they started, how often they woke an Agent, how many fires were skipped or caught up, when each one last fired, how the tasks they started stand now, and which one fires next and when. Missed times are called caught up only when a catch-up ran: **catch-ups: N (for M missed)**; when none ran, **missed, not caught up: M**. When every trigger is paused, the section says so.
+**Triggers** covers the triggers you and your Agents set up: how often they fired, how many new runs they started, how often they woke an Agent, how many fires were skipped or caught up, when each one last fired, how the tasks they brought stand now, and which one fires next and when. Missed times are called caught up only when a catch-up ran: **catch-ups: N (for M missed)**; when none ran, **missed, not caught up: M**. When every trigger is paused, the section says so.
 
 Triggers with a problem come in two groups:
 
 - **Not working now: N**: a source a trigger cannot look at, or a webhook entry that cannot open. **Open triggers** takes you there to fix it.
-- **Triggers with a delivery that failed in these 7 days: N**: once in these days a fire could not start its task, wake its Agent or reach the main assistant. It may have gone through since.
+- **Triggers with a delivery that failed in these 7 days: N**: once in these days a fire could not start its run, wake its Agent or reach the main assistant. It may have gone through since.
 
 The app's own **Nightly review** is not in this section: its week is **What it changed by itself**. So a Space whose only trigger is the nightly review shows no Triggers section, and a nightly review that could not start is listed with the triggers that have a problem. For triggers themselves, see [Triggers and running in the background](./triggers).
 

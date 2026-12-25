@@ -60,7 +60,7 @@ An awake Agent keeps reasoning, calling tools, reading the results and reasoning
 - `report_task_completion`: a TaskBoard reviewer hands back its verdict on one task.
 - `restart_desktop_application`: restart The One itself, for example after changing its own code.
 
-`ask_choice` and `ask_confirmation` do not end the turn: they wait up to five minutes for you and then carry on, and your answer arrives later as a new message. Plain text does not end it either: it is the Agent thinking aloud, and it reaches no one.
+`ask_choice` and `ask_confirmation` do not end the turn: they wait up to five minutes for you and then carry on, and your answer arrives later as a new message. You can also just write to the Agent while it waits: it stops waiting and reads your words first. Plain text does not end it either: it is the Agent thinking aloud, and it reaches no one.
 
 On a complex task, a model that keeps its eyes only on the final goal often runs into the same dead end again and again. So the roles that need it hold a planning tool, `update_action_sequence_plan`: the Agent breaks the task into a sequence of smaller goals, which we call an **Action Sequence**, writes it into its own context and revises it as it goes.
 
@@ -79,7 +79,7 @@ An Agent in The One is not a function that ends once it is called. Every Agent t
 
 Whether an Agent is awake and what it is doing is decided by its saved state, not by anything in memory. So:
 
-- When you quit the app, the computer restarts or the app crashes, nothing is lost. When it opens again, every run comes back as it was saved, but paused. The top of the window says **Interrupted tasks: 2**, and **Resume all** has them go on; with **Resume automatically when I reopen the app** turned on in **Settings › General**, you need not click. Runs a trigger started, tasks another program still waits for, and a restart an Agent asked for go on by themselves.
+- When you quit the app, the computer restarts or the app crashes, nothing is lost. When it opens again, every run comes back as it was saved. Work in progress on a matter that is still open, runs a trigger started, tasks another program still waits for, and a restart an Agent asked for go on by themselves. The rest waits: the top of the window says **Interrupted tasks: 2**, and **Resume all** has them go on. To have everything go on by itself, or everything ask you first, change **Resume automatically when I reopen the app** in **Settings › General**.
 - If an Agent that should be running ever loses its loop, the host checks every minute and brings it back.
 - When a new message and the end of a turn arrive at the same moment, the message wins, so a message never sits saved while its Agent sleeps and nobody answers.
 

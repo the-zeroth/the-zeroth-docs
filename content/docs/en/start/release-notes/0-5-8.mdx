@@ -34,6 +34,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 
 ## Closing the app and opening it again
 
+- Work in progress on a matter goes on by itself after you open the app again, whether you quit it, it crashed or the computer restarted. Every piece used to wait for you to choose **Resume all**. Other tasks and your conversations with the main assistant still ask you first, and so does work left for more than a week. To have everything go on by itself, or everything ask you first, use **Settings › General**; if you had set the old switch, your choice stays. See [It stays alive](../../multi-agent-architecture/single-agent#it-stays-alive).
 - A trigger that comes due after the app is opened again, and work queued for a group that is at rest, now start by themselves. They used to stand still until you sent that group a message; what stood still before the update starts by itself too.
 - When the app closed while an Agent was waiting to retry a failing model service, its task is now counted under **Interrupted tasks**, and **Resume all** goes on with it. It used to be left out, and stayed where it was.
 - A group that has finished its work reads **Waiting for wake-up** in **All runs**, no longer **Frozen**. What you paused, or stopped with the emergency stop, still waits for you.
@@ -59,6 +60,21 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - `the-one` says everything in English. `the-one start` comes back once the models are loaded, and just after the app opens `the-one status` says `still loading` instead of not connected.
 - Files a delivery names with their full path are now checked on macOS and Linux too: when one is missing or empty, the group is asked to put it right before the work is handed over. Only Windows did this before.
 
+## You speak, it listens first
+
+- When an Agent waits for you to choose on a card and you simply write to it, it stops waiting for the card and reads your words at once. They used to wait for up to five minutes.
+- While a window waits for a key or a sign-in, the main assistant can still talk with you and go on with other work, and picks the thread up once you are done. It used to stand still as long as the window was open.
+
+## What you see is what is happening
+
+- In **All runs**, **Executing** counts only runs where an Agent is at work, no longer those at rest.
+- On the Panorama and a matter's page, a command that has run for more than a quarter of an hour still says that it runs. It used to read as thinking.
+- A working group's page says what each Agent is doing in one place, no longer at work above and at rest below.
+- In the main assistant's conversation, deliveries and questions you have dealt with lose the colour of something that waits for you.
+- The numbers in the weekly report agree with each other: new runs that triggers started and the tasks they brought are counted apart, and beside how often you were asked stands how much was delivered in the same days.
+- External tools and Skills that come from a Plugin say which one, and can be looked at but not changed there. They used to look editable and refuse to be saved. In the official Space, the external tools page asks you to copy the Space first, like the other pages.
+- A team imported from another tool keeps its name and its Agents' names, in any language. A working group you gave a name goes by it everywhere.
+
 ## Other changes
 
 - When a model service is busy and requests queue, replies to you go first and upkeep such as naming a run goes last; the conversation says how many requests are ahead. An Agent you pause while it waits in the queue stops at once.
@@ -69,6 +85,6 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 
 ## Linux server
 
-- Going on through several steps, the handling of relays and local models, and the changes to `the-one` are the same on the server.
+- Going on through several steps, the handling of relays and local models, and the changes to `the-one` are the same on the server. After the server restarts, work in progress on open matters goes on by itself too.
 - Where the machine has no Python, the one the groups use is downloaded into `team-python/` in the data folder; where it has no Node, they use the one in the bundle. Start the server with `THE_ONE_TEAM_PYTHON=off` and the groups use only what the machine has.
 - In the credentials file, a connection's `metadata` can fix these, which is not needed as a rule: `reasoningField` (the field that carries the thinking depth), `outputLimitField` (the field that carries the output limit), `keyHeader` (how the key is sent) and `promptCaching` (`false` turns prompt caching off).
