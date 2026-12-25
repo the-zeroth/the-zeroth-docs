@@ -5,7 +5,7 @@ description: Add, remove, save as your own, restore and update a working group a
 
 In The One a **working group** moves as a whole: its template (Graph), roles, prompts, Skills and default request together carry one version, such as **v2.0**. This page is about bringing one in, making it your own and taking its new versions. To give one to others, see [Share a working group](./share-groups).
 
-Each of these changes is one entry in the Space's change history and can be undone: ask the main assistant, and it can list them and undo one.
+When a change is not what you wanted, take it back: the note that appears after it has **Undo**, and later you find it on the group's own page. See [Taking back a change](#taking-back-a-change).
 
 ## What a working group holds
 
@@ -15,11 +15,14 @@ Each of these changes is one entry in the Space's change history and can be undo
 
 ## Adding a working group
 
-On **Teams and tools**, **Add a working group** sits to the right of the working groups' heading (not on the read-only official teams, where you choose **Make a copy** first). There are three ways:
+On **Teams and tools**, **Add a working group** sits to the right of the working groups' heading (not on the read-only official teams, where you choose **Make a copy** first). The window has:
 
-- **Official groups**: the window lists the official groups this Space does not have, and **Add** adds one. The **Official** mark says whether it came with the app or is a newer version from the site whose signature was checked; one whose signature does not check out is never listed. An official group it needs that is not here is added with it.
-- **From the site**: when you find one on the site, choose **Open in The One**; see [Adding from the site](#adding-from-the-site).
+- **Make one of your own**: start from a group that is here and write down what work goes to it and how that work is done; see [Make a group of your own](../your-own-group#writing-one-yourself).
+- **Official groups**: the ones this Space does not have; **Add** adds one. The **Official** mark says whether it came with the app or is a newer version from the site whose signature was checked; one whose signature does not check out is never listed. An official group it needs that is not here is added with it.
+- **Removed before**: groups you removed from this Space. **Put back** brings one back exactly as it was.
 - **Add from a file**: a group someone exported is a `.zerogroup` file. Use **Choose a file…**.
+
+When you find a shared group on the site, choose **Open in The One** there; see [Adding from the site](#adding-from-the-site).
 
 ![Add a working group: the official groups this Space does not have, one per row with the Official mark and version; below, Add from a file and the link to the groups others share on the site](/docs-assets/images/0.5/en/groups-add.png)
 
@@ -31,7 +34,7 @@ An official group is added at once. One from the site or a file shows a review f
 
 - **Version and origin**: its name, version, number of roles and Skills, and whose version it was taken from. The **Official** mark goes by the signature alone, whatever the file says.
 - **Description**: the text the main assistant reads when it hands out work.
-- **Whether it replaces something**: when the same group is already here, which version that is and whether you changed it. Replacing takes your changes away; you can undo that in the change history.
+- **Whether it replaces something**: when the same group is already here, which version that is and whether you changed it. Replacing takes your changes away; you can undo that. When the group here has the same ID but is another group, the title says which one takes the place of which.
 - **Tuned for**, only when the group names models of its own: whether this computer can run each one, and which model runs instead when it cannot, or can but does not use it now. While your own choice of models is in use, only the names are listed.
 - **Still needs**: the Plugins and working groups that are missing. They do not stop the add; what uses them waits until you add them.
 - **Brings files that can run**: roles run these as they work, and **Show the files** opens the list. Only add working groups from people you trust.
@@ -52,7 +55,7 @@ Choose **Open in The One**. The One comes to the front, downloads the file and o
 
 ### The main assistant adds groups too
 
-When no group here fits the work, the main assistant looks among the official groups first, adds the one that fits, tells you in a line what it added and why, then adds the groups and Plugins it needs. The add counts as the assistant's change and can be undone.
+When no group here fits the work, the main assistant looks among the official groups first, adds the one that fits, tells you in a line what it added and why, then adds the groups and Plugins it needs. If you do not want it, remove it from its card.
 
 It can also tell you when an official group has a new version, but it never updates one for you. A group someone else shares can only be added by you, from its link or its file.
 
@@ -72,15 +75,15 @@ The built-in templates do not move as a whole and have no such menu; the read-on
 
 ### Save as my own working group
 
-Use it when you want to change a group your own way and still keep the original, which goes on getting its updates. Give the copy a **Name**, such as **My data analysis group**, and an **ID**, such as `data_analysis_mine` (lowercase letters, digits and underscores only), then choose **Save copy**.
+Use it when you want to change a group your own way and still keep the original, which goes on getting its updates. Give the copy a **Name**, such as **My data analysis group**. **What work goes to it** and **How that work is done** can be written now or later, on its page. Choose **Save copy** and you are on that page. The quiet line under the name is its ID, for files and the editor; you can leave it as it is.
 
-The copy sits beside the original and starts at v1.0. Its roles, Skills and prompts are copied under new names, with every reference between them changed to match, so the two groups do not affect each other. The copy is yours: it gets none of the original's new versions. For what to change next, see [Make a group of your own](../your-own-group).
+The copy sits beside the original and starts at v1.0. Its roles, Skills and prompts are copied under new names, with every reference between them changed to match, so the two groups do not affect each other. The copy is yours: it gets none of the original's new versions. For what to write, see [Make a group of your own](../your-own-group#2-write-down-how-your-trade-does-it).
 
 ### Restoring the version it was taken at
 
 When you changed a group that came from the official ones or someone's share and want it back as it was, use **Restore v1.6…**. The app fetches that version again from where it came and puts it back only when it is exactly the files the group was taken with.
 
-The window lists the files you changed that go back; nothing changes until you choose **Restore**. You can undo it in the change history, and your changes come back. When the version cannot be fetched now (the app no longer has it, the site took it down or cannot be reached, or you need to sign in first), a line under the menu item says why.
+The window lists the files you changed that go back; nothing changes until you choose **Restore**. You can undo that, and your changes come back. When the version cannot be fetched now (the app no longer has it, the site took it down or cannot be reached, or you need to sign in first), a line under the menu item says why.
 
 It only goes back to the version the group was taken at; for a newer one, see [New versions](#new-versions).
 
@@ -88,7 +91,7 @@ It only goes back to the version the group was taken at; for a newer one, see [N
 
 The window asks once: the group's roles go with it, together with the Skills and prompts only it uses, and what other groups use stays. When the group is working for open matters it names them first, and what is running is not stopped. When triggers would still hand work to it, they are named too: once it is gone they fail when their time comes, so turn off those you no longer need first. When other groups need it, remove those first.
 
-An official group you removed stays in **Add a working group**, and adding it back brings the newest official version.
+Right after you remove a group, the note has **Undo**. Later, **Put back** under **Removed before** in **Add a working group** brings it back exactly as it was. An official group you never changed is listed under **Official groups** instead, and adding it back brings the newest official version.
 
 ## New versions
 
@@ -99,7 +102,7 @@ A working group never changes version by itself. When there is a new one, The On
 **Where you see it**: **Teams and tools** in the sidebar quietly says **Update**, the group's card has the button **New version v1.7 · Update** at its foot, and the group's own page has it too.
 
 1. Choose **Update** and look at the review: which version it goes from and to, where it comes from, how many roles, prompts, Skills and other files it changes, the files you changed that it replaces, and the files other groups use that change with it.
-2. Choose **Update** there to take it. Your changed version stays in the change history, and undoing brings it back.
+2. Choose **Update** there to take it. To have your changed version again, undo it.
 3. If you do not want it, choose **Skip this version** on the group's page. It is not offered again; newer ones still are.
 
 Some versions need a newer app. You are then offered the newest one your app can take; when there is none, the card only says **v1.7 needs a newer app**, with no button.
@@ -111,6 +114,17 @@ Some versions need a newer app. You are then offered the newest one your app can
 Official groups do not wait for a new app: a new version can be published on its own to the official catalog on the site, each one signed by the official publisher, and the app offers it only once the signature checks out. A new version that comes with an app update is only offered too.
 
 Only the shared base follows the app: the built-in templates, the prompts roles share, and Skills no group names. In a copy that follows the official one, such as **My Space**, files of this kind that you did not change take the new version by themselves after an app update. For the ones you or your Agents changed, the official version waits for you: a line under the working groups says **Shared files with a new official version: N**, and **Have a look** offers, for each file, **See what differs**, **Use the official one** or **Keep mine**.
+
+## Taking back a change
+
+On a group's page, **History** in the **Version** section lists what happened to it, newest first: which version was taken, what was changed, and whether you, the main assistant or the group itself changed it.
+
+- **Undo** puts the files of that change back as they were before it. The row stays, and **Put back** there makes the change again.
+- When the same files were changed again later, undo the later change first, one at a time. Undoing never overwrites something newer.
+- When other groups use those files too, the row says which ones change with it.
+- To get rid of a group you added or saved as your own, use **Remove…**. What an app update changed cannot be undone here.
+
+You can also ask the main assistant: it can list the latest changes and undo one.
 
 ## Where a group comes from travels with it
 

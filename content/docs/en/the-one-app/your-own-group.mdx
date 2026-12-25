@@ -5,13 +5,14 @@ description: "Write your trade's way of working down as a working group: start f
 
 A few rules do not need a group of their own: say "always do it this way" once, the main assistant [keeps it](./main-assistant#your-standing-rules), and every working group in this Space follows it. A group of your own is worth making when your way of working takes longer to tell: steps in a certain order, sample files or scripts, a list of things to check before anything is handed over. It is also worth making when colleagues, or others in your trade, should be able to work your way. From then on the main assistant hands that kind of work to it.
 
-You do not start from a blank page. Most of the time you take an existing group and change it until it fits your trade, and the main assistant can do the changing.
+You do not start from a blank page. Start from a group that is there and write down two things: what work goes to it, and how that work is done. Write them yourself, or have the main assistant write them from work already done.
 
 ## What a working group is made of
 
 | Part | What it says | Where to change it |
 | --- | --- | --- |
-| Description | What it takes on and what it does not. The main assistant chooses groups by this text | [Working-group templates](./capabilities/working-group-templates) |
+| Description | What it takes on and what it does not. The main assistant chooses groups by this text | Its own page: **Change**, beside **Guide to its work** |
+| Guide to its work | How your trade does this work. The group reads it before it starts and checks the result against it | The same place |
 | Roles | What each member is responsible for and which tools it holds | [Roles](./capabilities/roles) |
 | Skills | Ways of doing things, opened only when the work calls for them; they can carry scripts and sample files | [Skills and prompts](./capabilities/skills-and-prompts) |
 | Tools | Built-in tools, external tools connected to your own systems, and Plugins | [External tools (MCP)](./capabilities/mcp), [Plugins and Apps](./capabilities/plugins) |
@@ -22,27 +23,37 @@ All of this is changed in a Space of your own. A new install starts in **My Spac
 
 ## 1. Find a starting point
 
+- **Write one yourself.** On **Teams and tools**, choose **Add a working group**, then **Start…** under **Make one of your own**; see [below](#writing-one-yourself).
 - **Have the main assistant make it.** Just say so: "Set up a working group for the product photos that come in every week." When the General group has done the same kind of work for the third time, it also asks you once by itself; see [The group the main assistant makes](#the-group-the-main-assistant-makes) below.
-- **Start from one you have.** On **Teams and tools**, open **⋯ › Save as my own working group…** at the top right of a group's card. The original stays and keeps getting its updates; the copy is yours, and the two do not affect each other.
+- **Start from a group you use.** Open **⋯ › Save as my own working group…** at the top right of its card; an official group's page has it too, under **Make it work your way**. You write the same things as for one of your own, and the original stays and keeps getting its updates.
 - **Start from one somebody shared.** Add a group from the [working groups on the site](https://the-zeroth.com/en/groups), then save it as your own.
 - **Bring one from another tool.** Dify, Agent Spec and Microsoft Declarative Workflow files can be [imported as templates](./capabilities/working-group-templates#import-and-export).
 
 Begin with a single lead. Add a second member only when it can see something the lead cannot; see [When another Agent is worth it](../multi-agent-architecture/evolution).
 
+### Writing one yourself
+
+1. **Start from**: the skills and tools of that group come along. When in doubt, start from the General group.
+2. **Name**, such as "Tea ware listings".
+3. **What work goes to it**: a sentence or two on what it takes on and what it does not, such as "Photos and product pages for new tea ware, and putting them on sale. Returns do not go to it." The main assistant picks groups by this.
+4. **How that work is done**: the guide to its work; what to write is in [the next section](#2-write-down-how-your-trade-does-it). It can wait.
+
+Choose **Make it** and you are on the group's own page; from now on the main assistant can hand that work to it. Its name, description and guide are changed on this page, under **Guide to its work**, and the group works the new way from its next piece of work on.
+
 ### The group the main assistant makes
 
-It starts from the General group, or from another one you name. As with **Save as my own working group**, everything in the new group has a name of its own, its version starts at v1.0, and neither group affects the other. Two things are added:
+It starts from the General group, or from another one you name. As with one you write yourself, everything in the new group has a name of its own, its version starts at v1.0, and neither group affects the other. The two things to write, it writes for you:
 
 - **A description** that says which kind of work it takes. The main assistant hands that work to it from then on.
-- **A guide to the work**, written from the earlier pieces: how they were done and what you corrected, such as sizes, file names, where things go and what to check before handing over. It is a [Skill](./capabilities/skills-and-prompts) of this group's own, and the lead reads it before it starts; you can read it and change it.
+- **A guide to the work**, written from the earlier pieces: how they were done and what you corrected, such as sizes, file names, where things go and what to check before handing over. It is a [Skill](./capabilities/skills-and-prompts) of this group's own, and the lead reads it before it starts; you can read and change it on the group's page.
 
-Once the group is there, the main assistant tells you its name and what its guide holds, and the next piece of that work goes to it. Making it is in the change history and can be undone.
+Once the group is there, the main assistant tells you its name and what its guide holds, and the next piece of that work goes to it. If you do not want the group, remove it from its card; you can put it back later.
 
 Saying no loses you nothing: what you corrected stays in your standing rules, and the General group follows them next time as well. What a group of your own adds is that the way of working becomes a thing of its own, which you can read, change, test on past work and give to others.
 
 ## 2. Write down how your trade does it
 
-What is worth writing is what an outsider does not know and you keep correcting:
+Write it in the **Guide to its work**. What is worth writing is what an outsider does not know and you keep correcting:
 
 - **What counts as right**: sizes, formats, names, where things go, how many decimals.
 - **Which source wins**: which document is authoritative, and what to do when two of them disagree.
@@ -51,9 +62,9 @@ What is worth writing is what an outsider does not know and you keep correcting:
 
 Where you write it decides whether it works:
 
-- What holds for everything the role does goes into its prompt, as short as you can make it.
+- What holds every time this work is done goes into the guide. The group reads it before each piece of work, so keep it as short as you can.
 - What applies only to some of the work becomes a Skill, opened when it is needed. A rule that is always in view works even where it does not apply, and pulls other work off course.
-- What matters at the moment of passing work on goes into the handoff instructions of that connection.
+- With several roles, what concerns only one of them goes into its prompt; what matters at the moment of passing work on goes into the handoff instructions of that connection.
 
 You need not write it yourself. A group the main assistant made already has its guide. For any other, once a piece of work is the way you want it, tell the main assistant: "Write how this was done into a Skill of this group, and follow it next time."
 
@@ -78,8 +89,8 @@ If yours is no better than the General group, do not use it yet. The usual reaso
 
 - When you judge a delivery, use **Rework** to say exactly what is wrong. When the same thing goes wrong a second time, have the main assistant write it into a Skill of the group.
 - The [nightly review](./evolution#the-nightly-review) looks for places where real work kept getting stuck, makes small changes and lists them in the weekly report.
-- Every change is in the Space's change history, so one that made things worse can be undone.
+- Every change is on the group's page, under **History** in the **Version** section: who made it and what changed. When one made things worse, **Undo** puts it back as it was; see [Taking back a change](./capabilities/groups#taking-back-a-change).
 
 ## 6. Give it to others
 
-Share it on the site and you get a link; whoever opens it can add the group to their own The One. Share it as **Only you** first, add it to another Space as a trial, and then make it public. See [Share a working group](./capabilities/share-groups).
+Choose **Share…** on its page and you get a link; whoever opens it can add the group to their own The One. The guide goes up with it, so read it through first and take out what others should not see, such as what you pay or who your customers are. Share it as **Only you** first, add it to another Space as a trial, and then make it public. See [Share a working group](./capabilities/share-groups).
