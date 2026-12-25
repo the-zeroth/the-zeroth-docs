@@ -3,13 +3,13 @@ title: Model connections
 description: "Connect model services: the official connection, ChatGPT sign-in, API keys and custom providers, the check before saving, and what to do when one refuses."
 ---
 
-**Settings › Models and sign-in › Model connections** holds the connections that Agents send their model requests through: the official connection that comes with a The One membership, your ChatGPT sign-in, API keys for OpenAI, Anthropic and Google Gemini, and any compatible service, including models running on your own computer. A connection only gives access: which model an Agent uses, and through which connection, comes from the main model, a kind of work, its role, or the model you chose for one matter. See [Models](../capabilities/models).
+**Settings › Models and sign-in › Model connections** holds the connections that Agents send their model requests through: the official connection that comes with a The One membership, your ChatGPT sign-in, API keys for OpenAI, Anthropic, Google Gemini and TypeSafe, and any compatible service, including models running on your own computer. A connection only gives access: which model an Agent uses, and through which connection, comes from the main model, a kind of work, its role, or the model you chose for one matter. See [Models](../capabilities/models).
 
 ![Settings › Models and sign-in › Model connections with one connection of your own: a model service on this computer](/docs-assets/images/0.5/en/api-configuration-overview.png)
 
 ## What the page shows
 
-At the top are counts of your **Connections**, **OAuth** sign-ins and **Keys**. Below them comes the official connection, when your account has one, then **Connected**: every other connection with its provider, its protocol if it is a custom one, how it signs in (OAuth, API Key or No key) and its Base URL, with a mark on any that is disabled or still has no key. **Add connection**, at the top right, opens the list of providers.
+At the top is the official connection, when your account has one, then **Connected**: every other connection with its provider, its protocol if it is a custom one, how it signs in (OAuth, API Key or No key) and its Base URL, with a mark on any that is disabled or still has no key. **Add connection**, at the top right, opens the list of providers.
 
 Keys and sign-ins are kept on this computer, encrypted by the system. Spaces and model settings only refer to a connection; they never hold its key.
 
@@ -27,7 +27,7 @@ The connection's row shows **ChatGPT plan usage**: how much of each limit window
 
 ## API keys
 
-For OpenAI (Responses API), Anthropic (Claude Messages API) or Google Gemini, choose **Add connection**, then **Connect** on the provider, paste the key you created in its console and choose **Connect and save**. It is saved only once the service answers; see [Checked before saving](#checked-before-saving). To change the key later, choose **Update** on the connection's row; leaving the key field empty keeps the saved key.
+For OpenAI (Responses API), Anthropic (Claude Messages API) or Google Gemini, choose **Add connection**, then **Connect** on the provider, paste the key you created in its console and choose **Connect and save**. It is saved only once the service answers; see [Checked before saving](#checked-before-saving). To change the key later, choose **Update** on the connection's row; leaving the key field empty keeps the saved key. **TypeSafe / Jev** is connected the same way. Its model chooses among given options and tools and writes no text of its own, so do not use it as the main model.
 
 The Claude Code, Gemini CLI and Antigravity sign-ins of earlier versions were removed in 0.5.0; connect Anthropic or Gemini with an API key instead. See [The One 0.5.0 Release Notes](../../start/release-notes/0-5-0).
 
@@ -68,7 +68,7 @@ Connecting this way costs nothing and asks no model to reply, so it shows that t
 
 ## Request compression
 
-Connections that speak the OpenAI Responses protocol (an OpenAI API key, Sign in with ChatGPT, and custom providers set to **OpenAI Responses**) have a **Request compression** choice: on the row itself for a ChatGPT sign-in, and under **Update** for the others.
+Connections that speak the OpenAI Responses protocol (an OpenAI API key, Sign in with ChatGPT, and custom providers set to **OpenAI Responses**) have a **Request compression** choice: on the row itself for a ChatGPT sign-in; for the others, in the form when you add the connection, and later under **Update**.
 
 - **Auto (recommended)**: requests go out compressed first, and uncompressed from then on if the service does not accept it. This is the default.
 - **Always compress**: only for a service you know can unpack requests; when it cannot, the requests fail.
@@ -93,4 +93,4 @@ A provider can refuse in four ways, and each wants something different:
 - **It rejects the key or sign-in** (HTTP 401): the Agent in [All runs](./all-runs) says the connection **rejected its credentials**, with an **Open this connection** link. When a matter's working group runs into it, the strip of what waits for you above the conversation also shows a **Needs your sign-in** card, whose **Fix it in Settings** brings you to the connection (see [Waiting for you and deliveries](../needs-you)). Until you update the key or sign in again, requests through that connection stay on this computer instead of reaching the provider; the Agent keeps retrying by itself, and the connection is checked again every 30 minutes. A new key or sign-in lets requests through at once, and **Retry agents awaiting recovery** in a run's **Run controls** tries again right away.
 - **It denies access** (HTTP 403): the account may lack access to the model, or to the service from your region. The connection is not paused, and its card in Waiting for you says **Access denied**; check what the connection is allowed to use, or choose another model.
 - **The credit runs out**: when a key's credit limit or the account's balance is used up, the provider answers 402 or 403 and says which. That counts as usage used up, not as a rejected sign-in or denied access. The Agent keeps retrying by itself; the strip of what waits for you shows an **Out of credit** card, and the working groups on a matter's board and the Agent's conversation say so too. Add credit or raise the key's limit, or choose another connection, and the work carries on. The official connection's allowance comes from your membership, so its card and the other places offer **Open my subscription**, which opens your account's subscription page, where you can renew or upgrade your plan. Once the official connection's allowance is used up, the account disables its key, so the provider rejects the key (HTTP 401). The One then asks your account how much is left: with 0% left it reads as the allowance used up, with a link to the subscription page; with some left it is a rejected key or sign-in as above.
-- **Its policy blocks the request**: the Agent shows **The model provider blocked this request**, and the Agent Roster marks it **Needs action**. The same request is not sent again by itself, and **Recover all** and **Retry agents awaiting recovery** skip it. Edit the task to make clear what you are authorized to do, use an applicable, authorized model connection, or cancel the task. A changed request or another connection goes out as usual.
+- **Its policy blocks the request**: the Agent shows **The model provider blocked this request**, and the Agent roster marks it **Needs action**. The same request is not sent again by itself, and **Recover all** and **Retry agents awaiting recovery** skip it. Edit the task to make clear what you are authorized to do, use an applicable, authorized model connection, or cancel the task. A changed request or another connection goes out as usual.
