@@ -55,7 +55,8 @@ You can undo at four sizes:
 
 Every undo shows a preview first, and nothing is touched until you confirm:
 
-- files go back to how they were before the first change in what you chose, and files an Agent created are removed;
+- files go back to how they were before the first change in what you chose: what an Agent created is removed, what it changed or deleted is put back, and what it moved or renamed goes back to its place, even when it was too large for a copy;
+- a file that is not an Agent's own and cannot go back stays where it is, with the reason beside it;
 - a file changed again since is left alone, unless you tick **Put these back too (overwrites the later changes)**;
 - a file whose copy was not kept, or has expired, is reported as such rather than guessed.
 
