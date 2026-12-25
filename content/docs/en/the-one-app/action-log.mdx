@@ -67,6 +67,8 @@ The undo is itself recorded under **Undos**, where **Undo this undo** puts the f
 
 The copies live in the app's trash for 7 days, then are removed automatically. When the disk is nearly full (under 5 GB free, protection mode), only 1 day is kept, oldest first out. On disks that can clone files, such as a Mac's APFS, a copy shares disk space with the original until the original changes (for files up to 4 GB); elsewhere The One makes a full copy of files up to 64 MB, or up to 1 MB in protection mode. **Settings › Data and undo › Storage** shows how much the action log and its trash take.
 
+Full copies may take 50 GB together, and never more than a tenth of the disk they are on; copies that share space with the original do not count. Over that, large files an Agent saw but nobody changed go first, then the oldest; a file an Agent changes still gets its copy. A copy that was dropped or not made for this reason says **trash was full**.
+
 ### What undo does not cover
 
 - **Actions that left this computer**: payments, pushes, emails, publishes, deploys, remote commands and requests that sent data, forms an Agent submitted in the browser included. They go ahead as usual and are marked on the run ("Happened outside this computer, cannot be undone"). When a payment, push, email, publish or deploy really happens, The One tells you at once: one system notification, and a line **Outside actions that cannot be taken back** under the strip above the conversation (see [The strip above the conversation](./main-assistant#the-strip-above-the-conversation)). The [Weekly report](./weekly) lists them under **Actions that cannot be taken back**. Tests and rehearsals are not told, and the weekly report only counts them.
