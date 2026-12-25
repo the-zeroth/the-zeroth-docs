@@ -24,15 +24,15 @@ The official Space is read-only, so templates are changed in a Space you can edi
 
 The toolbar above the canvas holds, in order: the template's default model, **+** (**Add node**), ⚡ (**Validate Graph**) and **Save**. With a node or edge selected, a bin appears as well. **+**, ⚡ and the bin are icons only; hover over one to see its name.
 
-1. Above the list (**Graphs**), choose **New Graph**. Give it a **Blueprint ID**, which is the name the main assistant and the template's file use, and a **Description**.
-2. Add nodes with **+**. Every node is a live Agent and must be bound to a role: select the node and choose its **Role** in the **Node Inspector**. See [Roles](./roles). New nodes are called `agent_1`, `agent_2` and so on; give one a name you will recognise under **Node ID**, and the edges attached to it follow. The node ID is the Agent's name in a run: handoffs and model choices refer to it.
-3. In the same inspector, **Custom System Prompt (Append)** adds text after the role's own prompt for this node only, so one role can play different parts in different templates. **Node Plugins** adds whole Plugins to this node alone; Plugins the node already gets from its role or from the whole template keep a badge that says where they come from.
+1. Above the list (**Graphs**), choose **New Graph**. Give it a **Graph ID**, which is the name the main assistant and the template's file use, and a **Description**.
+2. Add nodes with **+**. Every node is a live Agent and must be bound to a role: select the node and choose its **Role** in the **Node inspector**. See [Roles](./roles). New nodes are called `agent_1`, `agent_2` and so on; give one a name you will recognise under **Node ID**, and the edges attached to it follow. The node ID is the Agent's name in a run: handoffs and model choices refer to it.
+3. In the same inspector, **Custom system prompt (appended)** adds text after the role's own prompt for this node only, so one role can play different parts in different templates. **Node Plugins** adds whole Plugins to this node alone; Plugins the node already gets from its role or from the whole template keep a badge that says where they come from.
 4. Connect two nodes by dragging from one node's output to the other's input, then select the edge and write its handoff text (below).
-5. Choose **Apply Changes** in the inspector, then **Save** (Cmd/Ctrl+S). What you change in the inspector is saved only once you have applied it.
+5. Choose **Apply changes** in the inspector, then **Save** (Cmd/Ctrl+S). What you change in the inspector is saved only once you have applied it.
 
 The menu in the toolbar is the template's default model: a kind of work (or a configuration saved earlier) for every node whose role names no model of its own. **Follow the main model** leaves those nodes on the main model. For how it ranks against a role's model and a run's, see [Models](./models#which-model-wins).
 
-To delete a node or an edge, select it and choose the bin in the toolbar, or press Delete. A node goes with its edges, and the edge inspector also has **Delete Edge**. To delete a whole template, hover over it in the list, choose ✕ and confirm.
+To delete a node or an edge, select it and choose the bin in the toolbar, or press Delete. A node goes with its edges, and the edge inspector also has **Delete edge**. To delete a whole template, hover over it in the list, choose ✕ and confirm.
 
 The pencil next to the template's name edits its ID and description. **Start a task** runs the template once, outside any matter, the way **New run** does in All runs: handy for trying it out. The run opens in [All runs](../settings/all-runs).
 
@@ -42,7 +42,7 @@ The pencil next to the template's name edits its ID and description. **Start a t
 
 The **entry** is the node that takes the work first: work given to the template reaches it before anyone else. On the canvas it wears an **Entry** tab on its top edge. A template records which node is its entry; when the editor saves a template that has none yet, it records the first node on the canvas, usually the one you added first.
 
-To make another node the entry, select it and choose **Make this the entry node** under **Entry node** in the **Node Inspector**, then save. Renaming the entry node's **Node ID** keeps it the entry. Delete the entry node and the entry moves to another node, with a notice that says which: **The entry moved to “…”**. If a template's file names an entry node it does not have, the toolbar says **Entry “…” is missing** and no node wears the tab; make one of its nodes the entry and save.
+To make another node the entry, select it and choose **Make this the entry node** under **Entry node** in the **Node inspector**, then save. Renaming the entry node's **Node ID** keeps it the entry. Delete the entry node and the entry moves to another node, with a notice that says which: **The entry moved to “…”**. If a template's file names an entry node it does not have, the toolbar says **Entry “…” is missing** and no node wears the tab; make one of its nodes the entry and save.
 
 **Validate Graph** (⚡) checks the saved version, so save first. It shows **Validation passed**, or how many errors and warnings it found, such as **Errors: 2 · Warnings: 1**, and then **Validation results** opens under the toolbar; choose the count to hide or show it again. Each finding says what is wrong and what it points at, the whole Graph, a node or an edge. Choose a finding about a node or an edge to select it on the canvas.
 
@@ -59,7 +59,7 @@ Edges are not a fixed pipeline. An edge from A to B is permission: it lets A han
 - Without an edge, A cannot hand work to B. A lead that holds the graph tools can still start any node to work beside it, and a lead with a TaskBoard sends tasks to worker nodes that have no edges at all. Agents can also add an edge while they run.
 - The Agent that hands off sees, in its instructions, each node it may hand to, with that role's description and the edge's text.
 
-That last point is why the edge's text matters. The **Transition description (handoff instruction)** in the **Edge Inspector** is what the sending Agent reads at the moment of handoff, so write it in full: when to hand off, what to pass along, and what the other side should produce. For example: "Once the review passes, hand the full plan, the API contracts and the data model to the developer and ask for runnable code with tests." The more specific it is, the more accurately the two work together.
+That last point is why the edge's text matters. The **Transition description (handoff instruction)** in the **Edge inspector** is what the sending Agent reads at the moment of handoff, so write it in full: when to hand off, what to pass along, and what the other side should produce. For example: "Once the review passes, hand the full plan, the API contracts and the data model to the developer and ask for runnable code with tests." The more specific it is, the more accurately the two work together.
 
 ## Import and export
 

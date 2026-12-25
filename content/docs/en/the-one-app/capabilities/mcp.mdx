@@ -3,19 +3,19 @@ title: External tools (MCP)
 description: "Connect MCP servers so roles can reach outside services and data: local and remote servers, sign-in, panels, long calls and which role gets what."
 ---
 
-**External tools (MCP)** is where a Space connects [Model Context Protocol](https://modelcontextprotocol.io) servers: programs and services that give Agents tools, data and panels beyond the built-in ones. This page defines each connection; a role's **MCP Servers** setting decides which Agents use it.
+**External tools (MCP)** is where a Space connects [Model Context Protocol](https://modelcontextprotocol.io) servers: programs and services that give Agents tools, data and panels beyond the built-in ones. This page defines each connection; a role's **External tools** setting decides which Agents use it.
 
 Open it from **Teams and tools › External tools (MCP)**. The page is called **External tools (MCP)** too, and its tab above the editors' lists is **External tools**.
 
 ## Add a server
 
-Choose **Add Server**. The form, **Connect to Custom MCP**, starts with the **Name**: the server's ID, which roles refer to, so it cannot be changed after saving. A display name is optional. Then pick how The One reaches the server.
+Choose **Add server**. The form, **Connect a custom MCP server**, starts with the **Name**: the server's ID, which roles refer to, so it cannot be changed after saving. A display name is optional. Then pick how The One reaches the server.
 
 **STDIO** runs a program on this computer:
 
-- **Launch Command** and **Arguments**, for example a command that starts with `npx`.
-- **Environment Variables** to hand to the program, and **Environment Passthrough** for variables it should receive from The One's own environment. Few can come through that way; see **Secrets and sharing** below.
-- **Working Directory**. Without one, the server gets a folder of its own in the app's data, so its scratch files stay out of your projects.
+- **Launch command** and **Arguments**, for example a command that starts with `npx`.
+- **Environment variables** to hand to the program, and **Environment passthrough** for variables it should receive from The One's own environment. Few can come through that way; see **Secrets and sharing** below.
+- **Working directory**. Without one, the server gets a folder of its own in the app's data, so its scratch files stay out of your projects.
 
 A STDIO server runs with your user account's rights: it can read and change files, use the network and start other programs. The page marks it **Full local access**; the environment settings only decide which values it receives and are not a sandbox.
 
@@ -26,12 +26,12 @@ You do not need Node installed for servers started with `npx` or `node`: The One
 **Streamable HTTP** connects to a server on the network:
 
 - **URL** of the server.
-- **Headers**, such as an API key the service asks for, plus **Headers from Environment Variables** and **Bearer Token Environment Variable**; see **Secrets and sharing** below for where those variables come from.
+- **Headers**, such as an API key the service asks for, plus **Headers from environment variables** and **Bearer token environment variable**; see **Secrets and sharing** below for where those variables come from.
 - **OAuth 2.1 / PKCE** for a server that asks you to sign in (below).
 
-When you save, The One discovers the server's tools; if that fails, the server is saved anyway and you can try again later. Each row in the list shows how the server is reached, its number of tools (expand it to read them) and **Discover Tools**, which lists them again, for example after the server changed. **Source** shows the server's file with secret-looking values masked.
+When you save, The One discovers the server's tools; if that fails, the server is saved anyway and you can try again later. Each row in the list shows how the server is reached, its number of tools (expand it to read them) and **Discover tools**, which lists them again, for example after the server changed. **Source** shows the server's file with secret-looking values masked.
 
-MCP servers that come with the Plugins this Space uses are listed here too, beside the Space's own. The Plugin owns them, so they cannot be changed or deleted on this page (see **MCP servers inside Plugins** below).
+MCP servers that come with the Plugins this Space uses are listed here too, beside the Space's own. The Plugin owns them, so manage them from the Plugin (see **MCP servers inside Plugins** below).
 
 The official Space is read-only. This page does not warn you first, but adding, saving, discovering tools or deleting there is refused with an error that asks you to copy the Space (see [Spaces](./definition-spaces)).
 
@@ -47,9 +47,9 @@ For a remote server that needs a sign-in, check **OAuth 2.1 / PKCE** ("Enable br
 - **OAuth loopback redirect URI**: where the sign-in returns, `http://127.0.0.1:33418/callback` unless the service needs another.
 - **OAuth client secret environment variable** and **Existing access / refresh token environment variables** are rarely needed, and the variables they can read are limited; see **Secrets and sharing** below.
 
-When you save the server, or later choose **Discover Tools**, its sign-in page opens in your browser. The tokens are stored encrypted on this computer, never in the Space.
+When you save the server, or later choose **Discover tools**, its sign-in page opens in your browser. The tokens are stored encrypted on this computer, never in the Space.
 
-An Agent's call never opens a sign-in by itself. When a saved sign-in stops working, the Agent is told so and goes another way or asks you; sign in again with **Discover Tools** on the server.
+An Agent's call never opens a sign-in by itself. When a saved sign-in stops working, the Agent is told so and goes another way or asks you; sign in again with **Discover tools** on the server.
 
 ![A Streamable HTTP server with OAuth sign-in](/docs-assets/images/0.5/en/mcp-oauth.png)
 
@@ -71,7 +71,7 @@ Prefer a Plugin when a tool needs code, settings or keys you would otherwise set
 
 ## Give servers to roles
 
-In a role's editor, **Capabilities › MCP Servers** decides which servers its Agents use: **All** for every server in the Space, including those of the Plugins it uses and ones added later, which reach the Agent from its next turn, or **Custom** to pick them ([Roles](./roles)). An Agent can also add a server of the Space to itself while it works.
+In a role's editor, **Capabilities › External tools** decides which servers its Agents use: **All** for every server in the Space, including those of the Plugins it uses and ones added later, which reach the Agent from its next turn, or **Custom** to pick them ([Roles](./roles)). An Agent can also add a server of the Space to itself while it works.
 
 In the official Space and in your copies of it, the main assistant gets every server, so a server you add reaches it from its next turn. Team roles get only the servers their work needs.
 
@@ -107,7 +107,7 @@ Panels are isolated: they cannot reach the app, your files or the app's tokens, 
 
 A server's settings are a file in the Space's `mcp_servers` folder. When you export the Space, values that may be secrets are removed from these files, so the person who receives it fills in their own. An exported or shared working group carries no server settings, only the names of the servers it uses; a Space that lacks them cannot add the group (see [Add and update working groups](./groups)). Sign-in tokens never leave this computer. See [Spaces](./definition-spaces).
 
-Put a key a server needs straight into **Headers** or **Environment Variables**, or use an OAuth sign-in. The fields named after environment variables (**Environment Passthrough**, **Headers from Environment Variables**, **Bearer Token Environment Variable** and the two OAuth ones) read the environment of The One's own background process. In the desktop app that holds only a few system variables such as `HOME`, `PATH` and `LANG`; variables you export in a shell profile such as `~/.zshrc` never reach it.
+Put a key a server needs straight into **Headers** or **Environment variables**, or use an OAuth sign-in. The fields named after environment variables (**Environment passthrough**, **Headers from environment variables**, **Bearer token environment variable** and the two OAuth ones) read the environment of The One's own background process. In the desktop app that holds only a few system variables such as `HOME`, `PATH` and `LANG`; variables you export in a shell profile such as `~/.zshrc` never reach it.
 
 ## Protocol versions
 

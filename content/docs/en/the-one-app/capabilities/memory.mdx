@@ -43,7 +43,7 @@ Besides memory, a Space keeps one more thing for you: how you said you want work
 Recall ranks by meaning when an embedding model is available, so a question in Chinese can find a memory written in English; without one, it ranks by keywords. **Settings › Data and undo › Memory recall** shows the model **In use** and lets you choose another under **Embedding model**:
 
 - **Automatic (recommended)**: the first that works of an Ollama or LM Studio embedding model on this computer, the embeddings API of your default provider, and the built-in model.
-- **Built-in model**: `embeddinggemma-300m`, about 218 MB, downloaded the first time it is needed and then run on this computer's CPU, with no API and no network. Until the download finishes, results rank by keywords. `bge-m3`, about 586 MB, is the other built-in choice.
+- **Built-in model**: `embeddinggemma-300m`, about 207 MB, downloaded the first time it is needed and then run on this computer's CPU, with no API and no network. Until the download finishes, results rank by keywords. `bge-m3`, about 558 MB, is the other built-in choice.
 - **Provider connection**: an API-key connection, or a custom server that takes no key. The text of memories and notes is sent to that provider.
 - **Custom address**: any OpenAI-compatible embeddings address that needs no key, such as Ollama on this computer.
 - **Off**: keywords only.

@@ -13,11 +13,11 @@ Text in an Agent's standing context acts on everything it does, even where it do
 
 ## Prompts
 
-Choose **New Prompt**, give it a **Name** and write the **Content** in Markdown. The name becomes the prompt's resource alias, `@profiles/<name>.md`. When the list grows, **New folder** above it groups prompts: drag one into a folder to move it.
+Choose **New prompt**, give it a **Name** and write the **Content** in Markdown. The name becomes the prompt's resource alias, `@profiles/<name>.md`. When the list grows, **New folder** above it groups prompts: drag one into a folder to move it.
 
-To use a prompt, mount it in a role: **Prompts › Structured Prompt** in the role's editor. A role can mount several, and one prompt can be mounted by many roles. Every role in the official Space mounts the shared `Agents' cognition`, for example, so the whole Space's working approach changes in one place.
+To use a prompt, mount it in a role: **Prompts › Structured prompt** in the role's editor. A role can mount several, and one prompt can be mounted by many roles. Every role in the official Space mounts the shared `Agents' cognition`, for example, so the whole Space's working approach changes in one place.
 
-Do not cram everything into one large prompt. Small, reusable pieces combine better, and the role's own **Extra Prompt** covers what is particular to it.
+Do not cram everything into one large prompt. Small, reusable pieces combine better, and the role's own **Extra prompt** covers what is particular to it.
 
 ![The prompt editor](/docs-assets/images/0.5/en/skills-and-prompts-prompt-editor.png)
 
@@ -27,7 +27,7 @@ A Skill is a folder: a `SKILL.md` file whose header gives the Skill's `name` and
 
 How an Agent uses one: each of its role's Skills shows in its context as a collapsed card with the name and description. When the work calls for a Skill, the Agent opens it, and the instructions, package details and file list enter its context; when it collapses the card, they leave again. A role can therefore carry many Skills at little cost. The description decides whether a Skill is opened at all, so write it as when to use the Skill, not as a title.
 
-To write one, choose **New Skill**. The **Skill ID** matches the `name` in `SKILL.md`; **Package Files** lists the files in the folder, and each one opens for editing. Saving `SKILL.md` checks its header against the specification.
+To write one, choose **New Skill**. The **Skill ID** matches the `name` in `SKILL.md`; **Package files** lists the files in the folder, and each one opens for editing. Saving `SKILL.md` checks its header against the specification.
 
 To give Skills to a role, use **Capabilities › Skills** in the role's editor: **All** for every Skill in the Space, including later ones, or **Custom** to pick them.
 
@@ -37,7 +37,7 @@ You do not have to write Skills by hand: the main assistant, the nightly review 
 
 ## Import Skills
 
-**Import Skill**, the button next to **New Skill**, brings Skills that others wrote into the Space.
+**Import**, the button next to **New Skill** (its tooltip says **Import Skill**), brings Skills that others wrote into the Space.
 
 1. Under **Source**, enter a Git repository (an address starting with `https://`, `ssh://` or `git@`) or the absolute path of a folder on this computer. Or use **Choose package** to pick a `.zip` or `.skill` file of up to 100 MB.
 2. If the source holds several Skills, name the one you want under **Skill (optional)**, or check **Import all**.
