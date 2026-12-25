@@ -1,6 +1,6 @@
 ---
 title: The One 0.5.8 Release Notes
-description: In 0.5.8 the main assistant carries a request of several steps through, giving each step to the group made for it, and offers a working group of your own when the same work comes back a third time. Models behind relays, gateways and local servers think as deep as you chose, use the prompt cache and compact long tasks. Coding tools find The One's tools even when it is opened after them. Released together on macOS, Windows and the Linux server.
+description: In 0.5.8 the main assistant carries a request of several steps through, giving each step to the group made for it, and offers a working group of your own when the same work comes back a third time. Connecting a model service takes a key or an address, you can try it first, and models behind relays think as deep as you chose. Work on a matter goes on by itself after you reopen the app. Released together on macOS, Windows and the Linux server.
 ---
 
 These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../linux-server) 0.5.8 released with it. It follows [0.5.7](./0-5-7). One change affects usage, so please note it when you upgrade: models reached through a relay, a gateway or a local server now really think as deep as you chose. See [Relays, gateways and local models](#relays-gateways-and-local-models).
@@ -37,7 +37,22 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - Work in progress on a matter goes on by itself after you open the app again, whether you quit it, it crashed or the computer restarted. Every piece used to wait for you to choose **Resume all**. Other tasks and your conversations with the main assistant still ask you first, and so does work left for more than a week. To have everything go on by itself, or everything ask you first, use **Settings › General**; if you had set the old switch, your choice stays. See [It stays alive](../../multi-agent-architecture/single-agent#it-stays-alive).
 - A trigger that comes due after the app is opened again, and work queued for a group that is at rest, now start by themselves. They used to stand still until you sent that group a message; what stood still before the update starts by itself too.
 - When the app closed while an Agent was waiting to retry a failing model service, its task is now counted under **Interrupted tasks**, and **Resume all** goes on with it. It used to be left out, and stayed where it was.
+- Commands an Agent has running, such as the local server behind a preview, now end with the app. When the Agent wakes, it is told which ones, and starts again those it still needs. On macOS and Linux they used to stay behind and hold their ports; nobody could reach them after the next start, and the Agent believed the preview was still up.
 - A group that has finished its work reads **Waiting for wake-up** in **All runs**, no longer **Frozen**. What you paused, or stopped with the emergency stop, still waits for you.
+
+## Connecting a model service
+
+- Adding a connection starts with whose service it is. The makers of models, OpenRouter and Vercel ask only for a key; another relay or a server of your own asks for the address and key it gave you; Ollama and LM Studio on this computer mostly ask for nothing. The address may end in `/v1` or not: as it saves, The One finds the one that works and asks which formats the service takes, at no cost. Before, an address slightly off or the wrong format did not work, and finding the right one was up to you. See [Model connections](../../the-one-app/settings/api-configuration).
+- One connection to a relay now serves every maker's models: OpenAI's reasoning models over Responses, Claude over Anthropic Messages, the rest over Chat. A connection used to have one format for all of them; a model in the wrong one got no tools or lost its thinking depth, and the same relay had to be added several times. Connections you already have stay as they are; to let one choose by itself, choose **Edit** and set **API format** under **More settings** to **Automatic**.
+- That a service connects does not mean Agents can do everything there. Every connection now has **Try it**: pick a model and see whether it answers, uses tools, follows the thinking depth, reads pictures, and how much it reads at once, with what to do where it falls short. It runs only when you press it and sends at most 7 short requests.
+- When you choose a model and The One does not know how much it reads at once, or that is too little for Agents, a line beside it says so, and you can enter the right figure there.
+- What a service has refused, such as pictures or a thinking depth, The One remembers for 30 days and leaves out of later requests. You can now see what it remembers, and **Forget these** has it try again once the service has changed.
+- The advanced model settings now say in plain words what each one does.
+
+## The teams' models, or your own
+
+- The official teams were tuned for GPT-6.3 Astra and name it. When you choose another main model and a service you connected can run Astra, the app now asks which of the two should run; both answers say where it runs and who bills for it, and you can change it any time in **Settings › Models and sign-in › Models**. The teams used to run on Astra all the same, which only the Models page showed. See [Two sets of settings, and which one is in use](../../the-one-app/capabilities/models#two-sets-of-settings-and-which-one-is-in-use).
+- When your relay, your gateway or your own OpenRouter key has the model the teams name, the teams can now run on it there too. That is yours to choose: until you do, everything is as before the update, and nothing moves there by itself.
 
 ## Relays, gateways and local models
 
@@ -65,26 +80,44 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - When an Agent waits for you to choose on a card and you simply write to it, it stops waiting for the card and reads your words at once. They used to wait for up to five minutes.
 - While a window waits for a key or a sign-in, the main assistant can still talk with you and go on with other work, and picks the thread up once you are done. It used to stand still as long as the window was open.
 
+- A working group that has asked you something and has nothing else to do now rests until you answer. It could only say that it was done, or ask again, which left two cards for one question.
+
 ## What you see is what is happening
 
 - In **All runs**, **Executing** counts only runs where an Agent is at work, no longer those at rest.
 - On the Panorama and a matter's page, a command that has run for more than a quarter of an hour still says that it runs. It used to read as thinking.
 - A working group's page says what each Agent is doing in one place, no longer at work above and at rest below.
+- Teams and tools says of each group's matters whether it works on them, waits for you or did not finish them. Any group with a matter in hand used to read as working.
+- The Browser page says of each tab who is using it, and a tab an Agent works in carries a dot. While one tab was busy, every other tab, your own included, used to say that an Agent was working in it.
 - In the main assistant's conversation, deliveries and questions you have dealt with lose the colour of something that waits for you.
 - The numbers in the weekly report agree with each other: new runs that triggers started and the tasks they brought are counted apart, and beside how often you were asked stands how much was delivered in the same days.
 - External tools and Skills that come from a Plugin say which one, and can be looked at but not changed there. They used to look editable and refuse to be saved. In the official Space, the external tools page asks you to copy the Space first, like the other pages.
-- A team imported from another tool keeps its name and its Agents' names, in any language. A working group you gave a name goes by it everywhere.
+- A model whose price is not known says **Unknown price** instead of $0. Where a service reports the cost itself, that is what counts.
+- A team imported from another tool keeps its name and its Agents' names, in any language. A working group you gave a name goes by it everywhere, and Plugins, external tools and model connections are shown by name, no longer by a long id.
+- After you change the interface language, your earlier messages no longer show a line above them that was meant for the Agent.
+- Times are written on a 24-hour clock in the interface's language, also in the fields that ask for a date or a time. A Chinese interface used to show some of them in English.
+
+## Updating, removing and copying a working group
+
+- When a working group has a new version, the review says how many roles, prompts and Skills it changes.
+- When you remove a group, the triggers that would still hand work to it are named as well. They used to fail when their time came, and nothing had said so.
+- Saving a group as your own takes a few seconds. When the site could not be reached, the window used to stay busy for close to a minute.
 
 ## Other changes
 
+- The main assistant keeps the tools it hardly uses put away and fetches one when it needs it. At the start of a conversation each of its steps carries a fifth less; in our side-by-side runs of the same requests, the cost was 13% to 22% lower and the results were no worse.
 - When a model service is busy and requests queue, replies to you go first and upkeep such as naming a run goes last; the conversation says how many requests are ahead. An Agent you pause while it waits in the queue stops at once.
 - Condensing a very long history while the service is busy no longer starts over every ten minutes.
+- An Agent that calls a tool by a wrong name is told which ones come closest, and an error that keeps coming back is pointed out again after a while. It used to be pointed out once, and some Agents tried hundreds of times for nothing.
 - While a command is running, **All runs** says **running** and its output keeps coming. The output used to stop after its first lines, sometimes under a note that the command was done.
 - The tray menu and the count of times you were needed in the weekly report include only what is yours to handle; questions a program handles for work it gave are left out.
-- **Settings → Data and undo → Storage** has two new rows: **Working notes and scratch files**, and **Python and its packages**.
+- On a computer without an OpenRouter connection, the app reads OpenRouter's public model list only when it cannot find out otherwise how much a model reads at once. It used to read it every five minutes.
+- Columns, buttons and words that a small window cut off are whole again, and menus no longer show the page through them.
+- **Settings → Data and undo → Storage** has three new rows: **Working notes and scratch files**, **Pictures of file pages**, and **Python and its packages**.
 
 ## Linux server
 
 - Going on through several steps, the handling of relays and local models, and the changes to `the-one` are the same on the server. After the server restarts, work in progress on open matters goes on by itself too.
 - Where the machine has no Python, the one the groups use is downloaded into `team-python/` in the data folder; where it has no Node, they use the one in the bundle. Start the server with `THE_ONE_TEAM_PYTHON=off` and the groups use only what the machine has.
+- `the-one-server model use space` has the groups run on the models the official Space names, `model use computer` on the ones in your `settings.json`. The choice is kept there as `models_from`; a server of 0.5.7 or earlier does not know it and does not start with it, so remove it before you go back. See [Linux server](../linux-server).
 - In the credentials file, a connection's `metadata` can fix these, which is not needed as a rule: `reasoningField` (the field that carries the thinking depth), `outputLimitField` (the field that carries the output limit), `keyHeader` (how the key is sent) and `promptCaching` (`false` turns prompt caching off).
