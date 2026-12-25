@@ -19,7 +19,7 @@ Choose **Add server**. The form, **Connect a custom MCP server**, starts with th
 
 A STDIO server runs with your user account's rights: it can read and change files, use the network and start other programs. The page marks it **Full local access**; the environment settings only decide which values it receives and are not a sandbox.
 
-Once started, a STDIO server keeps running between calls, and every Agent and working group shares that one process: a server that keeps state shows the same state to all of them. Chrome DevTools in Spaces copied before 0.5.3 is the exception, with one process per working group (below); the form has no setting for this.
+Once started, a STDIO server keeps running between calls, and every Agent and working group shares that one process: a server that keeps state shows the same state to all of them. Chrome DevTools in older copies of the official Space is the exception, with one process per working group (below); the form has no setting for this.
 
 You do not need Node installed for servers started with `npx` or `node`: The One uses your computer's Node when there is one, and its own otherwise. On a Mac, commands installed with Homebrew, nvm or Volta are found even when you open the app from the Dock. Node is the only runtime The One brings: a server started with a command such as `uvx`, `python` or `docker` needs that command installed on your computer.
 
@@ -57,9 +57,9 @@ An Agent's call never opens a sign-in by itself. When a saved sign-in stops work
 
 The official Space ships one server, **Your Chrome**. It connects to the Google Chrome you are running (144 or later), so Agents can use the sites you are signed in to there, such as a Google account or your company's systems. Open `chrome://inspect/#remote-debugging` in Chrome and turn on remote debugging; Chrome then asks you each time it connects. Every working group shares the one connection, and there is no extension to install and nothing to pair. When Chrome is not running or remote debugging is off, the error the Agent gets says so, and it can tell you. Its package comes with The One, so it needs neither Node nor a download.
 
-In the official Space, the main assistant gets every server, this one included. Other roles do not use it to browse: they use the Agents' own [browser](../browser), and the roles that used the Chrome DevTools server before 0.5.3 use the browser now. Copying the official Space copies the server too; a new, empty Space does not have it.
+In the official Space, the main assistant gets every server, this one included. Other roles do not use it to browse: they use the Agents' own [browser](../browser). Copying the official Space copies the server too; a new, empty Space does not have it.
 
-Spaces copied before 0.5.3 do not follow official updates, so they keep the earlier **Chrome DevTools** server: it opens a Chrome of its own on your computer, with a process and browser profile per working group, so one group never acts on another group's pages, and the same roles as before use it.
+Spaces copied before the Agents had a browser of their own do not follow official updates, so they keep the earlier **Chrome DevTools** server: it opens a Chrome of its own on your computer, with a process and browser profile per working group, so one group never acts on another group's pages, and the same roles as before use it.
 
 Controlling the desktop and other apps is not a server in the Space: it is the **Computer Use** Plugin.
 

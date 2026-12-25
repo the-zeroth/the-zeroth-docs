@@ -28,7 +28,7 @@ A Plugin is installed on this computer once and checked against the signed catal
 - Removing a Plugin from this computer deletes its files and frees the disk they took.
 - When an installed Plugin no longer reads (for example because its install record or files are damaged), only that Plugin is left out, and the others work as before; **Installed** shows it as a problem, with **Remove**, after which you can install it again. A local copy that does not read shows as a problem too, with **Open Plugins folder**.
 
-The first start after upgrading from 0.5.2 or earlier moves the Plugins installed before into the library at the versions they had, without downloading again when their archives are still there. The old folders are kept for a week, then deleted.
+If your version of the app had no Plugin library yet, the first start after the update moves the Plugins installed before into it at the versions they had, without downloading again when their archives are still there. The old folders are kept for a week, then deleted.
 
 ## The Plugins page
 
@@ -45,12 +45,12 @@ A row opens the Plugin's details, with **Overview**, **Components** and **Settin
 
 Choose **Install Plugin** on a Plugin's row in the library. The One first reads what the change would do, then asks you once in a system dialog: which version of which Plugin, which Plugins it needs that come along, which components are not for this computer and are left out, and how much is downloaded; when there are executable components, it says they run with your user permissions when an Agent uses them (**Full local access**). Installing checks and stores the Plugin files; it does not run Plugin code.
 
-Once you confirm, a panel at the top of the Plugins page follows the change: which component is downloading and how far along it is, with **Cancel**. When it is done, it gives each Plugin's result, such as **Installed 0.5.3**.
+Once you confirm, a panel at the top of the Plugins page follows the change: which component is downloading and how far along it is, with **Cancel**. When it is done, it gives each Plugin's result, such as **Installed 1.3.0**.
 
 Open a Plugin in **Installed** for the rest:
 
 - **Update** moves it to the newer version in the library.
-- **Switch back to …** (under **Settings**, for example **Switch back to 0.5.2**) returns to the version this computer kept, without a download.
+- **Switch back to …** (under **Settings**, for example **Switch back to 1.2.0**) returns to the version this computer kept, without a download.
 - **Remove from this device** (under **Settings**) deletes the Plugin. Agents that use it run without it until it is installed again; the roles, templates and references to it in your Spaces stay.
 
 Each of these is confirmed once in a system dialog too. When a version has no package for this computer, its details say so and ask you to choose another version.
