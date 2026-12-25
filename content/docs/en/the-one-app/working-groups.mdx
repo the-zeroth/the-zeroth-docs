@@ -46,7 +46,7 @@ Its buttons are **Talk to this group** and **Pause** or **Resume**, and, when th
 
 ## All groups at once
 
-To see what the groups on all your matters are doing, open **Panorama** in the sidebar. Each open matter gets a column, and each working group in it is drawn as a small graph of its template: one row per Agent, saying whether it is thinking, calling a tool, waiting on someone or in error, with arrows for who hands work to whom. Click an Agent for its details, or a group's name for the matter's theater. See [Panorama](./panorama).
+To see what the groups on all your matters are doing, open **Panorama** in the sidebar. Each matter that waits for you, is at work or is in trouble gets a column, and each working group in it is drawn as a small graph of its template: a dot per Agent, with its name and whether it is thinking, calling a tool, waiting on someone or in error, and arrows for who hands work to whom. Click an Agent for its details, or a group's name for the group's own page. See [Panorama](./panorama).
 
 **See what each group is doing now** on Teams and tools opens Panorama too. For one matter's groups, open the matter: on its page, under what waits for you, each of its groups draws its Agents now, as on Panorama (see [The board](./matters#the-board)).
 
@@ -104,15 +104,15 @@ Work passes between the Agents of a group in five ways:
 - **TaskBoard**: tasks are planned in layers, each with a worker and an Agent that checks it. The tasks of one layer run in parallel, and the results go back to the Agent that started the board when the layer is done.
 - **Sub-Graph**: an Agent opens another template as a smaller team and acts as its human, answering its questions with `reply_to_subgraph`.
 
-On the [Panorama](./panorama) a clone sits indented under the Agent it was copied from, marked **Clone**; a TaskBoard layer and a team the group opened each sit in a dashed box inside the group, and a TaskBoard layer counts its tasks, such as **Branches ×3**. Finished branches are no longer drawn one by one: they fold into one line, **Branches done: N**, which opens the theater where their history is.
+On the [Panorama](./panorama) a clone stands under the Agent it was copied from, joined by a short dashed line and marked **Clone**; a TaskBoard layer and a team the group opened each sit in a dashed box inside the group, and a TaskBoard layer counts its tasks, such as **Branches ×3**. Finished branches are no longer drawn one by one: they fold into one line, **Branches done: N**, which opens the theater where their history is.
 
 A part with its own goal and delivery can become a sub-matter with a board of its own; see [Matters and boards](./matters). How Agents copy and create members while they work: see [Prolifera Engineering](../multi-agent-architecture/prolifera-engineering).
 
 ## Theater
 
-Once a group works on a matter, the switch above the board flips to **Theater**: what every working group's Agents are doing, on one screen. Clicking a group's name on the [Panorama](./panorama), **Open theater** in an Agent's details there, or **Branches done: N** opens it too. Each group has a section named like its card, with its sub-Graphs inside. A bar on top shows each TaskBoard's progress and how many Agents are working, waiting for you, waiting on others, in error, idle or stopped.
+Once a group works on a matter, the switch above the board flips to **Theater**: what every working group's Agents are doing, on one screen. On the [Panorama](./panorama), **Open theater** in an Agent's details and **Branches done: N** open it too. Each group has a section named like its card, with its sub-Graphs inside. A bar on top shows each TaskBoard's progress and how many Agents are working, waiting for you, waiting on others, in error, idle or stopped.
 
-- Each Agent has a lane on a timeline that ends at now (**5 min**, **15 min** or **1 hour** back), in one of these states: **Thinking**, **Calling a tool**, **Waiting for you**, **Waiting on others**, **Error**, **Idle** or **Stopped**. Beside it, one line says what it is doing right now. Handoffs between Agents are drawn as arrows.
+- Each Agent has a lane on a timeline that ends at now (**5 min**, **15 min** or **1 hour** back), in one of these states: **Thinking**, **Calling a tool**, **Needs you**, **Waiting on others**, **Error**, **Idle** or **Stopped**. Beside it, one line says what it is doing right now. Handoffs between Agents are drawn as arrows.
 - Click a stretch of a lane for its start and end, each tool call in plain words, the raw tool name and its arguments.
 - **Live tiles** show what an Agent is writing, the tail of the command it runs and the latest image it saw: two by default, picked from the Agents at work, and up to four pinned.
 - Click an Agent to open its conversation, as from the group card.
