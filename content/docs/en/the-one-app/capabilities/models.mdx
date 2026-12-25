@@ -59,7 +59,13 @@ Choose **Save main model**. The One first makes a real connection and saves only
 
 Once saved, the Agents on it move to the new model from their next turn; a reply already being written finishes as it started.
 
-The first time, when the service you connected has a flagship model, it is filled in for you at **Medium** depth: save it as it is, or pick another. There is no temperature setting: every request uses the provider's default.
+How much a model reads at once decides when an Agent compacts the earlier part of a long task. Where the service says it and it is enough, nothing is shown here. Where you should know, there is a line below the model:
+
+- The service does not say: the length published for this model is assumed, and the line gives the number. If you know the exact one, choose **Change** and enter it.
+- No published length is known either: long tasks may break off midway. Choose **Enter it**, and enter the context length from the model's own page.
+- Fewer than 64,000 tokens: too few for longer work. The line says what to do, such as raising the context length in Ollama's settings.
+
+The first time, when the service you connected has a flagship model, it is filled in for you, and so is any maker's flagship that a relay, Ollama or LM Studio lists. Its depth is **Medium**: save it as it is, or pick another. There is no temperature setting: every request uses the provider's default.
 
 The button at the bottom of the main assistant's composer shows the main model and its thinking depth, and changes them too. While the teams' main model is in use, it changes the one the teams name.
 
@@ -93,25 +99,25 @@ This computer looks in this order and uses the first connection that is usable a
 2. the official connection (members of The One only);
 3. the connection this computer's main model uses;
 4. a direct connection of the model's provider: OpenAI (an API key or a ChatGPT sign-in), Anthropic, Gemini or TypeSafe;
-5. any other OpenRouter connection.
+5. any other service that lists the model: OpenRouter, a relay or gateway, or Ollama or LM Studio on this computer.
 
-A custom service (a relay, Ollama, LM Studio and the like) is used only when the teams name it.
+Whether a service has the model is read from its model list. A name with its maker in front counts too: `gpt-6.3-astra` and `openai/gpt-6.3-astra` are the same model, while names ending in `-mini` or `-high` are other models. A service without a list counts only when this computer's own model settings already run that model on it.
 
 ### When it cannot run
 
-When a connection turns out not to run the model (no answer at all, its key refused, access denied, out of credit, or the provider has no such model), the Agent's next turn moves to the next connection that serves it, or to this computer's own settings when none does. The connection passed by is tried again after 30 minutes, or when the connections change. A rate limit or a passing provider error does not move it.
+When a connection turns out not to run the model (no answer at all, its key refused, access denied, out of credit, the provider has no such model, or a relay that lists it turns the Agent's requests down), the Agent's next turn moves to the next connection that serves it, or to this computer's own settings when none does. The connection passed by is tried again after 30 minutes, or when the connections change. A rate limit or a passing provider error does not move it.
 
 A kind of work with no model of its own runs on the teams' main model, at the depth the teams give it or else the depth it ships with. A Space without the file, such as a new empty one, runs on this computer's models.
 
 ### The official Space and its copies
 
-The official Space names GPT-6.3 Astra: the main model at **Medium** depth, and the five kinds of work following it at the depths they ship with. It names no connection, so on a member's computer it runs on the official connection; otherwise on a ChatGPT sign-in, OpenAI or OpenRouter connection here that serves it; and with none of them, on this computer's models.
+The official Space names GPT-6.3 Astra: the main model at **Medium** depth, and the five kinds of work following it at the depths they ship with. It names no connection, so on a member's computer it runs on the official connection; otherwise on a connection here that serves it (a ChatGPT sign-in, OpenAI, or OpenRouter or a relay that lists it), which bills you for it; and with none of them, on this computer's models.
 
 Copies that follow official updates carry the same file, **My Space** included. When the official models change, a copy where you never changed them takes the new ones; where you did, yours stay and the official version waits for you in Teams and tools. See [Spaces](./definition-spaces#following-official-updates).
 
 ### Seeing and changing them in Settings
 
-**Models the teams name** is about the teams of the Space in use, with a line for the main model and each kind of work. One this computer runs says on which connection; one it cannot run says what runs instead.
+**Models the teams name** is about the teams of the Space in use, with a line for the main model and each kind of work. One this computer runs says on which connection; one it cannot run says what runs instead. Where a connection should have run it and did not, the line says which one and why; change the connection and it is tried again at once.
 
 - In a copy you can edit, choose **Change** on a line, pick the model, then **Save**. Another model is saved only once its service answers.
 - Each change is one entry in the Space's change history and can be undone.

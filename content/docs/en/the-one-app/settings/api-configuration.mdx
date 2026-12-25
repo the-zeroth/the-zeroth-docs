@@ -1,96 +1,168 @@
 ---
 title: Model connections
-description: "Connect model services: the official connection, ChatGPT sign-in, API keys and custom providers, the check before saving, and what to do when one refuses."
+description: "Connect the service your models are on: pick it, paste a key, and The One checks the address as it saves. Makers, relays, gateways, and models on this computer."
 ---
 
-**Settings › Models and sign-in › Model connections** holds the connections that Agents send their model requests through: the official connection that comes with a The One membership, your ChatGPT sign-in, API keys for OpenAI, Anthropic, Google Gemini and TypeSafe, and any compatible service, including models running on your own computer. A connection only gives access: which model an Agent uses, and through which connection, comes from the main model, a kind of work, its role, or the model you chose for one matter. See [Models](../capabilities/models).
+**Settings › Models and sign-in › Model connections** holds the connections that Agents send their model requests through. Connect the service your models are on: a model maker, a relay or gateway, or Ollama or LM Studio on this computer. You can have several connected at once.
 
-![Settings › Models and sign-in › Model connections with one connection of your own: a model service on this computer](/docs-assets/images/0.5/en/api-configuration-overview.png)
+A connection only gives access: which model an Agent uses, and through which connection, comes from the main model, a kind of work, its role, or the model you chose for one matter. See [Models](../capabilities/models).
 
-## What the page shows
+## Connect a service
 
-At the top is the official connection, when your account has one, then **Connected**: every other connection with its provider, its protocol if it is a custom one, how it signs in (OAuth, API Key or No key) and its Base URL, with a mark on any that is disabled or still has no key. **Add connection**, at the top right, opens the list of providers.
+Choose **Add connection**, at the top right, and find the service in the list:
 
-Keys and sign-ins are kept on this computer, encrypted by the system. Spaces and model settings only refer to a connection; they never hold its key.
+| What you have | In the list | What to fill in |
+| --- | --- | --- |
+| An API key from OpenAI, Anthropic, Google Gemini or DeepSeek | That maker under **Model makers**, then **Add key** | The key |
+| A ChatGPT Plus or Pro subscription | **Sign in with ChatGPT**, then **Sign in** | Nothing: you sign in in the browser |
+| An account with OpenRouter or Vercel AI Gateway | That service under **Relays and gateways**, then **Add key** | The key |
+| Another relay, your company's gateway or a server you run, such as new-api, sub2api, LiteLLM or vLLM | **Another relay or service**, then **Enter address** | The service address and the key |
+| Ollama or LM Studio on this computer | That program under **Models on this computer**, then **Connect** | Usually nothing: the address is there, and no key is needed |
+
+If you have no key yet, the link below the key field opens the page where that service makes one. Then choose **Connect and save**: The One first makes a real connection and saves only when the service answers; see [Checked before saving](#checked-before-saving). After that, pick a model on this connection in **Settings › Models and sign-in › Models**.
+
+One connection per service is enough for all its models. Which kinds of API the service offers, and which of them suits each model, The One finds out by itself.
+
+Keys and sign-ins are kept on this computer, encrypted by the system, and a key is sent only to the server you entered it for. Spaces and model settings only refer to a connection; they never hold its key.
+
+**Models that only decide**, at the end of the list, is TypeSafe / Jev: it picks from the options it is given, writes no text and cannot be the main model. The Claude Code, Gemini CLI and Antigravity sign-ins ended with 0.5.0; connect Anthropic and Gemini with an API key.
+
+### The service address
+
+Paste the address the way the service gives it. It may end in `/v1` or not, and the address of a whole call works too, such as `https://api.example.com/v1/chat/completions`. The One looks for the address that works on the same server, saves that one and tells you which it is.
+
+- Without `https://` in front, The One uses `https://`; for an address on this computer or in your local network it uses `http://`.
+- Some services only have `http`. Type `http://` in front of those yourself. Such a connection is not encrypted, so others may read your key on its way; where a service has `https`, do not use `http`.
+- If the address belongs to another service in the list, the form says so, with a button that takes you to that service's own entry, which asks only for a key.
+
+### Models on this computer
+
+Open Ollama first; for LM Studio, also turn on **Start server** on its Developer tab. The address is filled in, and you change it only if you changed the port. If you set the program up to want a key, you are asked for it when you connect.
+
+How much a model reads at once is set in these two programs, and is often too little for Agents. Set the context length to 64,000 or more: in Ollama's settings, or in LM Studio when you load the model. A longer context takes more memory, so if it does not fit, use a smaller model. When you choose a model that reads too little, a line below it says so; see [The main model](../capabilities/models#the-main-model).
+
+## Checked before saving
+
+When you choose **Connect and save**, The One makes a real connection to the service with the address and key you entered; the button says **Connecting…** meanwhile. The connection is saved only when the service answers, with the notice **Connection saved**. When it does not, you stay on this step with **Could not connect. Nothing saved.** and the reason, sometimes with the HTTP status the service returned. What you entered is still there: correct it, then choose **Retry**.
+
+This costs nothing and asks no model to reply, so it shows that the address and key work, not that a particular model does. To see what a model can do there, [try it](#try-it).
+
+| The reason | What to do |
+| --- | --- |
+| **Invalid key or access denied.** | Paste the key again, and check that it may use this service. Some relays also call a key invalid once its credit is used up, so look at the balance on the relay's site. |
+| **This service needs a key. Enter it.** | Enter the key, then choose **Retry**. |
+| **Enter the key for this address.** | The address is now on another server, so enter the key again: the saved key is sent only to the server it was for. |
+| **No model API at this address. Check it: the service's docs usually give it.** | Compare the address with the service's own docs; part of it may be missing. |
+| **Check the service address.**, or **This address did not answer like a model service. Check it.** | See whether the address is complete, or belongs to some other web page. |
+| **Check the address, network and that the server is running.**, or **No response within 12 seconds.** | Check your network and whether the service is up. When it goes on with **The app tried https://.**, the service may only have `http`; see [The service address](#the-service-address). |
+| **Ollama is not answering. Open it, then press Retry.** | Open Ollama. If it names LM Studio, turn on its server too. |
+| **Too many requests. Try again later.**, **The service returned an error.**, or **The app's own services are not ready yet. Try again shortly.** | Wait a moment, then choose **Retry**. |
+| **There is a model service at this address, but it does not take the chosen API format.** | You chose an API format under [More settings](#more-settings): set it back to **Automatic**. |
+
+When it is saved, the notice may add something you should know:
+
+- **The address that works is …, so that is the one saved.** Yours was a little off, and The One found the right one.
+- **The key works, but there is no credit left.** The connection is saved; Agents can use it once you top up.
+- **This service does not list its models.** When you choose a model, type its name.
+- **Ollama has no models yet.** Download one there, then come back and choose it.
+
+Choosing a model connects first too: when you save the main model, or the model of a kind of work or of the teams, and when you pick **Another model…** on a matter's page (see [Models](../capabilities/models#the-main-model)). When the service does not list the model you entered, you are told so first; if the name is right, choose **Save anyway (not tried)**.
+
+## Try it
+
+A service that answers may still not do all that Agents need: some keep tools from a model, and some drop the thinking depth without a word. Choose **Try it** on the connection's row, pick a model and choose **Start**. The One goes through these points and writes a line for each, with what to do where the answer is no:
+
+| What it looks at | If not |
+| --- | --- |
+| Whether it answers | Choose another model. If none of them answers, look for the reason in the service's own help. |
+| Whether it uses tools: two calls at once, then going on with their results | Agents work through tools, so choose another model. One that makes a single call at a time will do, only slower. |
+| Whether the thinking depth has an effect | The depth you choose does not count there, and the model decides how much it thinks. The service may also not pass it on: choose another field under [More settings](#more-settings) and try again. |
+| Whether it reads pictures | For work with pictures, choose another model for **Vision**. |
+| How much it reads at once | Below 64,000 tokens there is too little room for longer work: raise it, or choose another model. |
+
+Before it starts you read what it costs: up to 7 very short requests, usually 3,000 to 10,000 tokens in all, which the service bills or which count toward your ChatGPT subscription; models on this computer cost nothing. It runs only when you ask for it. The result stays on the connection with its time and does not stop you from using it. A model does not answer the same way every time, so if a result looks wrong, try again.
+
+The official connection and TypeSafe / Jev have no **Try it**.
+
+### What the app remembers
+
+When a service refuses something, The One remembers it and leaves it out of later requests, so that not every step is refused once first: a model there cannot read pictures, takes no thinking depth, or works with only one kind of API. These are listed under **What the app remembers** in the same panel as **Try it**, and forgotten after 30 days. If the service has changed, choose **Forget these**, and the next requests try again.
+
+## Sign in with ChatGPT
+
+With a ChatGPT Plus or Pro subscription, Agents can use its Codex allowance without an API key. Choose **Add connection**, then **Sign in** beside **Sign in with ChatGPT**, and sign in on the page that opens in your browser.
+
+The connection's row then shows how much of each limit window is used and when it resets. The allowance belongs to your ChatGPT account and is shared with any other Codex app you use. When the sign-in expires, choose **Sign in again** on the row.
 
 ## The official connection
 
 The official connection comes with a The One membership. It shows with the **Official** badge, and its card gives your **Membership** tier, how much of your plan's included usage is left, and **Manage subscription**, which opens your subscription in the account console in your browser. Your account provides this connection, so you cannot edit or delete it here. Once the included usage runs out, requests on the official connection are refused: the strip of what waits for you above the conversation, the matter board and the Agent's conversation say **The official connection's allowance is used up**, with a link to your account's subscription page, where you can renew or upgrade your plan (see [When a provider refuses](#when-a-provider-refuses)).
 
-If your account has no official connection, there is no card. During first use, **Get started** offers **Become a member** instead, or you connect a service of your own as below. Plans and usage are explained in [Models and Pricing](../../start/models-and-pricing).
+If your account has no official connection, there is no card. During first use, **Get started** offers **Become a member** instead, or you connect a service of your own as above. Plans and usage are explained in [Models and Pricing](../../start/models-and-pricing).
 
-## Sign in with ChatGPT
+## Once it is connected
 
-With a ChatGPT Plus or Pro subscription, Agents can use its Codex allowance without an API key. Choose **Add connection**, then **OAuth** on **OpenAI Codex**, and sign in on the page that opens in your browser. In Get started the same choice is called **Sign in with ChatGPT**.
+Saving a connection takes effect without restarting the app. If the app asks you to restart the backend, choose **Restart backend** in **Settings › General**.
 
-The connection's row shows **ChatGPT plan usage**: how much of each limit window is used and when it resets. The allowance belongs to your ChatGPT account and is shared with any other Codex app you use. When the sign-in expires, choose **Sign in again** on the row.
+For Agents to use a connection, choose a model on it for the main model or a kind of work in **Settings › Models and sign-in › Models**, or only for one [role](../capabilities/roles) or [one matter](../matters#a-model-for-this-matter-only). **Refresh models**, beside the model you pick, fetches the models the connection offers right now.
 
-## API keys
+The models the teams name move to a new connection by themselves. The official teams name GPT-6.3 Astra: when the service you connect is the only one here that lists it, those teams run on it there, and that service bills you for it. See [Models the teams name](../capabilities/models#models-the-teams-name).
 
-For OpenAI (Responses API), Anthropic (Claude Messages API) or Google Gemini, choose **Add connection**, then **Connect** on the provider, paste the key you created in its console and choose **Connect and save**. It is saved only once the service answers; see [Checked before saving](#checked-before-saving). To change the key later, choose **Update** on the connection's row; leaving the key field empty keeps the saved key. **TypeSafe / Jev** is connected the same way. Its model chooses among given options and tools and writes no text of its own, so do not use it as the main model.
+To change the key or the address, choose **Edit** on the row; leaving the key field empty keeps the saved key.
 
-The Claude Code, Gemini CLI and Antigravity sign-ins of earlier versions were removed in 0.5.0; connect Anthropic or Gemini with an API key instead. See [The One 0.5.0 Release Notes](../../start/release-notes/0-5-0).
+### Deleting a connection
 
-## Custom providers and models on your computer
-
-A **Custom provider** connects any service that speaks one of three protocols. Choose **Add connection**, then **Add** under **Custom**, and fill in:
-
-- **Name**: what the connection is called in the list and when you choose a model.
-- **Protocol**: **OpenAI Chat Completions** sends requests to `<Base URL>/chat/completions` and suits most compatible services; the Base URL usually ends in `/v1`. **OpenAI Responses** sends them to `<Base URL>/responses`; choose it only if the service implements that API. **Anthropic Messages** sends them to `<Base URL>/v1/messages`, so leave `/v1` off the Base URL: it is the same value you would give Claude Code as `ANTHROPIC_BASE_URL`.
-- **API Base URL**: the service's address.
-- **Authentication**: **API key**, sent as `Authorization: Bearer` with the OpenAI protocols and as `x-api-key` with Anthropic Messages; or **No key**, for a server that takes no credentials, such as Ollama, LM Studio or vLLM on this computer. With No key, requests carry no key at all, not even one from the environment.
-
-Two examples:
-
-| What | Protocol | Base URL | Authentication |
-| --- | --- | --- | --- |
-| OpenRouter with your own key | OpenAI Chat Completions | `https://openrouter.ai/api/v1` | API key |
-| Ollama on this computer | OpenAI Chat Completions | `http://127.0.0.1:11434/v1` | No key |
-
-![Adding a Custom provider: protocol and authentication](/docs-assets/images/0.5/en/api-configuration-custom.png)
-
-Then choose **Connect and save** here too.
-
-## Checked before saving
-
-When you choose **Connect and save**, The One first makes a real connection to the service with the address and key you entered, the same way the Agents' model requests go; the button says **Connecting…** meanwhile. The connection is saved only when the service answers, with the notice **Connection saved**. When it does not, you stay on this step with **Could not connect. Nothing saved.** and the reason, sometimes with the HTTP status the service returned. What you entered is still there: correct it, then choose **Retry**.
-
-| The reason | What to do |
-| --- | --- |
-| **Invalid key or access denied.** | Paste the key again, and check that it may use this service. |
-| **Enter the key for this address.** | After changing a connection's address, enter its key again: the saved key is not sent to a new address. |
-| **No model API at this address. A custom service’s address usually ends in /v1.** | Check the Base URL and the protocol. With the two OpenAI protocols it usually ends in `/v1`; with Anthropic Messages it leaves `/v1` off. |
-| **Check the service address.**, or **This address did not answer like a model service. Check it.** | Check the Base URL; it may be the address of a web page. |
-| **Check the address, network and that the server is running.**, or **No response within 12 seconds.** | Check your network. For Ollama or LM Studio on this computer, start it first. |
-| **Too many requests. Try again later.**, **The service returned an error.**, or **The app’s own services are not ready yet. Try again shortly.** | Wait a moment, then choose **Retry**. |
-
-Connecting this way costs nothing and asks no model to reply, so it shows that the address and key work, not that a particular model does. Choosing a model works the same way: saving the main model, or the model of a kind of work or of the teams, or picking **Another model…** on a matter's page connects first (see [Models](../capabilities/models#the-main-model)). When the service does not list the model you entered, you are told so first; if the name is right, choose **Save anyway (not tried)**.
-
-## Request compression
-
-Connections that speak the OpenAI Responses protocol (an OpenAI API key, Sign in with ChatGPT, and custom providers set to **OpenAI Responses**) have a **Request compression** choice: on the row itself for a ChatGPT sign-in; for the others, in the form when you add the connection, and later under **Update**.
-
-- **Auto (recommended)**: requests go out compressed first, and uncompressed from then on if the service does not accept it. This is the default.
-- **Always compress**: only for a service you know can unpack requests; when it cannot, the requests fail.
-- **Never compress**: requests are never compressed.
-
-Compression only saves upload traffic; it does not affect billing.
-
-## Changes apply at once
-
-Saving a connection takes effect without restarting the app. If the app says the backend could not reload, choose **Restart backend** in Settings › General.
-
-For Agents to use a connection, put the main model on it in **Settings › Models and sign-in › Models**, or choose **Use another model** for a kind of work and pick the connection there; you can also choose it when you configure a model of its own in a role's **Model and parameters**, or [change the model of one matter](../matters#a-model-for-this-matter-only) on that matter's page. **Refresh models**, beside the model you pick, fetches the models the connection offers right now. See [Models](../capabilities/models) and [Roles](../capabilities/roles).
-
-## Deleting a connection
-
-Choose the trash icon on the connection's row. If no role names the connection directly, it is deleted at once, without a question. If roles do, a dialog lists them, and **Migrate and delete** moves them to another available connection (or, when there is none, back to the default). The main model, kinds of work and saved configurations that use the connection keep pointing at it, so give them another connection in Settings › Models and sign-in › Models; any model capacity override you set for the connection is deleted with it.
+Choose the trash icon on the connection's row. If no role names the connection directly, it is deleted at once, without a question. If roles do, a dialog lists them, and **Migrate and delete** moves them to another available connection (or, when there is none, back to the default). The main model, kinds of work and saved configurations that use the connection keep pointing at it, so give them another connection in Settings › Models and sign-in › Models; the figures you entered for how much its models read are deleted with it.
 
 ## When a provider refuses
 
 A provider can refuse in four ways, and each wants something different:
 
-- **It rejects the key or sign-in** (HTTP 401): the Agent in [All runs](./all-runs) says the connection **rejected its credentials**, with an **Open this connection** link. When a matter's working group runs into it, the strip of what waits for you above the conversation also shows a **Needs your sign-in** card, whose **Fix it in Settings** brings you to the connection (see [Waiting for you and deliveries](../needs-you)). Until you update the key or sign in again, requests through that connection stay on this computer instead of reaching the provider; the Agent keeps retrying by itself, and the connection is checked again every 30 minutes. A new key or sign-in lets requests through at once, and **Retry agents awaiting recovery** in a run's **Run controls** tries again right away.
+- **It rejects the key or sign-in** (HTTP 401): the Agent in [All runs](./all-runs) says the connection **rejected its credentials**, with an **Open this connection** link. When a matter's working group runs into it, the strip of what waits for you above the conversation also shows a **Needs your sign-in** card, whose **Fix it in Settings** brings you to the connection (see [Waiting for you and deliveries](../needs-you)). Until you replace the key or sign in again, requests through that connection stay on this computer instead of reaching the provider; the Agent keeps retrying by itself, and the connection is checked again every 30 minutes. A new key or sign-in lets requests through at once, and **Retry agents awaiting recovery** in a run's **Run controls** tries again right away.
 - **It denies access** (HTTP 403): the account may lack access to the model, or to the service from your region. The connection is not paused, and its card in Waiting for you says **Access denied**; check what the connection is allowed to use, or choose another model.
 - **The credit runs out**: when a key's credit limit or the account's balance is used up, the provider answers 402 or 403 and says which. That counts as usage used up, not as a rejected sign-in or denied access. The Agent keeps retrying by itself; the strip of what waits for you shows an **Out of credit** card, and the working groups on a matter's board and the Agent's conversation say so too. Add credit or raise the key's limit, or choose another connection, and the work carries on. The official connection's allowance comes from your membership, so its card and the other places offer **Open my subscription**, which opens your account's subscription page, where you can renew or upgrade your plan. Once the official connection's allowance is used up, the account disables its key, so the provider rejects the key (HTTP 401). The One then asks your account how much is left: with 0% left it reads as the allowance used up, with a link to the subscription page; with some left it is a rejected key or sign-in as above.
 - **Its policy blocks the request**: the Agent shows **The model provider blocked this request**, and the Agent roster marks it **Needs action**. The same request is not sent again by itself, and **Recover all** and **Retry agents awaiting recovery** skip it. Edit the task to make clear what you are authorized to do, use an applicable, authorized model connection, or cancel the task. A changed request or another connection goes out as usual.
+
+## More settings
+
+Every form has **More settings** at the bottom, which you rarely need. Leave whatever offers **Automatic** on it, unless the service's docs ask for something else or [Try it](#try-it) found a problem.
+
+- **Name**: what the connection is called in the list and when you choose a model. Left empty, it is the service's own name, or the server's name from the address.
+- **Service address**: filled in for a service in the list; change it only to go through your company's proxy.
+
+The settings below appear only on connections they apply to.
+
+### API format
+
+Model services have three main kinds of API, and one service often offers several. The same model can do more in one than in another: over Chat Completions, OpenAI's newer reasoning models cannot use tools and think at the depth you chose at the same time, and Claude carries its thinking on to the next step only in its own format.
+
+So the choice starts on **Automatic**: when you save, The One finds out which formats the service takes, and each model then uses the one that suits it. OpenAI's reasoning models use Responses, Claude uses Anthropic Messages, everything else Chat Completions; where a service lacks the one that suits, the model uses one it has.
+
+| Format | Requests go to | When to choose it |
+| --- | --- | --- |
+| **OpenAI Chat Completions** | `<service address>/chat/completions` | Most compatible services have it. The address usually ends in `/v1`. |
+| **OpenAI Responses** | `<service address>/responses` | Only if the service has the OpenAI Responses API. |
+| **Anthropic Messages** | `<service address>/v1/messages` | If the service follows Anthropic's API. The address may end in `/v1` or not. |
+
+If you choose a format yourself, every model on the connection uses that one, even when it is refused.
+
+A connection added before 0.5.8 keeps the format it had; only where the service says that a model needs Responses does that model move to it. To leave the choice to The One, choose **Edit**, set this to **Automatic** and save.
+
+### Key, thinking depth, output limit and caching
+
+| Setting | On Automatic | When to change it |
+| --- | --- | --- |
+| **How the key is sent** | In `Authorization: Bearer`. With Anthropic Messages, in `x-api-key` first, then as Bearer if that is refused. | Choose **No key** for a service that wants none: requests then carry no key at all, not even one from the environment. |
+| **Field for thinking depth** | `reasoning` for OpenRouter and Vercel, `reasoning_effort` for the others, and left out where a service refuses it. | When **Try it** sees no effect from the thinking depth: choose the other field and try again. |
+| **Field for the output limit** | `max_tokens` first, and `max_completion_tokens` where a service refuses it. | When the service's docs say it takes only one of them. |
+| **Prompt caching** | Used where the service has it: what repeats costs less and comes faster. | Choose **Off** if you do not want the service to cache. |
+
+### Request compression
+
+Connections that use OpenAI Responses (an OpenAI API key, Sign in with ChatGPT, and relays and gateways that take this format) can send their requests compressed. Compression only saves upload traffic; it does not affect billing.
+
+- **Automatic**: requests go out compressed first, and uncompressed from then on if the service does not accept it. This is the default.
+- **Always compress**: only for a service you know can unpack requests; when it cannot, the requests fail.
+- **Never compress**: requests are never compressed.
+
+For a ChatGPT sign-in, it is under **More settings** on the connection's row; for the others, under **More settings** in the form that **Edit** opens.

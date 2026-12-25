@@ -45,7 +45,7 @@ curl -fsSL https://updates.the-zeroth.com/server/linux/install.sh | sh -s -- --v
 }
 ```
 
-`provider` 可以是 `anthropic`、`openai`、`openrouter`、`gemini` 或 `custom`。连接的 id 就是它的 `id`，没写时是供应商名。`custom` 连接要写 `base_url`，`api_family` 是 `openai-chat-completions`（默认）、`openai-responses` 或 `anthropic-messages` 之一。`"auth_type": "none"` 给不需要凭据的自定义服务用，比如同一台机器上的 Ollama、LM Studio 或 vLLM。环境变量和文件里有同一个 id 的连接时，以环境变量为准。服务器不需要 The Zeroth 账号，也没有官方连接：它用的模型都来自这些凭据。用哪个模型，见下面的[选模型](#选模型)。
+`provider` 可以是 `anthropic`、`openai`、`openrouter`、`gemini` 或 `custom`。连接的 id 就是它的 `id`，没写时是供应商名。`custom` 连接要写 `base_url`，`api_family` 是 `openai-chat-completions`（默认）、`openai-responses` 或 `anthropic-messages` 之一。同一个地址还收别的格式时，在 `metadata` 里写上，比如 `"metadata": {"alsoSpeaks": ["openai-responses", "anthropic-messages"]}`：每个模型就用适合它的一种，OpenAI 的推理模型走 Responses，Claude 走 Anthropic Messages，其余走 `api_family`。桌面版保存连接时自己问出这些，服务器上要你写。`"auth_type": "none"` 给不需要凭据的自定义服务用，比如同一台机器上的 Ollama、LM Studio 或 vLLM。环境变量和文件里有同一个 id 的连接时，以环境变量为准。服务器不需要 The Zeroth 账号，也没有官方连接：它用的模型都来自这些凭据。用哪个模型，见下面的[选模型](#选模型)。
 
 `provider` 是 `openai` 的连接，以及 `api_family` 写了 `openai-responses` 的自定义连接，请求默认先压缩再发，服务不认就改回不压缩，只省上传流量。要固定一种，在这条连接里写 `"metadata": {"requestCompression": "gzip"}`（总是压缩）或 `"off"`（从不压缩）。
 
@@ -116,7 +116,7 @@ the-one-server model set coding --effort default   # 回到出厂深度（对 ma
 
 ### 官方空间写明的模型
 
-服务器用的官方空间写明了团队用哪些模型（见[模型](../the-one-app/capabilities/models#官方空间和它的副本)）：主模型 `openai/gpt-6.3-astra`，五个工作类型跟着它、用出厂深度；客服组 `customer_service` 和前端设计组 `frontend_design_studio` 的主模型和五个工作类型都写明用 `openai/gpt-6.2-sol`。服务器上有连接能跑这些模型时就用它们，环境变量里的 OpenAI 或 OpenRouter 密钥也算；`settings.json` 里的主模型和工作类型只用在它们跑不了的时候（那两个组先改用官方空间的，再用 `settings.json` 的）。`start`、`serve` 和 `run` 用了 `--model`、`--effort` 或 `--connection`（或对应的环境变量）时，这次运行不看官方空间和工作组写的模型，见下面的[只为一次运行换](#只为一次运行换)。`status` 和 `start` 写着主模型实际用的是哪个。
+服务器用的官方空间写明了团队用哪些模型（见[模型](../the-one-app/capabilities/models#官方空间和它的副本)）：主模型 `openai/gpt-6.3-astra`，五个工作类型跟着它、用出厂深度；客服组 `customer_service` 和前端设计组 `frontend_design_studio` 的主模型和五个工作类型都写明用 `openai/gpt-6.2-sol`。服务器上有连接能跑这些模型时就用它们，环境变量里的 OpenAI 或 OpenRouter 密钥、模型列表里有它们的自定义连接也算；`settings.json` 里的主模型和工作类型只用在它们跑不了的时候（那两个组先改用官方空间的，再用 `settings.json` 的）。`start`、`serve` 和 `run` 用了 `--model`、`--effort` 或 `--connection`（或对应的环境变量）时，这次运行不看官方空间和工作组写的模型，见下面的[只为一次运行换](#只为一次运行换)。`status` 和 `start` 写着主模型实际用的是哪个。
 
 ### 只为一次运行换
 
