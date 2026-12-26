@@ -63,6 +63,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - When only paused or half-done work is left, The One no longer keeps the computer awake. It used to, for up to a day.
 - Commands an Agent has running, such as the local server behind a preview, now end with the app. When the Agent wakes, it is told which ones, and starts again those it still needs. On macOS and Linux they used to stay behind and hold their ports; nobody could reach them after the next start, and the Agent believed the preview was still up.
 - A group that has finished its work reads **Waiting for wake-up** in **All runs**, no longer **Frozen**. What you paused, or stopped with the emergency stop, still waits for you.
+- Once you have signed in, the app opens without a network too. Your sign-in is renewed once a day. When you were offline at that moment, our service had a hiccup or a company network got in the way, you saw nothing but the sign-in page although you were signed in, and sometimes you were signed out for good. The app now opens as usual and renews the sign-in when it can. It asks you to sign in again only when the sign-in is really no longer valid, and says so.
 
 ## How far a piece of work has got
 
