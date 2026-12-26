@@ -120,6 +120,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - After the computer wakes or moves to another network, an Agent's next step goes on at once. Before, it could wait for up to three minutes, and sometimes it stopped until you woke it.
 - Turn the system proxy on or off while the app is open, and the next model call goes the new way, as do triggers that watch a page and the phone channel. Every call used to fail until you started the app again; and when the app had been opened with the proxy on and the proxy was then turned off, no page could read its data.
 - With a system proxy on another machine, such as a company's, the app opens as usual, and reaches what runs on this computer: Ollama, LM Studio, MCP servers, and a page an Agent has just started. The app used not to open.
+- Where only the system proxy leads out, you can now sign in; membership, sharing a working group and signing in with ChatGPT go the same way. You used to sign in in the browser and then read only "fetch failed" in the app; when signing in fails now, the sign-in page says why. The lists of groups and Plugins to add still need a direct connection for now.
 - Services in the Anthropic format: when the key is refused as `x-api-key`, it is tried once as Bearer (vLLM takes only that), and the address may end in `/v1` or not.
 
 ## From the terminal and other programs
