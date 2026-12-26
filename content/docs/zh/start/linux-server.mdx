@@ -179,6 +179,20 @@ loginctl enable-linger "$USER"   # 退出登录后也继续运行；可能要加
 
 在 Docker 里运行时，用 `docker run --init` 启动容器。
 
+### 代理和证书
+
+要经过代理才能上网的机器，服务器照启动它时的环境变量走：`HTTPS_PROXY`、`HTTP_PROXY`、`ALL_PROXY` 和 `NO_PROXY`，大小写都认。模型、插件和 Agent 的命令都用它们；HTTP 代理和 SOCKS 5 代理都行，代理软件让你复制的那几行可以直接用。这台机器自己的地址从不经过代理。换了代理，把服务器停掉再启动。
+
+用 systemd 运行时，写进 unit 文件的 `[Service]`：
+
+```ini
+Environment=HTTPS_PROXY=http://127.0.0.1:7890 HTTP_PROXY=http://127.0.0.1:7890
+```
+
+MCP 服务器和插件的程序只拿得到 HTTP 代理：很多程序一见到 SOCKS 代理的变量就起不来。
+
+这台机器信任的证书，比如公司加进去的，服务器也信任。新加的，同样要停掉再启动。
+
 ## 给它派一个任务
 
 ```sh
@@ -253,7 +267,7 @@ the-one-server plugins remove tavily-search
 
 `list`、`install` 和 `update` 先刷新官方目录，加 `--no-refresh` 就用服务器手上那份；`plugins list --json` 以 JSON 打印。每次改动都会先说明要做什么，并在执行前问你。加 `--yes` 就不问；没有终端时，必须加 `--yes` 才会改。插件要运行程序时，说明里会写明这些程序以服务器用户的身份运行。装好以后，Agent 用它的方式和桌面版一样，见[插件与应用](../the-one-app/capabilities/plugins)。
 
-插件里带了什么，决定它能装在哪里。只有技能和连接器的插件，哪台服务器都能装：上面例子里的 Tavily Search 就只是一个连接器，让网页搜索用你自己的 Tavily 账号。要运行程序的插件（MCP 服务器、脚本）只有在提供了这台机器的构建（`linux-x86_64` 或 `linux-arm64`）时才能装；`plugins list` 会逐个说明能不能在这里运行。在 Alpine 等 musl 系统上，只有技能和连接器的插件能用：这些构建都要 glibc，`plugins list` 不查这一点。需要屏幕的插件，比如 Computer Use 和 OneCanvas，没有 Linux 版。服务器下载插件时直接走 HTTPS、不经代理，所以只能通过代理上网的机器暂时装不了插件。
+插件里带了什么，决定它能装在哪里。只有技能和连接器的插件，哪台服务器都能装：上面例子里的 Tavily Search 就只是一个连接器，让网页搜索用你自己的 Tavily 账号。要运行程序的插件（MCP 服务器、脚本）只有在提供了这台机器的构建（`linux-x86_64` 或 `linux-arm64`）时才能装；`plugins list` 会逐个说明能不能在这里运行。在 Alpine 等 musl 系统上，只有技能和连接器的插件能用：这些构建都要 glibc，`plugins list` 不查这一点。需要屏幕的插件，比如 Computer Use 和 OneCanvas，没有 Linux 版。要经过代理才能上网的机器，插件也从代理下载，见[代理和证书](#代理和证书)。
 
 Agent 需要某个插件的密钥（比如 API Key 或账号）时，会请你在终端里填，Agent 看不到填的值：
 

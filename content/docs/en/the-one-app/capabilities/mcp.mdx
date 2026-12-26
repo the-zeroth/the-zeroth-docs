@@ -14,7 +14,7 @@ Choose **Add server**. The form, **Connect a custom MCP server**, starts with th
 **STDIO** runs a program on this computer:
 
 - **Launch command** and **Arguments**, for example a command that starts with `npx`.
-- **Environment variables** to hand to the program, and **Environment variables passed on from this computer** for variables it should receive from The One's own environment. Few can come through that way; see **Secrets and sharing** below.
+- **Environment variables** to hand to the program, and **Environment variables passed on from this computer** for variables it should receive from The One's own environment. Few can come through that way; see **Secrets and sharing** below. If you need a proxy to go online, add `HTTPS_PROXY` with the proxy's address to the **Environment variables**: the program does not follow the system's proxy.
 - **Working directory**. Without one, the server gets a folder of its own in the app's data, so its scratch files stay out of your projects.
 
 A STDIO server runs with your user account's rights: it can read and change files, use the network and start other programs. The page marks it **Full local access**; the environment settings only decide which values it receives and are not a sandbox.

@@ -1,6 +1,6 @@
 ---
 title: When something goes wrong
-description: "What the app's messages mean and what to do about each: no answer, work that has stopped, changes to take back, trouble with the app, and how to reach us."
+description: "What the app's messages mean and what to do about each: no answer, stopped work, changes to take back, proxies, trouble with the app, and how to reach us."
 ---
 
 The One usually names the problem itself: in the line at the top of the window, on the matter, or under the reply that failed. Look for its words below. If they are not here, go to [Ask us](#ask-us).
@@ -15,7 +15,7 @@ The One usually names the problem itself: in the line at the top of the window, 
 | A connection **is out of credit** | The account has no balance left, or the key has reached its own limit. | Add credit or raise the key's limit with the provider, or use another connection. |
 | **The model service is busy**, or **The provider is limiting requests** | There are too many requests for the moment. | Nothing. The Agent waits its turn and goes on. |
 | **Check the service address and the model ID, or choose a model the provider lists.** | The service at your address does not know this model, or this address. | Compare both with the provider's own page. [The service address](../the-one-app/settings/api-configuration#the-service-address) says what to enter. |
-| **Could not connect** | The model service cannot be reached from this computer. | Check the network and the address. |
+| **Could not connect** | The model service cannot be reached from this computer. | Check the network and the address. If you need a proxy to go online, see [Proxies and company networks](#proxies-and-company-networks). |
 
 An Agent that cannot reach its model does not give up: it keeps trying on its own, and **Try now** under the reply tries at once. What the app does when a provider refuses is under [When a provider refuses](../the-one-app/settings/api-configuration#when-a-provider-refuses).
 
@@ -35,6 +35,23 @@ Agents work on this computer, so they stop while it sleeps or is off. While work
 Open **Settings › Data and undo › Action log**, find the run or the call, and undo it; you see a preview before anything changes. Copies of changed files are kept for 7 days. Mail that was sent, code that was pushed and money that was paid cannot be taken back. See [Undoing](../the-one-app/action-log#undoing).
 
 To stop everything at once, choose **Stop All Agents** in the **The One** menu on macOS (Cmd+Shift+.) or in the tray menu on Windows.
+
+## Proxies and company networks
+
+The One goes by this computer's network settings and has no proxy field of its own.
+
+- **Proxy**: signing in, models, the Plugin store and the groups to add use the HTTP proxy set in **System Settings › Network** on macOS or in **Settings › Network & internet › Proxy** on Windows. Turn it on or off while the app is open and the next request goes the new way, without a restart.
+- **Addresses without the proxy**: what your settings list as exceptions, The One asks directly too. Services on this computer, such as Ollama, never go through the proxy.
+- **Your company's own certificate**: what the system trusts, The One trusts. One that was just added to the system counts after you restart The One.
+- **Commands an Agent runs**: `git`, `npm`, `curl` and others like them use the same proxy, and addresses on the local network stay direct. If you set a proxy in your shell's profile, that one counts.
+
+| What happens | Why | What to do |
+| --- | --- | --- |
+| The browser works and you are signed in, but models and the Plugin store cannot be reached | The proxy is set by an automatic configuration script (PAC), or only a SOCKS proxy is set. For now The One uses these two only for signing in. | Enter the proxy's HTTP address in the system settings. In a proxy program, choose its system proxy mode rather than PAC. |
+| An MCP server that runs on this computer cannot reach the internet | It stays open and does not follow the system's proxy. | Add `HTTPS_PROXY` with the proxy's address to its **Environment variables**; see [Add a server](../the-one-app/capabilities/mcp#add-a-server). |
+| Your Mac asks whether The One may find devices on local networks | It is about to use an address on your local network, such as a model server on another computer. | Choose **Allow**. You can change it later in **System Settings › Privacy & Security › Local Network**. |
+
+A Linux server takes its proxy from environment variables: [Proxy and certificates](./linux-server#proxy-and-certificates).
 
 ## The app itself
 

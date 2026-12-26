@@ -179,6 +179,20 @@ Keep the keys in the credentials file rather than in the unit. Leave `--model` o
 
 In Docker, start the container with `docker run --init`.
 
+### Proxy and certificates
+
+On a machine that goes online through a proxy, the server uses the variables it was started with: `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY` and `NO_PROXY`, in capitals or small letters. Models, Plugins and the Agents' commands all use them. HTTP and SOCKS 5 proxies both work, so the lines a proxy program gives you to copy can be used as they are. This machine's own addresses never go through the proxy. After a change of the proxy, stop the server and start it again.
+
+Under systemd, put them in the unit's `[Service]` section:
+
+```ini
+Environment=HTTPS_PROXY=http://127.0.0.1:7890 HTTP_PROXY=http://127.0.0.1:7890
+```
+
+MCP servers and the programs of Plugins are told of an HTTP proxy only, because many programs do not start when a variable names a SOCKS one.
+
+The server trusts the certificates this machine trusts, such as one your company added. A new one counts after you stop and start the server.
+
 ## Give it a task
 
 ```sh
@@ -253,7 +267,7 @@ the-one-server plugins remove tavily-search
 
 `list`, `install` and `update` fetch the official catalog first; `--no-refresh` uses the one the server has. `plugins list --json` prints the list as JSON. Each change shows what it does and asks before applying it. `--yes` skips the question; without a terminal, the change needs it. When a Plugin runs programs, the summary says they run as the server's user. Once a Plugin is installed, Agents use it as they do on the desktop; see [Plugins and Apps](../the-one-app/capabilities/plugins).
 
-What a Plugin carries decides where it installs. A Plugin made only of Skills and connectors installs on any server: Tavily Search, the example above, is a single connector that lets web search use your own Tavily account. A Plugin that runs programs (MCP servers, scripts) installs only when it has a build for this machine, `linux-x86_64` or `linux-arm64`; `plugins list` says for each Plugin whether it runs here. On Alpine and other musl systems only Plugins made of Skills and connectors work: these builds need glibc, and `plugins list` does not check for it. Plugins that need a screen, such as Computer Use and OneCanvas, get no Linux build. The server downloads Plugins over HTTPS without going through a proxy, so a machine that reaches the internet only through a proxy cannot install them yet.
+What a Plugin carries decides where it installs. A Plugin made only of Skills and connectors installs on any server: Tavily Search, the example above, is a single connector that lets web search use your own Tavily account. A Plugin that runs programs (MCP servers, scripts) installs only when it has a build for this machine, `linux-x86_64` or `linux-arm64`; `plugins list` says for each Plugin whether it runs here. On Alpine and other musl systems only Plugins made of Skills and connectors work: these builds need glibc, and `plugins list` does not check for it. Plugins that need a screen, such as Computer Use and OneCanvas, get no Linux build. On a machine that goes online through a proxy, Plugins are downloaded through it too; see [Proxy and certificates](#proxy-and-certificates).
 
 When an Agent needs a secret for a Plugin, such as an API key or an account, it asks you to enter it in the terminal, where the Agent never sees it:
 
