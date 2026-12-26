@@ -1,6 +1,6 @@
 ---
 title: The One 0.5.9 Release Notes
-description: In 0.5.9 you teach a working group of your own in conversation, find the groups people share by the work you need done, and read what a new version changes before you take it. Behind a proxy or in a company's network, models, Plugins, working groups and the commands Agents run now get through. After you switch Spaces, the main assistant works with that Space's current Plugins and prompts at once. Released together on macOS, Windows and the Linux server.
+description: In 0.5.9 you teach a working group of your own in conversation, find the groups people share by the work you need done, and share Plugins of your own that work on other people's Macs, Windows and Linux computers. A new version says what it changes before you take it. Behind a proxy or in a company's network, models, Plugins, working groups and the commands Agents run now get through. Released together on macOS, Windows and the Linux server.
 ---
 
 These notes cover The One 0.5.9 on macOS and Windows and the [Linux server](../linux-server) 0.5.9 released with it. It follows [0.5.8](./0-5-8).
@@ -18,6 +18,17 @@ These notes cover The One 0.5.9 on macOS and Windows and the [Linux server](../l
 - When no official group fits and somebody has made one for this very kind of work, the main assistant tells you who made it and gives you the link. Whether to add it is up to you; the General group does the work meanwhile.
 - Nobody has checked the groups people share, and both the review and the main assistant say so.
 - What you look for is not sent to the site: The One reads the public list and looks through it on your computer.
+
+## Plugins of your own that work on other people's computers
+
+- **Extension Center › Plugins** now has **Make your own**, and the **Settings** of an installed Plugin have **Have the main assistant change it**. Both put the first half of a sentence into the main assistant's composer for you to finish and send. See [Make a Plugin of your own](../../the-one-app/capabilities/plugins#make-a-plugin-of-your-own).
+- A Plugin written in Python runs on a Mac, on Windows and on Linux once you share it, whichever you made it on. Before, other kinds of computers could not install it, and on the same kind it installed but did not start. Others need The One 0.5.9 or later, too.
+- A Plugin's programs can use packages from PyPI. The One picks the versions for each kind of computer, and whoever installs the Plugin installs nothing else.
+- Before you share, the window says which name it goes out under, which computers it runs on, what to put right first, and which lines look like a key or a password. Every Plugin that passes the review goes into the Plugin library; **Unlisted** and **Private** are gone, because nobody could install a Plugin shared that way. See [Share your Plugin](../../the-one-app/capabilities/plugins#share-your-plugin).
+- When you share a working group, the window says which of its Plugins others cannot install yet. Whoever adds your group gets the Plugin you shared.
+- A Plugin that says **Installed** works at once: the Python it runs on is prepared as part of installing it. That download used to begin only when the Plugin was first used, and for those minutes the working group did not have the tool. When an update does not go through, the version you had still works.
+- A Plugin that could not be installed says why. Canceling a download stops it right away; when a site did not answer, that used to take up to 10 seconds on a Mac and up to 30 on Windows.
+- **Installed** now tells apart the Plugins your teams cannot use right now, with the reason, and those they could use that are not installed.
 
 ## Know what a new version changes before you take it
 

@@ -35,7 +35,9 @@ If your version of the app had no Plugin library yet, the first start after the 
 Open **Teams and tools › Plugins**. The page is titled **Extension Center**, with the line **Tools, connections and apps for the working groups.** (in the developer view it lists **Spaces** too). The Plugins page has two tabs:
 
 - **Plugin library**: official Plugins and Plugins shared by the community, one row per Plugin with its version and what it does. Only the versions this version of The One can run are listed.
-- **Installed**: the Plugins on this computer, local copies included (below). The ones a role uses are marked **Used by a role**, and a row shows **Update** when the library has a newer version. **Open Plugins folder** at the top right opens the folder that holds the local copies.
+- **Installed**: the Plugins on this computer, local copies included (below). The ones a role uses are marked **Used by a role**, and a row shows **Update** when the library has a newer version. **Open Plugins folder** above the list opens the folder that holds the local copies.
+
+**Make your own** beside the tabs asks the main assistant for a new Plugin; see [Make a Plugin of your own](#make-a-plugin-of-your-own).
 
 A row opens the Plugin's details, with **Overview**, **Components** and **Settings**. When a Plugin in the library has several versions, its details let you pick the **Version**: it starts on the newest one this computer can install, the list marks the one **Recommended for this device** and the **Latest**, and a version with no package for this computer is marked **Unsupported on this device**.
 
@@ -45,7 +47,9 @@ A row opens the Plugin's details, with **Overview**, **Components** and **Settin
 
 Choose **Install Plugin** on a Plugin's row in the library. The One first reads what the change would do, then asks you once in a system dialog: which version of which Plugin, which Plugins it needs that come along, which components are not for this computer and are left out, and how much is downloaded; when there are executable components, it says they run with your user permissions when an Agent uses them (**Full local access**). Installing checks and stores the Plugin files; it does not run Plugin code.
 
-Once you confirm, a panel at the top of the Plugins page follows the change: which component is downloading and how far along it is, with **Cancel**. When it is done, it gives each Plugin's result, such as **Installed 1.3.0**.
+Once you confirm, a panel at the top of the Plugins page follows the change: which component is downloading and how far along it is. When the Plugin's programs run on Python, it then says **Preparing the Python it runs on**. That is part of installing and can take a few minutes the first time, so a Plugin that says **Installed** works at once. **Cancel** stops the change at any time, and takes effect right away. When it is done, the panel gives each Plugin's result, such as **Installed 1.3.0**.
+
+When a Plugin could not be installed, the panel says why: its files could not be downloaded, its Python could not be prepared, another Plugin it needs could not be installed, or it needs a newer version of The One. When an update did not go through, the version you had still works.
 
 Open a Plugin in **Installed** for the rest:
 
@@ -59,7 +63,7 @@ On the website, **Open in The One** on a Plugin in the [Plugin catalog](https://
 
 ![The install window for a Plugin opened from the website: nothing is installed before Check and continue](/docs-assets/images/0.5/en/plugins-install.png)
 
-A Plugin needs no Python or Node on your computer. The One builds a Python environment for it from the Plugin's own locked list of packages, and the first build can take a few minutes. Servers written for Node can run on the Node that comes with The One.
+A Plugin needs no Python or Node on your computer. While installing it, The One builds a Python environment for it from the Plugin's own locked list of packages. Servers written for Node can run on the Node that comes with The One.
 
 ## Local copies
 
@@ -88,7 +92,12 @@ To give a Plugin to another role, choose **Add to a role** in the Plugin's detai
 
 Before the main assistant gives a working group work, it checks whether the Plugins that group uses are on this computer. When one is missing and the work needs it, it installs it from the official catalog itself, through the same signature checks and without a dialog, and tells you in a line what and why; the call is recorded in the action log like any other. Its details then carry **Installed by an Agent**. The accounts and keys a Plugin needs are yours to give: the main assistant asks for them with a secure setup card. When this computer has no version of the Plugin that runs here, it tells you what the group does without it.
 
-When roles use Plugins this computer cannot run yet, for example after you add a working group or import a Space, **Installed** lists them at the top under **The teams name Plugins that cannot be used yet**, each with the reason, and **Install Plugin** beside the ones that can be installed. The review before you add a working group names the Plugins it still needs first (see [Add and update working groups](./groups#the-review-before-adding)).
+**Installed** also names the Plugins your teams want that do not work on this computer, for example after you add a working group or import a Space:
+
+- **Plugins your teams cannot use right now**, above the list, are here but do not work. Each has its reason, such as a version other than the one the teams ask for, or another Plugin it needs that is not installed.
+- **Plugins your teams can use that are not installed**, below the list, are an offer: the teams work without them. Those the Plugin library has carry **Install Plugin**; for the others it says **Not in the Plugin library**.
+
+The review before you add a working group names the Plugins it still needs first (see [Add and update working groups](./groups#the-review-before-adding)).
 
 ## Apps
 
@@ -106,11 +115,34 @@ Executable components run with your own user permissions: while they run, they c
 
 As with every tool, what Agents do through a Plugin is recorded in **Settings › Data and undo › Action log**. See [Action log, undo and stopping](../action-log).
 
-## Make and share a Plugin
+## Make a Plugin of your own
 
-A Plugin is a folder with a `plugin.json`. The easiest way to make one is to ask the main assistant: it builds the Plugin from Skills, scripts and MCP servers in the Plugins folder, where it is a local copy that every Space can use, and adds it to the roles that need it. A Plugin folder you put in the Plugins folder yourself shows in **Installed** too.
+Every trade has a step that no ready-made tool does: look up your own price list, work out shipping by your own rules, read what your own system exports. Make that step a Plugin, and every working group can use it, and others in your trade can too once you share it.
 
-To share a Plugin you made, open it in **Installed** and choose **Share Plugin** under **Settings**, pick a visibility (**Public**, which is selected at first, listed after review; **Unlisted**, reachable by its link; or **Private**, visible only to your account) and add tags. Sharing needs you signed in to your The Zeroth account, and the visibility and tags apply only to the first share: later versions keep the settings on the website. The One packages, signs, uploads and submits it in one step. The names and descriptions of its settings are shared; your tokens, accounts and the values you entered are not. Follow the review with **Manage on website**.
+On **Extension Center › Plugins**, choose **Make your own**. The main assistant's composer then holds "Make me a Plugin that lets my working groups"; finish the sentence and send it. Telling the main assistant directly does the same. It builds the Plugin from Skills, scripts and MCP servers and adds it to the roles that need it. What it makes is a [local copy](#local-copies) that every Space can use.
+
+- Say exactly what it should look up or work out, and give one or two real examples with the right answer, such as "Longjing costs 128 a box".
+- A program written in Python can use packages from PyPI, with nothing to install yourself: the main assistant names them in the Plugin's `requirements.txt`, and The One picks the versions for each kind of computer and prepares the Python they run on.
+- If you wrote a Plugin yourself, put its whole folder, with its `plugin.json`, into the Plugins folder, and it shows in **Installed**.
+
+### Change one you have
+
+Open a Plugin in **Installed**, choose **Have the main assistant change it** under **Settings** and write what you want changed. For an official Plugin or somebody else's, it changes a copy of your own: from then on your copy runs, the installed version stays, and **Remove local copy** goes back to it.
+
+## Share your Plugin
+
+Open it in **Installed** and choose **Share Plugin** under **Settings**. Sharing uses your The Zeroth account and a username you pick on the site, which is what others see. The window first looks the Plugin over and tells you what it found:
+
+- **The name it goes out under**: your username, the Plugin's ID and a version number. If you shared it before, this is its next version, and the number goes up by itself; if nothing has changed, there is nothing to share.
+- **The computers it runs on**: programs written in Python run on a Mac, on Windows and on Linux, whichever you made them on. Compiled programs and system scripts run only on their own system, and the window names the file.
+- **Put these right first, then share it**: for example, a program uses a package that `requirements.txt` does not name, so it would not start for others. **Ask the main assistant to fix it** puts these points into its composer.
+- **Once it is shared, anyone can read these places**: whatever looks like a key or a password, or names a folder on your computer, is listed with its file and line. Look at them, then decide whether to share it anyway.
+
+**Submit for review** packs the Plugin, uploads it and hands it to The Zeroth. Once it has passed, everyone can find it in the Plugin library and install it on their own computer. The keys and settings you entered under **Configure Plugin** are not uploaded. **See how it stands on the site** shows how far the review is, and why if it did not pass.
+
+If what you share is a changed copy of somebody else's Plugin, it goes out as a new Plugin of yours, and its page says which Plugin and version it was made from.
+
+You can share a working group that uses the Plugin too: the window for sharing a group says which of its Plugins others cannot install yet, and lets you share that one first. Whoever adds your group gets the Plugin you shared. See [Share your groups](./share-groups).
 
 ## Official Plugins
 
