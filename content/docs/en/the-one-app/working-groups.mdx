@@ -33,20 +33,19 @@ A group can take more than one piece of work. When you want something else on th
 
 Each group on a matter has a card in the board's **Working groups** area, titled with the group's name, such as **General group**. It shows:
 
-- Its state: **Working**, **Asking**, **Delivered**, **Failed**, **Not started** or **Queued**.
-- **Asked for**: the work it was given.
-- **Folder**: where it works. Relative paths in its messages and deliveries open from there.
+- Its state: **Working**, **Asking**, **Delivered**, **Failed**, **Not started** or **Queued**; **Paused** while it is paused, and **Stopped midway** when the app closed on it in the middle of its work.
+- **Technical details**, folded: **Asked for** is the work it was given, and **Folder** is where it works; relative paths in its messages and deliveries open from there.
 - Who talked to it last, such as **You talked to it last** or **The main assistant talked to it last**.
 - Messages from other groups, such as "The working group … asked it something".
 - **Last model used**: the model its last reply for this matter really came from.
 - Where its work waits when it serves several matters, and which members keep failing.
 - When closing the matter stopped it mid-work, **It paused when the matter was closed; reopen the matter and it goes on.** (see [Closing and reopening](./matters#closing-and-reopening)).
 
-Its buttons are **Talk to this group** and **Pause** or **Resume**, and, when they apply, **Do this first** and **Retry now**.
+Its buttons are **Talk to this group** and **Pause this group** or **Resume** (**Go on** for a group that stopped midway), and, when they apply, **Do this first** and **Retry now**.
 
 ## All groups at once
 
-To see what the groups on all your matters are doing, open **Panorama** in the sidebar. Each matter that waits for you, is at work or is in trouble gets a column, and each working group in it is drawn as a small graph of its template: a dot per Agent, with its name and whether it is thinking, calling a tool, waiting on someone or in error, and arrows for who hands work to whom. Click an Agent for its details, or a group's name for the group's own page. See [Panorama](./panorama).
+To see what the groups on all your matters are doing, open **Panorama** in the sidebar. Each matter that waits for you, is at work or is in trouble gets a column, and each working group in it is drawn as a small graph of its template: a dot per Agent, with its name and whether it is thinking, running a command, using a tool, waiting or in error, and arrows for who hands work to whom. Click an Agent for its details, or a group's name for the group's own page. See [Panorama](./panorama).
 
 **See what each group is doing now** on Teams and tools opens Panorama too. For one matter's groups, open the matter: on its page, under what waits for you, each of its groups draws its Agents now, as on Panorama (see [The board](./matters#the-board)).
 
@@ -54,7 +53,7 @@ To see what the groups on all your matters are doing, open **Panorama** in the s
 
 Talk to this group opens, on the right of the window, the conversation of the Agent the work was given to. What you write goes straight to that group, as your own words, and the board then says you talked to it last. The main assistant sees that too: from then on it leaves that group's questions to you instead of answering them itself.
 
-In the conversation, your messages show as yours. Messages that reached the group from elsewhere show as cards that name their source: **Main assistant** for the work it handed over, **Another working group**, **Trigger** and so on. You can tell at a glance who asked the group for what.
+The conversation opens with the outline only. Your messages show as yours; the work the main assistant handed over is one line, **Assignment received**; and what the group did in between folds into one line, such as **Command** or **Tool activity ×3**, that opens into one line per step. **Technical details**, at the top, brings the whole conversation: messages that reached the group from elsewhere become cards that name their source (**Main assistant**, **Another working group**, **Trigger** and so on), so you can tell at a glance who asked the group for what, and the raw tool names and arguments are there too. **Hide technical details** goes back.
 
 A question card's **Answer** and a delivery card's **Open the conversation** open the conversation of the Agent that asked or delivered, which can be another member of the group. Opening it counts as having seen what the group handed back.
 
@@ -62,13 +61,16 @@ If the group is busy with another matter's work when you write, your message is 
 
 ## Pause, resume and retry
 
-- Pause stops the group cooperatively: each member finishes the step at hand, then stops. Its work for other matters stops too. Resume lets it go on.
+- **Pause this group** is cooperative: each member finishes the step at hand, then stops. Its work for other matters stops too. **Resume** lets it go on, also while its members are still coming to rest.
+- When the app closed in the middle of a group's work and the group did not go on by itself, its card says **Stopped midway**. **Go on** has it check how far it got first, then carry on.
 - Agents that hit an error do not give up. They retry by themselves, waiting longer each time, up to ten minutes between tries, or longer when the provider says when to try again. The card says which member is failing, what it ran into, since when, and when it tries next. For a failure on the model side, the card has **Try now**, **Change model** and **See why**; when a model was chosen for this matter or for one above it, **Change model** opens that choice, and otherwise the model settings. For any other failure, Retry now asks the failing members to go on at once.
 - When the network is down or the model service says it is too busy, an Agent first waits where it is, for up to 15 minutes, and goes on once it can; only after that does it retry as above.
 - When only you can fix the problem (a refused key, no access, a plan without that usage, credit used up), the card offers **Open this connection** instead; when the official connection's allowance is used up, it offers **Open my subscription**, to renew or upgrade your plan on your account's subscription page. When the connection's key or sign-in was refused, the failing members retry within seconds of you replacing it there.
 - To stop everything at once, use **Stop All Agents** in the app menu or the tray. See [Action log, undo and stopping](./action-log).
 
 ### Groups that stall
+
+After ten minutes without a sign from a group, unless it waits for you, its line adds **Possibly stuck**. That is only a hint: a long command looks the same.
 
 Sometimes a group's card still says Working while the group has stopped: the whole group has rested for two minutes (no Agent at work and no command still running) without handing anything back or asking anything, or for ten minutes its members have done nothing but retry errors. The main assistant then gets a notice saying since when, who worked last and what it last said, and, with errors, each member's error. It reads that and decides: tell the group what it lacks, give the work to another group or to other models, or tell you what is stuck. Only you can fix a model connection, its key or its usage limit; once you have, the assistant has the group retry.
 
@@ -112,14 +114,14 @@ A part with its own goal and delivery can become a sub-matter with a board of it
 
 Once a group works on a matter, the switch above the board flips to **Theater**: what every working group's Agents are doing, on one screen. On the [Panorama](./panorama), **Open theater** in an Agent's details and **Branches done: N** open it too. Each group has a section named like its card, with its sub-Graphs inside. A bar on top shows each TaskBoard's progress and how many Agents are working, waiting for you, waiting on others, in error, idle or stopped.
 
-- Each Agent has a lane on a timeline that ends at now (**5 min**, **15 min** or **1 hour** back), in one of these states: **Thinking**, **Calling a tool**, **Needs you**, **Waiting on others**, **Error**, **Idle** or **Stopped**. Beside it, one line says what it is doing right now. Handoffs between Agents are drawn as arrows. While the app was closed, an Agent whose work was half done reads **Stopped midway**, until it goes on.
-- Click a stretch of a lane for its start and end, each tool call in plain words, the raw tool name and its arguments.
-- **Live tiles** show what an Agent is writing, the tail of the command it runs and the latest image it saw: two by default, picked from the Agents at work, and up to four pinned.
+- Each Agent has a lane on a timeline that ends at now (**5 min**, **15 min** or **1 hour** back), in one of these states: **Thinking**, **Calling a tool**, **Needs you**, **Waiting on others**, **Error**, **Idle** or **Stopped**. Beside it, one line says roughly what it is doing right now, such as **Running a command · for 2 min**. Handoffs between Agents are drawn as arrows. While the app was closed, an Agent whose work was half done reads **Stopped midway**, until it goes on.
+- Click a stretch of a lane for its start and end and each tool call in plain words.
+- **Technical details**, at the top right, names the very command or file beside each lane and adds the raw tool names and arguments to an opened stretch. It brings the **live tiles** under the lanes too, with what an Agent is writing, the tail of the command it runs and the latest image it saw: two by default, picked from the Agents at work, and up to four pinned.
 - Click an Agent to open its conversation, as from the group card.
 
 Theater only watches: it adds no approvals, pauses or limits.
 
-![Theater: every working group's Agents on one timeline, with live tiles](/docs-assets/images/0.5/en/working-groups-theater.png)
+![Theater with Technical details on: every working group's Agents on one timeline, the very command each runs, and live tiles under them](/docs-assets/images/0.5/en/working-groups-theater.png)
 
 ## Review
 

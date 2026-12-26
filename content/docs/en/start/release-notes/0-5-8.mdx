@@ -113,6 +113,9 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - With DeepSeek, Kimi and Gemini 3 in the OpenAI Chat format, the model's reasoning goes back with the next step, so work with several tool calls no longer ends at the second one.
 - When a relay moves a conversation to another account, the conversation goes on; every later step used to be refused.
 - An Agent's next step uses the connection of the step before. With services in the Chat format and most relays, every step used to connect anew; where the service is far away, each step now waits a few tenths of a second less.
+- After the computer wakes or moves to another network, an Agent's next step goes on at once. Before, it could wait for up to three minutes, and sometimes it stopped until you woke it.
+- Turn the system proxy on or off while the app is open, and the next model call goes the new way, as do triggers that watch a page and the phone channel. Every call used to fail until you started the app again; and when the app had been opened with the proxy on and the proxy was then turned off, no page could read its data.
+- With a system proxy on another machine, such as a company's, the app opens as usual. It used not to open.
 - Services in the Anthropic format: when the key is refused as `x-api-key`, it is tried once as Bearer (vLLM takes only that), and the address may end in `/v1` or not.
 
 ## From the terminal and other programs
@@ -151,7 +154,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - After you change the interface language, your earlier messages no longer show a line above them that was meant for the Agent.
 - Times are written on a 24-hour clock in the interface's language, and the fields that ask for a date or a time follow that language too. A Chinese interface used to show some of them in English.
 - Theater says in words what an Agent does with every tool; some used to show only the tool's own name. A Plugin that is not on this computer goes by its name as well.
-- **Delivered lately** on the first page begins with what was handed in last. It used to go by when the work began, so the newest could be missing. The day's greeting no longer counts deliveries you have already judged.
+- **Delivered lately** on the first page begins with what was handed in last. It used to go by when the work began, so the newest could be missing. **At work** lists the groups that are working first; a few paused ones used to push them out. The day's greeting no longer counts deliveries you have already judged.
 
 ## Updating, removing and copying a working group
 

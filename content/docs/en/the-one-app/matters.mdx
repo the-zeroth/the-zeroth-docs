@@ -61,17 +61,19 @@ The matter's buttons sit at the top right of the window:
 
 Once a working group works on the matter, a switch at the left above the board flips between **Board** and **Theater**. Theater shows every group's Agents at work on one screen; see [Theater](./working-groups#theater). On the [Panorama](./panorama), **Open theater** in an Agent's details opens it too.
 
+Between the header and the board, each group at work on the matter has a line: what it is doing or waiting for, and when anything last happened, such as **Running a command · Last activity: just now**. Open it to see what each busy member waits for and how long it has waited. After ten minutes without a sign, unless the group waits for you, the line adds **Possibly stuck**; a long command looks the same, so it need not mean a fault. Where the group keeps a plan, the plan stands under the line as **Done**, **In progress** and **Up next**; while the work stands still, the middle part reads **Stopped at**. Below that, **What stops when I pause?** opens into what pausing a group, closing the matter and the emergency stop each stop.
+
 ![The top of a matter's page: what it spent, the plan of the working group on it (done, in progress, up next), and the Board and Theater switch](/docs-assets/images/0.5/en/matters-header.png)
 
 ## The board
 
-Under the header is the matter's board, in two columns.
+Below is the matter's board, in two columns.
 
 On the left, from the top:
 
 - **Waiting for you**: what waits for you on this matter or its sub-matters, such as a group's question or a delivery that waits for your verdict, each with the working group it came from. These are the same cards as in the main assistant's conversation, in the strip above it and on the Panorama, and you answer, judge or resume right on them (see [Waiting for you and deliveries](./needs-you)). Only the latest delivery of a piece of work waits here; earlier ones become history. Once you have handled a question or delivery, the board's own **Question** or **Delivery** card for it is under Progress.
 - **For … to handle**: there only while work an outside program gave waits for that program. Each program has a section, folded at first, with its name and a count, such as **For the command line to handle · 2**. It holds what the groups asked that program, delivered to it or could not finish, and none of it counts as waiting for you. Open it for the same cards, and step in whenever you like (see [Whoever gives the work settles it](./remote#whoever-gives-the-work-settles-it)).
-- **Working groups**: a card for each group working on the matter, with how many Agents are at work beside the heading. Each card draws the group's Agents now, as [Panorama](./panorama) draws them: a dot per Agent, with its name and whether it is thinking, calling a tool, waiting for someone or stuck on an error. Beside them are the work it was given, its folder and the card's buttons (see [Cards](#cards) below). Clicking an Agent opens Panorama's panel beside the board, with what it is doing and just did, **Open conversation** and **Open theater**; Esc closes it. The groups of the open sub-matters under this one are drawn here too, each linking to its sub-matter.
+- **Working groups**: a card for each group working on the matter, with how many Agents are at work beside the heading. Each card draws the group's Agents now, as [Panorama](./panorama) draws them: a dot per Agent, with its name and whether it is thinking, running a command, using a tool, waiting or stuck on an error. Beside them are who talked to it last and the card's buttons; the work it was given and its folder are folded under **Technical details** (see [Cards](#cards) below). Clicking an Agent opens Panorama's panel beside the board, with what it is doing and just did, **Open conversation** and **Open theater**; Esc closes it. The groups of the open sub-matters under this one are drawn here too, each linking to its sub-matter.
 - **Readings and panels**: data cards and panel cards, which need the width.
 - **Progress**: everything else, newest first and grouped by day, each entry with the time it last changed. Long text starts folded.
 
@@ -102,7 +104,7 @@ Everyone writes the same kinds of cards, except four that The One keeps in step 
 | **Files** | Anyone | File paths, one per line. | Open the files; add, edit, remove. |
 | **Data** | The main assistant or a working group | What a source says now: a Plugin tool, a file or folder, a web page or a command, shown as a number, a table, a line chart or text. | **Read now**, **Pin**, rename, remove. |
 | **Panel** | The main assistant or a working group | A Plugin tool's panel, pinned to the board for you to use. | Use the panel, **Reload**, rename, remove. |
-| **Working group** | The One | A group at work on the matter: its state, what it was **Asked for**, its **Folder**, the model its last reply came from and who talked to it last. | **Talk to this group**, **Pause** or **Resume**, **Do this first**, **Retry now**. See [Working groups](./working-groups). |
+| **Working group** | The One | A group at work on the matter: its state, the model its last reply came from and who talked to it last; **Technical details** opens what it was **Asked for** and its **Folder**. | **Talk to this group**, **Pause this group** or **Resume**, **Do this first**, **Retry now**. See [Working groups](./working-groups). |
 | **Question** | The One | A question a group asked, with its options, and who answered it. | **Answer** opens the asking Agent's conversation. |
 | **Delivery** | The One | Work a group handed back, how that piece of work stands, and its **Evidence**. | **Accept**, **Rework**, **Give up**; **Open the conversation**. |
 | **Cadence** | The One | The matter's triggers: what each waits for, where its work goes, and its next and last fire. | **Fire now**, **Pause** or **Resume**. See [Triggers and running in the background](./triggers). |
