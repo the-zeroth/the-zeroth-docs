@@ -55,7 +55,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 ## Closing the app and opening it again
 
 - Work in progress on a matter goes on by itself after you open the app again, whether you quit it, it crashed or the computer restarted. Every piece used to wait for you to choose **Resume all**. Other tasks and your conversations with the main assistant still ask you first, and so does work left for more than a week. To have everything go on by itself, or everything ask you first, use **Settings › General**; if you had set the old switch, your choice stays. See [It stays alive](../../multi-agent-architecture/single-agent#it-stays-alive).
-- The bar at the top now lists each piece of work that was left unfinished: at which step it stopped, and whether it has gone on by itself or waits for you to choose **Resume all**. It used to say only how many there were.
+- The bar at the top now lists each piece of work that was left unfinished: whether it has gone on by itself or waits for you to choose **Resume all** and, where the group keeps a plan, at which step it stopped. It used to say only how many there were.
 - A trigger that comes due after the app is opened again, and work queued for a group that is at rest, now start by themselves. They used to stand still until you sent that group a message; what stood still before the update starts by itself too.
 - When the app closed while an Agent was waiting to retry a failing model service, its task is now counted under **Interrupted tasks**, and **Resume all** goes on with it. It used to be left out, and stayed where it was.
 - Work that did not go on by itself now reads **Stopped midway**, with **Go on** beside it, and paused work reads **Paused**. Both used to say that there was an error and that it was being retried, while nothing was. The hours the app was closed, which Theater and the Panorama used to count as an Agent thinking, are no longer counted.
@@ -65,7 +65,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 
 ## How far a piece of work has got
 
-- At the top, a matter's page now shows each group's plan for this very piece of work: what is done, what is in progress and what comes next; where the work stands still, it says at which step.
+- Where a group keeps a plan for the piece of work, the top of the matter's page now shows it: what is done, what is in progress and what comes next; where the work stands still, it says at which step. Of the official groups, the Site launch team and the Self-improvement lab keep one so far.
 - The first page, the Panorama and a matter's page say in one line what each group is waiting for, such as **Waiting for the model**, **Running a command** or **Waiting for you**, and when its **Last activity** was. After ten minutes without any it reads **Possibly stuck**, and opening the line shows which command it is and how long it has run. A command that took twenty minutes used to look as if nothing was happening.
 - Words you add while a group works say whether they were read: **Queued for the next turn**, or **Seen this turn**. Before, you only knew that they were sent.
 - Where an Agent uses a tool, the conversation just says **Command** or **Tool activity**, and what it was is a click away.
