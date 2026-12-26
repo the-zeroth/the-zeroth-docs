@@ -42,6 +42,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - External tools (MCP) that are started with `npx` now come up. With Node in its usual place (`C:\Program Files\nodejs`), none of them did.
 - In commands run with cmd, the path of a program or file can be put in quotes; before, that ended in "not found". PowerShell scripts with Chinese text in them run as they are, too.
 - A file an Agent edits keeps its line endings. Changing one word used to change every line's ending, and the review showed the whole file as rewritten.
+- When a group works through a TaskBoard, the result of every finished layer is kept. The board could not be saved while something was reading it, about one time in twenty, and the finished layer could then count as failed.
 - Evidence packs now list the tests and builds that were run.
 - The close button of a panel that slides in from the side no longer lies under the window's own buttons, where a click closed the whole window.
 
@@ -95,6 +96,8 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - When you choose a model and The One does not know how much it reads at once, or that is too little for Agents, a line beside it says so, and you can enter the right figure there.
 - What a service has refused, such as pictures or a thinking depth, The One remembers for 30 days and leaves out of later requests. You can now see what it remembers, and **Forget these** has it try again once the service has changed.
 - The advanced model settings now say in plain words what each one does.
+- **Log out** ends the account's sign-in only: the services you connected, their keys and your ChatGPT sign-in stay on this computer. Logging out, or a sign-in that ran out and could not be renewed, used to delete all of them without a word, and you had to enter them again.
+- A power cut or a forced quit just as settings are being saved no longer costs you your keys and settings; the file could be left empty. When the system keychain cannot be opened for a moment, the connection stays, and is back once it can.
 
 ## The teams' models, or your own
 
