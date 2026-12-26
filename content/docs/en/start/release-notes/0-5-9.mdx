@@ -1,0 +1,54 @@
+---
+title: The One 0.5.9 Release Notes
+description: In 0.5.9 you teach a working group of your own in conversation, find the groups people share by the work you need done, and read what a new version changes before you take it. Behind a proxy or in a company's network, models, Plugins, working groups and the commands Agents run now get through. After you switch Spaces, the main assistant works with that Space's current Plugins and prompts at once. Released together on macOS, Windows and the Linux server.
+---
+
+These notes cover The One 0.5.9 on macOS and Windows and the [Linux server](../linux-server) 0.5.9 released with it. It follows [0.5.8](./0-5-8).
+
+## Teach a group of your own in conversation
+
+- Tell the main assistant how your trade does something, such as "From now on, give the return rate a line of its own in the weekly report", and it writes that into the guide of the group that does this work. When you share the group, it goes along. Before, the assistant could only keep it as a rule for the whole Space, or send you to the group's page to write it yourself. See [Teaching it in conversation](../../the-one-app/your-own-group#teaching-it-in-conversation).
+- What the guide says on the point already is changed where it stands, everything else stays word for word, and you are told in a line what it says now. The group works the new way from its next step; if a change came out wrong, choose **Undo** under **History** on its page.
+- A new name, or other work to go to it, can be asked for the same way.
+- When you want a group for work nobody has done here yet, the main assistant first asks where a newcomer to the trade goes wrong, and writes the guide from your answers.
+
+## Find groups made by people who know the work
+
+- **Add a working group** now has **Made by others**: the groups people share in public. Write what you need done, such as "tenders", and those that fit come first; **View** opens the review, and you decide after reading it. Before, you had to look for them on the site. See [Finding a group someone else made](../../the-one-app/capabilities/groups#finding-a-group-someone-else-made).
+- When no official group fits and somebody has made one for this very kind of work, the main assistant tells you who made it and gives you the link. Whether to add it is up to you; the General group does the work meanwhile.
+- Nobody has checked the groups people share, and both the review and the main assistant say so.
+- What you look for is not sent to the site: The One reads the public list and looks through it on your computer.
+
+## Know what a new version changes before you take it
+
+- When you share a new version you can say in a few words **what this version changes**, and people who use the group read it before they update. Before, they saw only which files would be replaced. See [Publishing a new version](../../the-one-app/capabilities/share-groups#publishing-a-new-version).
+- From now on every new version of an official group says what it does better than the one before, and the main assistant passes that on when it tells you about the version.
+- When a group was shared again under the same version number, the update names the versions of the share, such as from 3 to 4. It used to say from v1.0 to v1.0.
+
+## Behind a proxy or in a company's network
+
+- The Plugin store, the groups to add and their downloads now use the proxy set in your system. They only ever connected directly, so on a computer that goes online through a proxy the lists stayed empty and nothing could be downloaded.
+- The `git`, `npm` and `curl` that Agents run, the scripts of Plugins, the commands that triggers and cards watch, and Skills imported from a Git address use the same proxy. They went around it before, which was slow at best and often failed.
+- Addresses your system is set to reach without the proxy, such as a model server in the office, The One asks directly too. Everything used to go to the proxy, so an address that opened in the browser could not be reached from The One.
+- The One trusts the certificates your system trusts. Some companies inspect what enters and leaves their network and sign the sites' certificates themselves; there you could sign in, but no model could be reached.
+- Signing in to Mailbox with a Google account goes through the proxy too.
+- For the settings that count, and for what is not covered yet, such as a proxy set by an automatic configuration script (PAC), see [Proxies and company networks](../getting-help#proxies-and-company-networks).
+
+## After you switch Spaces
+
+- When you switch to another Space, the main assistant and the conversations there use its current Plugins, their settings and its prompts at once. The assistant used to keep what it had when you last left that Space, until you opened the app there again.
+- Every conversation keeps to the prompts and tools of its own Space. A change in one Space used to give its prompts to the conversations of the others too, and some of its tools stayed there for good.
+- A model you chose for one conversation is still there after you switch. Choosing a model now changes only the model; what an Agent has tidied in its own context stays.
+
+## A run is called a run
+
+- One piece of work by a group is a **run** everywhere in the app, what you read in it is a **conversation**, and a Graph is only the definition of a group. These names used to be mixed.
+- When you delete a run, the window names it, says when it was last active and which records go for good, and that the Graph it was started from stays. It used to ask whether to delete the Graph, as if the whole group would go. See [All runs](../../the-one-app/settings/all-runs).
+- Under **Settings › Runs by itself**, each trigger's buttons now stand below its text, so its name and description are no longer squeezed into a narrow strip.
+
+## Linux server
+
+- A machine that goes online through a proxy can now install Plugins: they are downloaded through it.
+- Agents reach their models when the shell that starts the server names a SOCKS proxy, as the lines a proxy program gives you to copy often do. The server used to say that it was ready, but no Agent ever answered, and `doctor` ended in an error.
+- The server trusts the certificates its machine trusts.
+- For the variables to use, and how to set them under systemd, see [Proxy and certificates](../linux-server#proxy-and-certificates).
