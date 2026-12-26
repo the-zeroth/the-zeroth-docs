@@ -57,7 +57,7 @@ Every undo shows a preview first, and nothing is touched until you confirm:
 
 - files go back to how they were before the first change in what you chose: what an Agent created is removed, what it changed or deleted is put back, and what it moved or renamed goes back to its place, even when it was too large for a copy;
 - a file that is not an Agent's own and cannot go back stays where it is, with the reason beside it; where it has taken the place of a file of yours, it stays under another name, such as `plan (2).md`, and yours goes back to its place;
-- a file changed again since is left alone, unless you tick **Put these back too (overwrites the later changes)**;
+- a file changed again since is left alone, unless you tick **Put these back too (overwrites the later changes)**; one that was only written again with the same content, as when git switches to another branch and back, does not count as changed;
 - a file whose copy was not kept, or has expired, is reported as such rather than guessed.
 
 The undo is itself recorded under **Undos**, where **Undo this undo** puts the files back the way they were just before it. An undo by matter or by time belongs to no run, so that list is the only place to find it; a matter's **Changes** says when the matter's work was last undone and links there.
@@ -101,7 +101,7 @@ You can stop work short of stopping everything:
 
 - **A matter's usage limit.** On the matter's page, click **Estimated spend**, then **Set limit**, and give a figure in USD or millions of tokens. The matter's working groups pause at their next checkpoint once they have spent that much without you stepping in, until you resume them; see [Spending and limits](./matters#spending-and-limits).
 - **A run's usage limit.** **Usage limit** under **Run controls** in All runs pauses each run of one Graph, or of every Graph, after the tokens you set; see [All runs (developer view)](./settings/all-runs).
-- **One working group.** **Pause this group** on its card on the board stops it after each member's current step, including its work for other matters; **Resume** lets it go on.
+- **One working group.** **Pause this group** on its card on the board stops it after each member's current step, including its work for other matters; **Resume** lets it go on, also before the pause has settled.
 - **A whole matter.** **Close matter** pauses its work and its triggers; **Reopen matter** picks up where they stopped.
 
 All of these are cooperative: each Agent finishes the step at hand, then stops.

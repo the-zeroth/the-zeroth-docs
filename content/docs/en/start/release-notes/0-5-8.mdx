@@ -70,6 +70,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - Words you add while a group works say whether they were read: **Queued for the next turn**, or **Seen this turn**. Before, you only knew that they were sent.
 - Where an Agent uses a tool, the conversation just says **Command** or **Tool activity**, and what it was is a click away.
 - What **Pause this group**, **Close matter** and the emergency stop each bring to a halt is written on the matter's page.
+- If you change your mind after **Pause this group**, **Resume** is there at once; you no longer have to wait until the pause has settled. A paused group no longer counts as standing by either: its card in Teams and tools says **Paused**, and on which matter.
 - When a group keeps running into errors, the main assistant tells you once, and again only after somebody had it try and it still failed. It could say so again at every retry and every start of the app, or never.
 
 ## Undoing what Agents changed
@@ -79,6 +80,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - A renamed folder comes back with all that is in it, and files that traded names, or a file that became a folder, are put right as well.
 - When more than 64 files were deleted at once, or a whole folder outside the project, all of them now come back. It used to be 64 at most.
 - Changes to permissions only, and changes that leave a file's size and time as they were, are really undone now. The preview used to say that the file was already as before.
+- A file that was only written again, with the same content, is put back like any other. Once git had switched to another branch and back, or files had come out of an archive or a synced folder, an undo used to take them all for changed by you since, and left every one alone.
 - Files outside the project that were changed with PowerShell or cmd can be put back on Windows too. Commands there used to be read by the rules of a Mac, and mostly no copy was made.
 - Where an Agent brought a file from elsewhere over one of yours, an undo now keeps both: yours goes back to its place, and the other stays beside it under another name.
 - When an Agent tidies up Downloads, Desktop or Documents, you can now undo that as well, and every file goes back to its place. What a script moved or deleted there could not be put back before. On Windows, folders right under a drive, such as `D:\shop`, now count like any project. See [Downloads, Desktop and Documents](../../the-one-app/action-log#downloads-desktop-and-documents).
@@ -110,6 +112,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - Tool calls that a service sends without a number, or several under one number, all arrive.
 - With DeepSeek, Kimi and Gemini 3 in the OpenAI Chat format, the model's reasoning goes back with the next step, so work with several tool calls no longer ends at the second one.
 - When a relay moves a conversation to another account, the conversation goes on; every later step used to be refused.
+- An Agent's next step uses the connection of the step before. With services in the Chat format and most relays, every step used to connect anew; where the service is far away, each step now waits a few tenths of a second less.
 - Services in the Anthropic format: when the key is refused as `x-api-key`, it is tried once as Bearer (vLLM takes only that), and the address may end in `/v1` or not.
 
 ## From the terminal and other programs
@@ -117,6 +120,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - Open the coding tool first and The One later, and the tools are still there: while The One is closed, a call says that it is not running and how to open it, and once it is open they work in the same session. Before, that session never had them. See [Outside callers](../../the-one-app/remote#set-it-up).
 - When a task another program gave stands still because its model cannot be used, the program is told at once why, and which page of the app puts it right; the Agent then goes on by itself. It used to read as still working. See [What a program can do](../../the-one-app/remote#what-a-program-can-do).
 - A coding tool gives The One work only when you name The One or one of its working groups. It used to do so when it thought the work suited one.
+- If you do not want The One in your PATH, saying so once is enough now: run `the-one uninstall-cli`, or turn off **Keep the-one on PATH** in **Settings › Phone and other programs › Outside callers**, and restarts, updates and new installations leave it off; turn the switch on to have it back. The app used to add it again at every start. See [Outside callers](../../the-one-app/remote#set-it-up).
 - `the-one` says everything in English. `the-one start` comes back once the models are loaded, and just after the app opens `the-one status` says `still loading` instead of not connected.
 - Files a delivery names with their full path are now checked on macOS and Linux too: when one is missing or empty, the group is asked to put it right before the work is handed over. Only Windows did this before.
 
@@ -134,12 +138,14 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - A file address in the conversation is one link even when its folders or files have Chinese names. It used to break off at the first Chinese character.
 - In **All runs**, **Executing** counts only runs where an Agent is at work, no longer those at rest.
 - On the Panorama and a matter's page, a command that has run for more than a quarter of an hour still says that it runs. It used to read as thinking.
+- Another matter opened from the sidebar starts at its top. It used to open as far down as you had scrolled in the last one, without its title.
 - A working group's page says what each Agent is doing in one place, no longer at work above and at rest below.
 - Teams and tools says of each group's matters whether it works on them, waits for you or did not finish them. Any group with a matter in hand used to read as working.
 - The Browser page says of each tab who is using it, and a tab an Agent works in carries a dot. While one tab was busy, every other tab, your own included, used to say that an Agent was working in it.
 - In the main assistant's conversation, deliveries and questions you have dealt with lose the colour of something that waits for you.
 - The numbers in the weekly report agree with each other: new runs that triggers started and the tasks they brought are counted apart, and beside how often you were asked stands how much was delivered in the same days.
 - External tools and Skills that come from a Plugin say which one, and can be looked at but not changed there. They used to look editable and refuse to be saved. In the official Space, the external tools page asks you to copy the Space first, like the other pages.
+- What you chose in a Plugin's **Settings**, such as the model that draws your images, is still there after the Plugin is updated. Every update used to put the defaults back without a word; where that has happened, 0.5.8 brings your choices back the first time you open it.
 - A model whose price is not known says **Unknown price** instead of $0. Where a service reports the cost itself, that is what counts.
 - A team imported from another tool keeps its name and its Agents' names, in any language. A working group you gave a name goes by it everywhere, and Plugins, external tools and model connections are shown by name, no longer by a long id.
 - After you change the interface language, your earlier messages no longer show a line above them that was meant for the Agent.

@@ -73,7 +73,7 @@ A local copy is a Plugin folder, with its `plugin.json`, in the Plugins folder. 
 
 A Plugin's **Settings** hold two kinds of settings:
 
-- **Configure Plugin**: runtime values such as models and endpoints. They are kept on this computer, never written into role or group files, and every Space uses the same values, for local copies too.
+- **Configure Plugin**: runtime values such as models and endpoints. They are kept on this computer, never written into role or group files, and every Space uses the same values, for local copies too. They stay when the Plugin is updated, and what you cleared stays cleared; when you switch back to the version before, it uses what was saved in it. A field for a key is the exception: enter the key again after an update.
 - **Plugin connections**: API tokens, OAuth sign-ins and shared accounts. Signing in opens your browser. Connections are kept on this computer and every Space can use them. **Connection in use** shows which connection the roles use; it cannot be changed there. A role that names a connection uses that one; otherwise the connection in the `default` slot is used, or the only connection there is.
 
 Keys and sign-ins are stored encrypted on this computer. They are never part of a Plugin package or a Space. When an Agent needs a key to go on, it can ask you for it with a secure setup card: what you type there goes straight to protected storage, and the Agent only learns whether the connection is ready.

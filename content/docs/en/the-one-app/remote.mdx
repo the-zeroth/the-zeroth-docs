@@ -80,7 +80,9 @@ The tools are there while The One is closed, too: a call then says that The One 
 
 The switch for this is **Allow direct access from the local command line**, on by default: any program running under your system account can call all your teams, including to have them change files and run commands. They call with a temporary credential that only your account can read, and The One makes a new one at every start. Turn the switch off if you do not want this; work already taken on still finishes. Programs connected directly share one identity and see each other's tasks; to keep one apart, or to let it call only some teams, issue it a token of its own.
 
-Before you delete the macOS app, run `the-one uninstall-cli` to take out the line it added to your shell's startup files; the Windows uninstaller does this by itself.
+If you do not want `the-one` in your PATH, turn off **Keep the-one on PATH** on the same page, or run `the-one uninstall-cli` in a terminal: The One takes out the entry it added and leaves it out through restarts, updates and new installations, and coding tools you connected go on working. To have it back, turn the switch on again, or run the line that `uninstall-cli` printed.
+
+Before you delete the macOS app, run `the-one uninstall-cli` as well, so that its line does not stay in your shell's startup files; the Windows uninstaller does this by itself.
 
 ### Issue a token to another program
 
