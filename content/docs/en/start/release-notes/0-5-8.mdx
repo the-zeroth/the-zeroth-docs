@@ -79,7 +79,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - Files that were moved or renamed now simply go back to their place. Before, a file too large for a copy (over 64 MB on Windows, over 4 GB on a Mac) was gone after such an undo, with nothing to bring it back from; please do not undo work like that before you have updated.
 - A renamed folder comes back with all that is in it, and files that traded names, or a file that became a folder, are put right as well.
 - When more than 64 files were deleted at once, or a whole folder outside the project, all of them now come back. It used to be 64 at most.
-- Changes to permissions only, and changes that leave a file's size and time as they were, are really undone now. The preview used to say that the file was already as before.
+- Changes to permissions only, and changes that leave a file's size and time as they were, are really undone now. The preview used to say that the file was already as before, and on Windows such a change was not noticed at all.
 - A file that was only written again, with the same content, is put back like any other. Once git had switched to another branch and back, or files had come out of an archive or a synced folder, an undo used to take them all for changed by you since, and left every one alone.
 - Files outside the project that were changed with PowerShell or cmd can be put back on Windows too. Commands there used to be read by the rules of a Mac, and mostly no copy was made.
 - Where an Agent brought a file from elsewhere over one of yours, an undo now keeps both: yours goes back to its place, and the other stays beside it under another name.
@@ -115,7 +115,7 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - An Agent's next step uses the connection of the step before. With services in the Chat format and most relays, every step used to connect anew; where the service is far away, each step now waits a few tenths of a second less.
 - After the computer wakes or moves to another network, an Agent's next step goes on at once. Before, it could wait for up to three minutes, and sometimes it stopped until you woke it.
 - Turn the system proxy on or off while the app is open, and the next model call goes the new way, as do triggers that watch a page and the phone channel. Every call used to fail until you started the app again; and when the app had been opened with the proxy on and the proxy was then turned off, no page could read its data.
-- With a system proxy on another machine, such as a company's, the app opens as usual. It used not to open.
+- With a system proxy on another machine, such as a company's, the app opens as usual, and reaches what runs on this computer: Ollama, LM Studio, MCP servers, and a page an Agent has just started. The app used not to open.
 - Services in the Anthropic format: when the key is refused as `x-api-key`, it is tried once as Bearer (vLLM takes only that), and the address may end in `/v1` or not.
 
 ## From the terminal and other programs
