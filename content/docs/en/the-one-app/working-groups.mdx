@@ -96,7 +96,7 @@ A group reads and writes the board of its matter, and of the matters above, unde
 
 ## Inside a group
 
-Larger templates have a lead who can split the work further: a TaskBoard that hands parts to workers (one worker per task, with another Agent checking it), or a sub-Graph, a smaller team for one part. Some leads also copy a member at work, which gives a **Clone**: a new Agent with the same setup, context and tools, which then works on its own. All of it is the group's own work. What it spends, changes and asks counts toward the group's matter, and Theater shows it inside the group.
+Larger templates have a lead who can split the work further: a TaskBoard that hands parts to workers (one worker per task, with another Agent checking it), or a subgraph, a smaller team for one part. Some leads also copy a member at work, which gives a **Clone**: a new Agent with the same setup, context and tools, which then works on its own. All of it is the group's own work. What it spends, changes and asks counts toward the group's matter, and Theater shows it inside the group.
 
 Work passes between the Agents of a group in five ways:
 
@@ -104,7 +104,7 @@ Work passes between the Agents of a group in five ways:
 - **Parallel wake-up** (`activate_node`): an Agent wakes another in the group and carries on without waiting for it. A lead uses it to have a member work beside it from the start.
 - **Shared files**: the Agents of a group work in the same folder and read what the others wrote.
 - **TaskBoard**: tasks are planned in layers, each with a worker and an Agent that checks it. The tasks of one layer run in parallel, and the results go back to the Agent that started the board when the layer is done.
-- **Sub-Graph**: an Agent opens another template as a smaller team and acts as its human, answering its questions with `reply_to_subgraph`.
+- **Subgraph**: an Agent opens another template as a smaller team and acts as its human, answering its questions with `reply_to_subgraph`.
 
 On the [Panorama](./panorama) a clone stands under the Agent it was copied from, joined by a short dashed line and marked **Clone**; a TaskBoard layer and a team the group opened each sit in a dashed box inside the group, and a TaskBoard layer counts its tasks, such as **Branches ×3**. Finished branches are no longer drawn one by one: they fold into one line, **Branches done: N**, which opens the theater where their history is.
 
@@ -112,7 +112,7 @@ A part with its own goal and delivery can become a sub-matter with a board of it
 
 ## Theater
 
-Once a group works on a matter, the switch above the board flips to **Theater**: what every working group's Agents are doing, on one screen. On the [Panorama](./panorama), **Open theater** in an Agent's details and **Branches done: N** open it too. Each group has a section named like its card, with its sub-Graphs inside. A bar on top shows each TaskBoard's progress and how many Agents are working, waiting for you, waiting on others, in error, idle or stopped.
+Once a group works on a matter, the switch above the board flips to **Theater**: what every working group's Agents are doing, on one screen. On the [Panorama](./panorama), **Open theater** in an Agent's details and **Branches done: N** open it too. Each group has a section named like its card, with its subgraphs inside. A bar on top shows each TaskBoard's progress and how many Agents are working, waiting for you, waiting on others, in error, idle or stopped.
 
 - Each Agent has a lane on a timeline that ends at now (**5 min**, **15 min** or **1 hour** back), in one of these states: **Thinking**, **Calling a tool**, **Needs you**, **Waiting on others**, **Error**, **Idle** or **Stopped**. Beside it, one line says roughly what it is doing right now, such as **Running a command · for 2 min**. Handoffs between Agents are drawn as arrows. While the app was closed, an Agent whose work was half done reads **Stopped midway**, until it goes on.
 - Click a stretch of a lane for its start and end and each tool call in plain words.
@@ -127,7 +127,7 @@ Theater only watches: it adds no approvals, pauses or limits.
 
 **Review**, in the matter's header, shows what each working group did, one group at a time; with several groups, pick one at the top. Accepting, rejecting and reverting touch only that group's run.
 
-- **Changes** lists the files the group's Agents changed, block by block, with who made each block: by default since this piece of work started (**This mission**), or since the run started (**Whole session**). **Accept**, **Reject** or **Comment** on each block (keys: **j** and **k** to move, **a**, **x** and **c** to mark). **Submit review** then does one of three things: **Comment only**, **Accept the delivery** or **Ask for rework**. Rejected blocks are written back to the files on disk, and that write-back can itself be undone. The Agents that made the changes get your review as a message, and with a rework the group's lead does too.
+- **Changes** lists the files the group's Agents changed, block by block, with who made each block: by default since this piece of work started (**This mission**), or since the run started (**Whole run**). **Accept**, **Reject** or **Comment** on each block (keys: **j** and **k** to move, **a**, **x** and **c** to mark). **Submit review** then does one of three things: **Comment only**, **Accept the delivery** or **Ask for rework**. Rejected blocks are written back to the files on disk, and that write-back can itself be undone. The Agents that made the changes get your review as a message, and with a rework the group's lead does too.
 - **Outputs** lists the files the group made and opens Markdown, PDF, web pages, images, audio, video and code right in the app. Web pages run in a sandbox. Word, Excel and PowerPoint files show as pictures of their pages: LibreOffice draws them where it is installed; without it, a Mac draws them with its own Quick Look, and on Windows and Linux you install LibreOffice first. A line under the pages says what could not be drawn exactly.
 - **Visual checks** shows the visual checks its Agents ran, round by round.
 

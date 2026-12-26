@@ -11,15 +11,15 @@ Open it with **Open all runs** in **Settings › Developer**, or, with the devel
 
 ## The run list
 
-The left column, **All runs**, starts with **Ask the main assistant** (back to the home page) and **New run**, and a search box for sessions and projects with filters for runtime status, **Pinned only** and **Include archived**. Below them:
+The left column, **All runs**, starts with **Ask the main assistant** (back to the home page) and **New run**, and a search box for runs and projects with filters for runtime status, **Pinned only** and **Include archived**. Below them:
 
-- **Projects**: the project folders on your list, each with the runs that work in it; a sub-Graph sits under the run that started it. A folder you choose in New run joins the list. A project's row can start a new Graph in that project, delete every Graph under it, or take it off the list.
-- **Chat assistants**: older chat sessions, shown only while there are some.
+- **Projects**: the project folders on your list, each with the runs that work in it; a subgraph sits under the run that started it. A folder you choose in New run joins the list. A project's row can start a new run in that project, delete every run under it, or take it off the list.
+- **Chat assistants**: older chats started on their own, shown only while there are some.
 - **Atlas conversations**: your conversations with The Director; opening one takes you to the [Atlas](../capabilities/atlas).
 - **Unfiled**: runs whose folder is not on your list of projects, such as a working group's run in another folder, or a run given no folder that works in the app's data folder.
-- **Archived**: runs you archived. Sessions from before the app had matters are here too, apart from those that were running or pinned; you can still open or restore them.
+- **Archived**: runs you archived. Runs from before the app had matters are here too, apart from those that were at work or pinned; you can still open or restore them.
 
-The main assistant's own conversation is not listed: it stays on the home page. Each row's menu has **Pin in group**, **Rename**, **Archive**, **Copy run ID** and **Delete**. Archive only tidies the list; Delete removes the run and its sub-Graphs together with their records and session data.
+The main assistant's own conversation is not listed: it stays on the home page. Each row's menu has **Pin in group**, **Rename**, **Archive**, **Copy run ID** and **Delete**. Archive only tidies the list. Delete asks you once, naming the run and when it was last active: the run, its subgraphs, their conversations and records are deleted for good, and what has not finished is stopped first. The Graph it was started from stays.
 
 ## Starting a Graph yourself
 
@@ -40,7 +40,7 @@ The header names the run, its state (such as **Executing**, **Waiting for wake-u
 
 - **Conversation** / **Theater**: one Agent's conversation, or the whole team at once.
 - **Freeze** / **Unfreeze** and **Cancel run**, described in [Freezing and stopping](#freezing-and-stopping).
-- **Main model**: opens **Session default model**, which replaces the main model for this run alone. Agents whose roles name no model of their own switch to the kind of work, saved configuration or model you choose there; those set to a kind of work or to a model of their own are not changed.
+- **Main model**: opens **Default model of this run**, which replaces the main model for this run alone. Agents whose roles name no model of their own switch to the kind of work, saved configuration or model you choose there; those set to a kind of work or to a model of their own are not changed.
 - **Run controls**: retries, recovery and the usage limit.
 - How many tokens the run has used so far.
 
@@ -48,7 +48,7 @@ Once the run has a mission (the piece of work you or the main assistant gave it)
 
 Under that, the **Work chain** (folded at first) draws who woke whom, step by step, including where the run waited for you.
 
-On the right, the **Agent roster** lists every Agent in the run with its model calls, tool calls, tokens, how full its context window is and its thinking depth. Sort it by **Order** or **Last run**. Hover over a row for its buttons: **Hide** takes it off the roster (**Show hidden** brings it back), and **Delete agent**, after a second click to confirm, removes it from the Graph; on a sub-Graph's row, delete removes the whole sub-Graph. A sub-Graph opens in place, and **Back to parent graph** returns. Agents in error show a badge with **Recover all**, and **Jump to next error** finds them. **View Graph topology** shows the live nodes and edges.
+On the right, the **Agent roster** lists every Agent in the run with its model calls, tool calls, tokens, how full its context window is and its thinking depth. Sort it by **Order** or **Last run**. Hover over a row for its buttons: **Hide** takes it off the roster (**Show hidden** brings it back), and **Delete agent**, after a second click to confirm, removes it from the Graph; on a subgraph's row, delete removes the whole subgraph. A subgraph opens in place, and **Back to parent graph** returns. Agents in error show a badge with **Recover all**, and **Jump to next error** finds them. **View Graph topology** shows the live nodes and edges.
 
 **Theater** gives each Agent a lane: thinking, calling a tool, waiting for you, waiting on others, in error, idle or stopped, with handoffs drawn between lanes, over the last 5 minutes, 15 minutes or hour. Click a stretch of a lane for its tool calls, with the raw tool names and arguments. **Live tiles** show what a few Agents are writing, the output of their commands and the newest picture they saw; pin up to four. A matter shows the same Theater for all its working groups; there it opens in general words, and **Technical details** brings what this one shows. See [Working groups](../working-groups).
 
@@ -75,8 +75,8 @@ When a provider rejects the Agent's key or sign-in, or its policy blocks the Age
 
 ## Freezing and stopping
 
-- **Freeze** stops the run and its sub-Graphs at the next safe point, once the model and tool calls in flight return; **Unfreeze** lets it go on. A run that lost its process offers **Recover run** instead.
-- **Cancel run** asks you to confirm, then stops the run and keeps its sessions and history to read.
+- **Freeze** stops the run and its subgraphs at the next safe point, once the model and tool calls in flight return; **Unfreeze** lets it go on. A run that lost its process offers **Recover run** instead.
+- **Cancel run** asks you to confirm, then stops the run and keeps its conversations and history to read.
 - An Agent that hits an error keeps retrying with growing waits of up to 10 minutes, or longer when the provider asks it to wait (a spent usage window, for example). **Run controls** lists such Agents, and **Retry agents awaiting recovery** tries again now. Freezing stops the automatic retries.
 - **Usage limit**, in Run controls, pauses a run once it has used that many tokens without anyone stepping in, for this Graph or for every Graph. Its Agents hear about it at 80%; resuming the run gives it the same allowance again.
 - **Stop All Agents**, in the app menu or the tray, stops everything at once. See [Action log, undo and stopping](../action-log).
@@ -85,7 +85,7 @@ When a provider rejects the Agent's key or sign-in, or its policy blocks the Age
 
 When a run has changed files or run visual checks, **Review** appears next to the Agent roster:
 
-- **Changes**: every file the run's Agents changed, block by block, with who changed each block. Accept, reject or comment on each block (J and K move between blocks, A accepts, X rejects, C comments). **What to review** can be **This mission** or **Whole session**.
+- **Changes**: every file the run's Agents changed, block by block, with who changed each block. Accept, reject or comment on each block (J and K move between blocks, A accepts, X rejects, C comments). **What to review** can be **This mission** or **Whole run**.
 - **Outputs**: the files the Agents made or changed and kept. Markdown, PDF, web pages, images, audio, video and code open right in the app.
 - **Visual checks**: each round in which an Agent compared or checked a page with the Visual Check Plugin.
 

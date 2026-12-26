@@ -1,13 +1,13 @@
 ---
 title: Memory and recall
-description: "How Agents remember across sessions: the Space's memory, a project's notes and AGENTS.md, and earlier sessions' conclusions, ranked by meaning."
+description: "How Agents remember from one run to the next: the Space's memory, a project's notes and AGENTS.md, and earlier runs' conclusions, ranked by meaning."
 ---
 
-Memory lets Agents in The One build on earlier work instead of starting from nothing. A Space keeps the reasons and lessons Agents chose to write down, a project keeps notes of its own, and a new session can find what earlier sessions on the same project concluded. Recall ranks memories, notes and earlier conclusions by meaning, so the pieces that matter reach each Agent.
+Memory lets Agents in The One build on earlier work instead of starting from nothing. A Space keeps the reasons and lessons Agents chose to write down, a project keeps notes of its own, and a new run can find what earlier runs on the same project concluded. Recall ranks memories, notes and earlier conclusions by meaning, so the pieces that matter reach each Agent.
 
 ## The Space's memory
 
-A Space's memory is a set of short entries that Agents write when a decision or a lesson will help later work: why a template is built the way it is, or a mistake not to repeat. Each entry is a Markdown file in the Space's `memory` folder, with a one-line description, its kind (a rationale or a lesson) and where it came from: when it was written, by which Agent and model, in which session. An entry can also say until when it holds, or that it replaces an older one.
+A Space's memory is a set of short entries that Agents write when a decision or a lesson will help later work: why a template is built the way it is, or a mistake not to repeat. Each entry is a Markdown file in the Space's `memory` folder, with a one-line description, its kind (a rationale or a lesson) and where it came from: when it was written, by which Agent and model, in which run. An entry can also say until when it holds, or that it replaces an older one.
 
 Writing a memory is a choice, not a routine step: Agents keep only what will help later. Memory builds up in a Space of your own: in the read-only official Space, Agents cannot write it.
 
@@ -24,9 +24,9 @@ When an Agent works in a project folder, it also sees knowledge that belongs to 
 - **Notes in `.zeroth/knowledge/`.** Markdown notes in this folder of the project become cards the same way: up to 20, within about 1,200 tokens, ranked against the latest requests. Before it hands back, the General group's lead writes there the facts the next one working in a repository needs, such as how to build and test it. The One never creates the folder by itself.
 - **The project's `AGENTS.md`.** If the project folder has one, the open format that coding agents such as Codex and Claude Code also read, every Agent working in that project gets its full text, up to 32 KiB, and sees changes to it on its next turn.
 
-## Earlier sessions
+## Earlier runs
 
-When an Agent's context fills up, meditation folds its history into a summary of what it found and decided (see [Meditation](../../multi-agent-architecture/single-agent#meditation-compressing-itself-before-it-is-full)). Meditation does not write memory; its summaries are what later sessions can find. With an embedding model, an Agent that holds the memory tools gets up to three cards from other sessions' summaries in the same project when they clearly match what was just asked, each with the session's title and date. Agents can also search memory, project notes and these summaries in one go.
+When an Agent's context fills up, meditation folds its history into a summary of what it found and decided (see [Meditation](../../multi-agent-architecture/single-agent#meditation-compressing-itself-before-it-is-full)). Meditation does not write memory; its summaries are what later runs can find. With an embedding model, an Agent that holds the memory tools gets up to three cards from other runs' summaries in the same project when they clearly match what was just asked, each with the run's title and date. Agents can also search memory, project notes and these summaries in one go.
 
 These summaries are found by project folder, not by Space: work on the same project from another Space, and the earlier conclusions are still there.
 
@@ -48,7 +48,7 @@ Recall ranks by meaning when an embedding model is available, so a question in C
 - **Custom address**: any OpenAI-compatible embeddings address that needs no key, such as Ollama on this computer.
 - **Off**: keywords only.
 
-The **Index** section shows, for memory, project knowledge and session conclusions, how much is indexed and the progress of any indexing. **Rebuild index** clears every computed vector, then embeds again in the background what Agents searched in the last 30 days. Saving a different embedding model also embeds what was searched in the last 30 days again, with the new model. Both cost money when a provider's API does the work.
+The **Index** section shows, for memory, project knowledge and the conclusions of runs, how much is indexed and the progress of any indexing. **Rebuild index** clears every computed vector, then embeds again in the background what Agents searched in the last 30 days. Saving a different embedding model also embeds what was searched in the last 30 days again, with the new model. Both cost money when a provider's API does the work.
 
 Agents that hold the memory tools, such as the main assistant, can also read and change these settings and rebuild the index, just as you can on this page.
 

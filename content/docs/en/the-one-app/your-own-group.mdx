@@ -12,7 +12,7 @@ You do not start from a blank page. Start from a group that is there and write d
 | Part | What it says | Where to change it |
 | --- | --- | --- |
 | Description | What it takes on and what it does not. The main assistant chooses groups by this text | Its own page: **Change**, beside **Guide to its work** |
-| Guide to its work | How your trade does this work. The group reads it before it starts and checks the result against it | The same place |
+| Guide to its work | How your trade does this work. The group reads it before it starts and checks the result against it | The same place, or [in conversation](#teaching-it-in-conversation) |
 | Roles | What each member is responsible for and which tools it holds | [Roles](./capabilities/roles) |
 | Skills | Ways of doing things, opened only when the work calls for them; they can carry scripts and sample files | [Skills and prompts](./capabilities/skills-and-prompts) |
 | Tools | Built-in tools, external tools connected to your own systems, and Plugins | [External tools (MCP)](./capabilities/mcp), [Plugins and Apps](./capabilities/plugins) |
@@ -40,7 +40,7 @@ Begin with a single lead. Add a second member only when it can see something the
 
 ![Make a working group of your own, filled in for a shop's price lists and order forms: its name, what work goes to it, how that work is done and the group it starts from](/docs-assets/images/0.5/en/own-group-make.png)
 
-Choose **Make it** and you are on the group's own page; from now on the main assistant can hand that work to it. Its name, description and guide are changed on this page, under **Guide to its work**, and the group works the new way as soon as you save, also on what it has in hand.
+Choose **Make it** and you are on the group's own page; from now on the main assistant can hand that work to it. Its name, description and guide are changed on this page, under **Guide to its work**, and the group works the new way as soon as you save, also on what it has in hand. You can also [teach it in conversation](#teaching-it-in-conversation).
 
 ![The new group's own page: its name and version, the group it was saved from, what work goes to it, the Share button, and the guide to its work with its rules](/docs-assets/images/0.5/en/own-group-page.png)
 
@@ -70,9 +70,17 @@ Where you write it decides whether it works:
 - What applies only to some of the work becomes a Skill, opened when it is needed. A rule that is always in view works even where it does not apply, and pulls other work off course.
 - With several roles, what concerns only one of them goes into its prompt; what matters at the moment of passing work on goes into the handoff instructions of that connection.
 
-You need not write it yourself. A group the main assistant made already has its guide. For any other, once a piece of work is the way you want it, tell the main assistant: "Write how this was done into a Skill of this group, and follow it next time."
+### Teaching it in conversation
 
-When you say "always do it like this", the main assistant keeps it as one of [your rules](./main-assistant#your-standing-rules). Rules apply to every group in the Space, but they do not travel with a group you share. To have one travel with the group, ask the main assistant to write it into a Skill of the group.
+You need not write any of this yourself. Tell the main assistant, and it writes it into the group's guide:
+
+- a way of doing things, such as "From now on, give the return rate a line of its own in the weekly report";
+- a correction to something the group handed over: what is wrong, and how it is to be done from now on;
+- once a piece of work is the way you want it: "Write how this was done into the group's guide, and follow it next time."
+
+The main assistant reads the guide first. What it says on the point already is changed where it stands, everything else stays word for word, and you are told in a line what it says now. The group works the new way from its next step, also on what it has in hand. A new name, or other work to go to it, can be asked for the same way. If a change came out wrong, choose **Undo** on the group's page; see [Taking back a change](./capabilities/groups#taking-back-a-change).
+
+Only groups of your own can be changed this way; [save an official or a shared one as your own](./capabilities/groups#save-as-my-own-working-group) first. A rule that holds for all work is not written into one group: the main assistant keeps it as one of [your standing rules](./main-assistant#your-standing-rules), which every group in this Space follows, but which do not travel with a group you share.
 
 ## 3. Connect tools and models
 
@@ -91,10 +99,10 @@ If yours is no better than the General group, do not use it yet. The usual reaso
 
 ## 5. Let it get better
 
-- When you judge a delivery, use **Rework** to say exactly what is wrong. When the same thing goes wrong a second time, have the main assistant write it into a Skill of the group.
+- When you judge a delivery, use **Rework** to say exactly what is wrong. When the same thing goes wrong a second time, have the main assistant [write it into the group's guide](#teaching-it-in-conversation).
 - The [nightly review](./evolution#the-nightly-review) looks for places where real work kept getting stuck, makes small changes and lists them in the weekly report.
 - Every change is on the group's page, under **History** in the **Version** section: who made it and what changed. When one made things worse, **Undo** puts it back as it was; see [Taking back a change](./capabilities/groups#taking-back-a-change).
 
 ## 6. Give it to others
 
-Choose **Share…** on its page and you get a link; whoever opens it can add the group to their own The One. The guide goes up with it, so read it through first and take out what others should not see, such as what you pay or who your customers are. Share it as **Only you** first, add it to another Space as a trial, and then make it public. See [Share a working group](./capabilities/share-groups).
+Choose **Share…** on its page and you get a link; whoever opens it can add the group to their own The One. The guide goes up with it, so read it through first and take out what others should not see, such as what you pay or who your customers are. Share it as **Only you** first, add it to another Space as a trial, and then make it public. When you share a better version later, say in a line **what this version changes**: people who use the group already see that before they update. See [Share a working group](./capabilities/share-groups).

@@ -3,7 +3,7 @@ title: Prolifera Engineering
 description: "How The One grows multi-agent teams while the work runs: who may create and clone Agents, what the host does by itself, and how you limit or stop it."
 ---
 
-**Prolifera Engineering** is the name for how The One grows its multi-agent system while the work runs. Instead of one fixed team wired in advance, Agents open working groups, clone and create members, and run whole templates as sub-Graphs as the work needs them; the parts that finish go to sleep.
+**Prolifera Engineering** is the name for how The One grows its multi-agent system while the work runs. Instead of one fixed team wired in advance, Agents open working groups, clone and create members, and run whole templates as subgraphs as the work needs them; the parts that finish go to sleep.
 
 The name is borrowed from biology, *cell proliferation*, as plain vocabulary for what the mechanisms already do. It describes the shape of the work, not a claim that Agents behave like living cells.
 
@@ -13,10 +13,10 @@ Proliferation does not create from nothing: every working group started and ever
 
 Each term maps to a mechanism documented elsewhere in this section:
 
-- **Replication.** `clone_agent_node` copies a running Agent (its configuration, its context and its tools) into a new identity; `clone_graph` copies a whole graph, every sub-Graph included. A cloned Agent is born with no edges and inactive, and a cloned graph starts dormant. See the founding tools below.
+- **Replication.** `clone_agent_node` copies a running Agent (its configuration, its context and its tools) into a new identity; `clone_graph` copies a whole graph, every subgraph included. A cloned Agent is born with no edges and inactive, and a cloned graph starts dormant. See the founding tools below.
 - **Division.** One Agent becomes several to work on bounded parts in parallel: cloned workers, or a TaskBoard whose tasks run in layers, each with a worker and a reviewer. An Agent overloaded with context does *not* divide: it compresses its own history in place, which is [meditation](../single-agent#meditation-compressing-itself-before-it-is-full), a separate mechanism.
 - **Differentiation.** A new Agent is a specialist because its role sets its instructions, prompts, Skills, tools, Plugins and model when it is created. While it works it can add to its own tools through the Capability Manager.
-- **Apoptosis.** When its part is done, an Agent hands back and goes to sleep. It is not freed: its context stays readable, and new input wakes it again. An Agent that holds the graph tools can remove it for good with `delete_agent`, which archives its context first; an Agent that can run sub-Graphs removes a whole sub-Graph with `delete_subgraph`, together with every Agent in it and their histories, and that cannot be undone.
+- **Apoptosis.** When its part is done, an Agent hands back and goes to sleep. It is not freed: its context stays readable, and new input wakes it again. An Agent that holds the graph tools can remove it for good with `delete_agent`, which archives its context first; an Agent that can run subgraphs removes a whole subgraph with `delete_subgraph`, together with every Agent in it and their histories, and that cannot be undone.
 
 ## The founding tools
 
@@ -24,8 +24,8 @@ Proliferation rests on these tools; only roles that hold them can grow the team:
 
 - `create_agent_node`: create a new Agent from a role.
 - `clone_agent_node`: copy a running Agent, with its configuration, context and tools, into a new identity.
-- `clone_graph`: copy the whole graph, every sub-Graph and every Agent's context included.
-- `create_subgraph`: run another template as a sub-Graph and **act as its human**, answering the sub-Graph's questions with `reply_to_subgraph`.
+- `clone_graph`: copy the whole graph, every subgraph and every Agent's context included.
+- `create_subgraph`: run another template as a subgraph and **act as its human**, answering the subgraph's questions with `reply_to_subgraph`.
 - `create_task_board`: lay the work out in layers on a TaskBoard, each task with a worker and a reviewer.
 
 A few invariants are worth stating plainly:
@@ -38,9 +38,9 @@ A few invariants are worth stating plainly:
 
 The authority to grow the system is split in two.
 
-**The main assistant holds your work.** Each Space has one, and everything you ask reaches it. It opens **matters** and gives each matter's work to a **working group**: a new run of a template that starts at once. A group is not the assistant's own sub-Graph, so a group's questions and results never hold up its turns. It passes on your follow-ups, answers a group's questions or leaves them to you, can pause, resume or retry a group and close a matter, and sets or resumes a matter's limit only on your word. It has full authority over your work and no action waits for approval; cancelling, interrupting and stopping everything stay with you.
+**The main assistant holds your work.** Each Space has one, and everything you ask reaches it. It opens **matters** and gives each matter's work to a **working group**: a new run of a template that starts at once. A group is not the assistant's own subgraph, so a group's questions and results never hold up its turns. It passes on your follow-ups, answers a group's questions or leaves them to you, can pause, resume or retry a group and close a matter, and sets or resumes a matter's limit only on your word. It has full authority over your work and no action waits for approval; cancelling, interrupting and stopping everything stay with you.
 
-**Team leads hold the growth inside a group.** Among the groups that ship, the Design studio's director starts sub-agents that each find an idea; the General group's lead can start sub-agents and clones, and the one role of the Data analysis and Office documents groups can start sub-agents, each only when you ask; the Self-improvement lab's Verifier can also run sub-Graphs. A group can open part of its work as a sub-matter with its own board.
+**Team leads hold the growth inside a group.** Among the groups that ship, the Design studio's director starts sub-agents that each find an idea; the General group's lead can start sub-agents and clones, and the one role of the Data analysis and Office documents groups can start sub-agents, each only when you ask; the Self-improvement lab's Verifier can also run subgraphs. A group can open part of its work as a sub-matter with its own board.
 
 ![A matter's Theater: the Agents of its working groups, one lane each](/docs-assets/images/0.5/en/working-groups-theater.png)
 
