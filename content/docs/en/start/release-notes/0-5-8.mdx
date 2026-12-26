@@ -81,6 +81,8 @@ These notes cover The One 0.5.8 on macOS and Windows and the [Linux server](../l
 - Changes to permissions only, and changes that leave a file's size and time as they were, are really undone now. The preview used to say that the file was already as before.
 - Files outside the project that were changed with PowerShell or cmd can be put back on Windows too. Commands there used to be read by the rules of a Mac, and mostly no copy was made.
 - Where an Agent brought a file from elsewhere over one of yours, an undo now keeps both: yours goes back to its place, and the other stays beside it under another name.
+- When an Agent tidies up Downloads, Desktop or Documents, you can now undo that as well, and every file goes back to its place. What a script moved or deleted there could not be put back before. On Windows, folders right under a drive, such as `D:\shop`, now count like any project. See [Downloads, Desktop and Documents](../../the-one-app/action-log#downloads-desktop-and-documents).
+- **Empty trash** on the Action log page gives you back at once the space that files deleted by Agents still take.
 - The preview says beside each file whether it stays where it is, and why. See [Undoing](../../the-one-app/action-log#undoing).
 
 ## Connecting a model service
