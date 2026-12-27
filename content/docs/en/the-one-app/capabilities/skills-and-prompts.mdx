@@ -37,28 +37,34 @@ You do not have to write Skills by hand: the main assistant, the nightly review 
 
 ## Import Skills
 
-**Import**, the button next to **New Skill** (its tooltip says **Import Skill**), brings Skills that others wrote into the Space.
+**Import**, the button next to **New Skill** (its tooltip says **Import Skill**), brings Skills that others wrote into the Space. Skills written for other Agent apps come in as well.
 
-1. Under **Source**, enter a Git repository (an address starting with `https://`, `ssh://` or `git@`) or the absolute path of a folder on this computer. Or use **Choose package** to pick a `.zip` or `.skill` file of up to 100 MB.
-2. If the source holds several Skills, name the one you want under **Skill (optional)**, or check **Import all**.
-3. Check **Overwrite existing** to replace Skills that have the same name. Then choose **Import**.
+Under **Source**, enter what you have at hand and press Return:
 
-Importing only downloads, copies and unpacks: no script in the package runs, and a Git source is cloned once without its submodules or hooks. Every `SKILL.md` is checked against the specification:
-
-- `name`: 1 to 64 characters, lowercase letters, digits and single hyphens, not at the start or end.
-- `description`: up to 1,024 characters, with no `<` or `>`.
-- Only the specification's fields (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`), plus The One's own `plugins`.
-
-A single Skill opens as soon as it is imported. With **Import all**, the page stays on the import and shows the **Result**: what was imported, which you can open with one click, and what was not imported, each with the reason. A Skill does not follow the specification, an earlier Skill in the source has the same name, a Skill with that name already exists (check **Overwrite existing**), or it was not accepted, for example because a Plugin already has a Skill of that name.
-
-For example, a Skill site may give this command:
+- an address on GitHub, of a repository or of the page of one Skill in it;
+- `owner/repo`, such as `anthropics/skills`;
+- the address of another Git repository, or the full path of a folder on this computer;
+- the line that a Skill site gives you to copy, as it is. The One reads the address and the name in it and does not run it.
 
 ```sh
 npx skills add https://github.com/anthropics/skills --skill frontend-design
 ```
 
-Enter `https://github.com/anthropics/skills` as the source and `frontend-design` as the Skill. Or leave the Skill empty and check **Import all** to bring in every Skill of that repository.
+Or use **Choose package** to pick a `.zip` or `.skill` file of up to 100 MB. Public repositories on GitHub need no git. For private ones, and for other sites, The One uses the git on this computer and the sign-in it has.
 
-![Importing a Skill: the source can be a Git repository, a local folder or a .zip / .skill package](/docs-assets/images/0.5/en/skills-and-prompts-import.png)
+When the source holds one Skill, or says which one it means, that Skill opens as soon as it is imported. When it holds several, you get a list: check the ones you want and choose **Import selected**. Checking one that says **Already here** replaces it with the one from the source; **Select all new** leaves those alone.
+
+![A source with several Skills: choose the ones to import](/docs-assets/images/0.5/en/skills-and-prompts-import.png)
+
+Importing only downloads, copies and unpacks: no script in the package runs. Afterwards it is different. An Agent that uses the Skill does what it says and runs the scripts that come with it, so import only Skills from people you trust.
+
+Skills written for other apps often have more at the top than the [Agent Skills specification](https://agentskills.io/specification) allows. The One puts them into the specification's form as they come in, tells you what it changed, and loses nothing:
+
+- Fields the specification does not have move under `metadata`.
+- A Skill whose author lets only a person start it is used here only when you ask for it by name.
+- The name gets lowercase letters, digits and hyphens: `Hook Development` becomes `hook-development`.
+- A description of more than 1,024 characters is shortened, and the whole of it stays under `metadata`.
+
+A Skill without a description cannot be imported, because the description is how an Agent knows when to use it. The **Result** gives the reason for each Skill that did not come in.
 
 The official Space is read-only: it takes no imports, and its prompts and Skills cannot be changed. The notice at the top of the page has **Duplicate to edit**. See [What you can change in the official Space](../capabilities#what-you-can-change-in-the-official-space).
