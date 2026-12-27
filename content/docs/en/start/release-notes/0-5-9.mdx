@@ -1,0 +1,23 @@
+---
+title: The One 0.5.9 Release Notes
+description: "0.5.9: long conversations use less. An Agent writes its summary in the conversation itself, where the model service reads from its cache, and once when a long conversation is left alone. All three systems."
+---
+
+These notes cover The One 0.5.9 on macOS and Windows and the [Linux server](../linux-server) 0.5.9 released with it. It follows [0.5.8](./0-5-8) and is a small release: long conversations use less, and a few faults are fixed.
+
+## Long conversations use less
+
+- When an Agent's context is nearly full, it [meditates](../../multi-agent-architecture/single-agent#meditation-compressing-itself-before-it-is-full): it replaces its history with a summary and goes on. Another Agent used to write that summary and had to read the whole history as new text. Now the Agent itself is asked at the end of the same conversation, and what the model service has read before is billed at the cached price. For GPT-6.3 Astra that is a twentieth of the full price.
+- When a long conversation is left alone, the model service forgets it after a while, and your next message then pays the full price for all of it. Now a conversation of 150k tokens or more that goes quiet is compressed once before that happens: with OpenAI's models, after about 24 minutes. The conversation then shows **Meditated** with **While resting**. If you write while the summary is being made, the Agent answers you at once; that summary is dropped and the history stays as it was.
+- When the model service has already forgotten the conversation, or the Agent's answer is not a complete summary, another Agent writes it as before, on the same model and thinking at **Medium** at most.
+- A very long history is read in parts, and those reads used to be missing from your usage. They are counted now, so the figures may be a little higher than before, while the cost is not.
+
+## Fixed
+
+- When an OpenAI model writes two messages in one answer, the conversation no longer runs them together.
+- Stopping an Agent at the very moment it was saving its step used to end in an error, and the Agent went on. Now it stops.
+- When a meditation was stopped halfway, or its result could not be saved, its record used to say that it was still running until the next start. Now it says at once that it did not finish.
+
+## Linux server
+
+- All of this is the same on the server.
