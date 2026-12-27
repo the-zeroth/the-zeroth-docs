@@ -42,14 +42,14 @@ To stop everything at once, choose **Stop All Agents** in the **The One** menu o
 
 The One goes by this computer's network settings and has no proxy field of its own.
 
-- **Proxy**: signing in, models, the Plugin store and the groups to add use the HTTP proxy set in **System Settings › Network** on macOS or in **Settings › Network & internet › Proxy** on Windows. Turn it on or off while the app is open and the next request goes the new way, without a restart.
+- **Proxy**: signing in, models, the Plugin library and the groups to add use the HTTP proxy set in **System Settings › Network** on macOS or in **Settings › Network & internet › Proxy** on Windows. Turn it on or off while the app is open and the next request goes the new way, without a restart.
 - **Addresses without the proxy**: what your settings list as exceptions, The One asks directly too. Services on this computer, such as Ollama, never go through the proxy.
 - **Your company's own certificate**: what the system trusts, The One trusts. One that was just added to the system counts after you restart The One.
 - **Commands an Agent runs**: `git`, `npm`, `curl` and others like them use the same proxy, and addresses on the local network stay direct. If you set a proxy in your shell's profile, that one counts.
 
 | What happens | Why | What to do |
 | --- | --- | --- |
-| The browser works and you are signed in, but models and the Plugin store cannot be reached | The proxy is set by an automatic configuration script (PAC), or only a SOCKS proxy is set. For now The One uses these two only for signing in. | Enter the proxy's HTTP address in the system settings. In a proxy program, choose its system proxy mode rather than PAC. |
+| The browser works and you are signed in, but models and the Plugin library cannot be reached | The proxy is set by an automatic configuration script (PAC), or only a SOCKS proxy is set. For now The One uses these two only for signing in. | Enter the proxy's HTTP address in the system settings. In a proxy program, choose its system proxy mode rather than PAC. |
 | An MCP server that runs on this computer cannot reach the internet | It stays open and does not follow the system's proxy. | Add `HTTPS_PROXY` with the proxy's address to its **Environment variables**; see [Add a server](../the-one-app/capabilities/mcp#add-a-server). |
 | Your Mac asks whether The One may find devices on local networks | It is about to use an address on your local network, such as a model server on another computer. | Choose **Allow**. You can change it later in **System Settings › Privacy & Security › Local Network**. |
 
