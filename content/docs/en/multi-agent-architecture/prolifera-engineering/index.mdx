@@ -51,7 +51,7 @@ The authority to grow the system is split in two.
 Everything above happens because an Agent decides to call a tool. The host (The One's runtime, not an Agent) does only this by itself:
 
 - It keeps every Agent alive. A sleeping Agent wakes when input arrives; one that hits an error retries with growing waits of up to 10 minutes, longer only when the provider asks it to wait, and is never given up on.
-- It compresses an Agent's history when its context reaches 85% of the model's working window ([meditation](../single-agent#meditation-compressing-itself-before-it-is-full)).
+- It compresses an Agent's history when its context reaches 85% of the model's working window, or when a long conversation is left alone and the model service is about to forget it ([meditation](../single-agent#meditation-compressing-itself-before-it-is-full)).
 - It creates each Space's main assistant, and a new one if that run has ended.
 - It fires triggers: schedules, webhooks and watched sources hand their work to the main assistant, a new run or a matter's working group. See [Triggers and running in the background](../../the-one-app/triggers).
 - At 03:30 each night it checks for new friction, and starts the nightly review only when there is some, or an earlier change to look at.
