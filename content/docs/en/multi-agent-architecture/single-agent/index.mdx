@@ -43,7 +43,7 @@ The One does not rewrite all of this every turn. It fixes what stays the same fo
 
 ## Meditation: compressing itself before it is full
 
-The context window limits how long an Agent can keep working. Every Agent can **meditate**: it replaces its history with a summary and carries on with a smaller, cleaner context. It writes the summary itself, at the end of the same conversation. The model service still remembers what it has read, so this costs far less than reading it all again. If the service has already forgotten the conversation, a summarizer on the same model writes the summary.
+The context window limits how long an Agent can keep working. Every Agent can **meditate**: it replaces its history with a summary and carries on with a smaller, cleaner context. It writes the summary itself, at the end of the same conversation. The model service still remembers what it has read, so this costs far less than reading it all again. If the service has already forgotten the conversation, a summarizer on the same model writes the summary. Long tool results are saved to files first, and the summary gives the paths of those the work may need again, so the Agent can read them later.
 
 - **Its own decision.** When its history grows past 60k, 100k or 150k tokens (and every 50k after), it gets a note the next time you write to it, saying how large its context is; whether to compress is up to it. It can also hand back with `meditate_after=true` and compress once its turn has ended, while you read the answer.
 - **Automatic when nearly full.** When real usage reaches 85% of the model's working window, meditation starts by itself, so a long-running Agent does not wedge at the limit.
