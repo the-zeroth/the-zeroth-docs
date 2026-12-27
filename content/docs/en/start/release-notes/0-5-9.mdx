@@ -45,6 +45,18 @@ These notes cover The One 0.5.9 on macOS and Windows and the [Linux server](../l
 - Signing in to Mailbox with a Google account goes through the proxy too.
 - For the settings that count, and for what is not covered yet, such as a proxy set by an automatic configuration script (PAC), see [Proxies and company networks](../getting-help#proxies-and-company-networks).
 
+## Another vendor's model in the middle of the work
+
+- An Agent that is given another vendor's model halfway now carries on. It often stopped for good: each service has its own rules for the ids of tool calls and for empty replies, and one that did not accept what the first model had left refused the whole request. We built stand-ins for nine kinds of service, from the rules in their documentation and error messages, and had them take over from each other. Of the 81 pairs, 37 broke on nothing but ordinary tool calls; now all of them work.
+- It helps without a change of model, too. A model answers with nothing at all now and then. After one such reply, every later request of an Agent on Claude was refused; now the Agent goes on.
+- With models on OpenRouter, or on this computer in llama.cpp, an Agent that has said something gets on with the work. The model used to continue the sentence it had just finished.
+
+## Pages show what is so now
+
+- When the network goes away while the app is open, pages still open, changes are still saved and a run can still be paused, because all of that is on your computer. Pages used to stand still, some of them saying that there was nothing, and a change was saved only once the network was back.
+- When an Agent writes or changes a role, a Skill, a prompt, an external tool, a group or a Plugin, the pages you have open follow within about a second. A page opened again within five minutes used to show the old version.
+- When an Agent changes the very thing you are editing, a line beside **Save** says so. What you wrote stays, and you decide which version to keep; saving used to replace the Agent's version without a word. See [Who changes them](../../the-one-app/capabilities#who-changes-them).
+
 ## After you switch Spaces
 
 - When you switch to another Space, the main assistant and the conversations there use its current Plugins, their settings and its prompts at once. The assistant used to keep what it had when you last left that Space, until you opened the app there again.
@@ -56,6 +68,11 @@ These notes cover The One 0.5.9 on macOS and Windows and the [Linux server](../l
 - One piece of work by a group is a **run** everywhere in the app, what you read in it is a **conversation**, and a Graph is only the definition of a group. These names used to be mixed.
 - When you delete a run, the window names it, says when it was last active and which records go for good, and that the Graph it was started from stays. It used to ask whether to delete the Graph, as if the whole group would go. See [All runs](../../the-one-app/settings/all-runs).
 - Under **Settings › Runs by itself**, each trigger's buttons now stand below its text, so its name and description are no longer squeezed into a narrow strip.
+
+## Other changes
+
+- An Agent that is waiting to try a request again is shown as waiting. An error card used to stand beside it, as if it had failed.
+- After the nightly review has written down a lesson, it checks whether the work got slower. A few seconds no longer count: on a day the computer was busy, work that takes a few seconds took a little longer, and a useful lesson could be undone for it.
 
 ## Linux server
 
