@@ -211,7 +211,7 @@ Progress goes to stderr, one line per step (`--quiet` leaves it out). Once the w
 
 The team's session folder, with its notes, lists and scratch files, is not in your folder but in the server's data folder (`~/.local/share/the-one-server/sessions/`), so none of it mixes with your project. Each task becomes a [matter](../the-one-app/matters) of its own, named after its first line and closed once done; `--matter MATTER_ID` adds it to an existing one. The command follows that matter itself, so the working group's questions and deliveries do not wake the main assistant (with `--assistant` this is different; see below).
 
-- `--team`: the working-group template, by id. The default is `polished_software_dev`, the official Space's General group; `data_analysis`, the Data analysis group, answers questions from data.
+- `--team`: the working-group template, by id. The default is the official Space's General group tuned for the main model: `polished_software_dev_gpt_6_2_sol` when that is GPT-6.2 Sol, `polished_software_dev` otherwise. `data_analysis`, the Data analysis group, answers questions from data; `data_analysis_gpt_6_2_sol` is the one tuned for GPT-6.2 Sol.
 - `--on-question ask|answer|stop`: `ask` asks you in the terminal, the default when there is one. `answer` tells the working group to decide by itself and say what it decided in the delivery, the default otherwise. `stop` ends the run.
 - `--timeout`: how long the working group may take, for example `45m` or `1h30m` (3 hours by default).
 - `-` as the task reads it from stdin.
