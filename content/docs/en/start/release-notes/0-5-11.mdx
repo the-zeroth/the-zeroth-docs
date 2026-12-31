@@ -1,0 +1,36 @@
+---
+title: The One 0.5.11 Release Notes
+description: "0.5.11: what a group's scripts change in your files is on record again and can be undone. A group of your own whose guide you changed can redo finished work, lists show your files first, and model keys of your own cost less. All three systems."
+---
+
+These notes cover The One 0.5.11 on macOS and Windows and the [Linux server](../linux-server) 0.5.11 released with it. It follows [0.5.10](./0-5-10).
+
+## One fix that matters
+
+- In 0.5.8 to 0.5.10, when a group started a script in its own folder and that script wrote into your project, nothing was recorded: the lists did not show the files and undo could not put them back. Now it is [on record](../../the-one-app/action-log) and can be undone. The app cannot bring back files that were changed this way in those versions.
+
+## Changed the guide? Try it on work the group has done
+
+- After you change the guide of a group of your own, you can have the group redo a piece of work you accepted, by the guide as it is now, and see whether the result got worse. On the group's page, choose **Redo it** in **Try it on work it has done**, below **Guide to its work**. There is nothing to prepare and nothing to grade. See [Try it on work it has done](../../the-one-app/your-own-group#4-try-it-on-work-it-has-done).
+- It works in a copy, so the original stays as it is. The outcome is one of three, no worse, worse or hard to say, and below it stands what differs. **See both side by side** opens the two results.
+- After the main assistant has changed the guide for you, it asks in the same line whether to try it, if there is a fitting piece. If you let it pass, it does not ask again for a week.
+
+## Lists show your files
+
+- Deliveries, **Changes** and **Outputs** list your files first. The notes and scratch files a group writes for itself stand apart; there can be thousands of them, and they used to be mixed in with yours.
+- Delivered files with blanks in their names are found now.
+
+## Keys of your own cost less
+
+- Every request begins with a set of instructions for the Agent. With an OpenAI, Claude or OpenRouter key of your own, the part of them that stays the same is now read from the cache after a long conversation has been summarized and when a new one starts, instead of being paid in full again.
+- With an OpenAI key of your own, every step used to pay the full price for all of these instructions. They are read from the cache now, too.
+- Nothing changes with a ChatGPT sign-in or the official model service.
+
+## Also
+
+- When a model provider refuses a conversation and asks for a new one, the app shows the reason it gave and starts a new conversation only after you agree, instead of trying again and again.
+- Windows: the Visual Check plugin used to leave old files of 206 MB each in the temporary folder. The app now removes those that are not in use.
+
+## Linux server
+
+- The undo fix, the lists and the cache are the same on the server. There, the undo fault dates back to 0.5.1.
