@@ -1,0 +1,34 @@
+---
+title: The One 0.5.10 Release Notes
+description: "0.5.10: working groups stand under the model they were tuned for, and the main assistant uses the ones tuned for yours. Adding and updating groups from the site works in the app again, requests to relays are shorter, and Windows needs less memory. All three systems."
+---
+
+These notes cover The One 0.5.10 on macOS and Windows and the [Linux server](../linux-server) 0.5.10 released with it. It follows [0.5.9](./0-5-9).
+
+## Working groups stand under their model
+
+- A group's way of working and its prompts were found by trying them on one model. Every official group now says which model it was tuned for, and **Teams and tools** and **Add a working group** go by model too: the groups tuned for your main model come first, and those that use several models stand under **Several models**. See [Official working groups](../../the-one-app/official-groups#sorted-by-model).
+- There are two sets of official groups now: five tuned for GPT-6.3 Astra and seven tuned for GPT-6.2 Sol, among them the [Coding group](../../the-one-app/official-groups/coding), which is open again. A new model gets a set of its own, and the older sets stay.
+- Where two groups do the same work, the main assistant uses the one tuned for your main model, and changes over when you change the model. You can also name one.
+- A new install has both sets. In a Space from an earlier version, add the missing ones under **Teams and tools › Add a working group**.
+
+## Less to send through a relay
+
+- When a model connection leads to a relay or another address of your own, the tools that the main assistant rarely needs are no longer written into every request; it looks them up when it needs them. This happens where the address supports OpenAI's tool search; elsewhere all stays as it was. Without Plugins, the first request of a conversation is 5% shorter, and more Plugins save more.
+
+## Fixed
+
+- Adding an official group that did not come with the app, updating a group to a newer version on the site, and restoring the version you took ended with `artifact destination must be an open regular file` in 0.5.5 to 0.5.9. All three work now.
+- When the groups at work belonged to the matters below a matter and not to the matter itself, the [Panorama](../../the-one-app/panorama) put it among the quiet ones under the chart. Now it has a column of its own that shows those groups and how many there are.
+- When the app's backend stops answering, the app restarts it and unfinished tasks go on. A backend that did not even answer the request to prepare used to hold up that restart for good.
+
+## Windows
+
+- When the app was started in the background, its services could stay at a very low memory and disk priority and feel slow. Now they return to normal at the start.
+- Many Agents that look at pictures at the same time need much less memory: in a simulation with 34 Agents the peak fell from 3.1 GB to 1.3 GB.
+- The app keeps some memory for its backend, so Windows does not move all of it to the disk.
+- Plugins in folders with very long paths start now.
+
+## Linux server
+
+- What is said here about groups and relays holds for the server too. `the-one-server run` without `--team` uses the General group tuned for the main model.
