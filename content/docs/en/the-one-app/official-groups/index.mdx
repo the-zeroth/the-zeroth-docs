@@ -1,6 +1,6 @@
 ---
 title: The official working groups
-description: Seven working groups come with The One, each for one kind of work. What each takes, how the main assistant chooses, and where to see how each one scored.
+description: The official working groups are each for one kind of work, and they are sorted by model, so you take the set tuned for the model you use. What each takes, how the main assistant chooses, and where to see how each one scored.
 ---
 
 You do not have to choose among them: tell the [main assistant](../main-assistant) what you want, and it gives the work to the group that fits. Each group's page says what to ask it for, what to have ready, what comes back, and what it leaves to another group.
@@ -14,6 +14,28 @@ You do not have to choose among them: tell the [main assistant](../main-assistan
 | [Back-office group](./back-office) | Requests in a company's own applications, under its written policy | One operator |
 | [Design studio](./design-studio) | Web pages, sites and app screens that have to look good | A design director, an implementer and a reviewer |
 | [Site launch team](./site-launch) | A website that goes online, with its domain, payment links and mail | An engineer, and an orchestrator who checks the result |
+| [Coding group](./coding) | On GPT-6.2 Sol, changes to the code of your project | One engineer |
+
+## Sorted by model
+
+The way a working group works and its prompts were tried out on one model, again and again, and may do less well on another. So every official group names the model it was tuned for, and they stand in one set for each model. A new model gets a set of its own; the earlier set stays, and still gets new versions.
+
+| Work | Tuned for GPT-6.3 Astra | Tuned for GPT-6.2 Sol |
+| --- | --- | --- |
+| General | [General group](https://the-zeroth.com/en/groups/the-zeroth/polished_software_dev) | [General group](https://the-zeroth.com/en/groups/the-zeroth/polished_software_dev_gpt_6_2_sol) |
+| Data analysis | [Data analysis group](https://the-zeroth.com/en/groups/the-zeroth/data_analysis) | [Data analysis group](https://the-zeroth.com/en/groups/the-zeroth/data_analysis_gpt_6_2_sol) |
+| Office documents | [Office documents group](https://the-zeroth.com/en/groups/the-zeroth/office_documents) | [Office documents group](https://the-zeroth.com/en/groups/the-zeroth/office_documents_gpt_6_2_sol) |
+| Site launch | [Site launch team](https://the-zeroth.com/en/groups/the-zeroth/site_deployment_ops) | [Site launch team](https://the-zeroth.com/en/groups/the-zeroth/site_deployment_ops_gpt_6_2_sol) |
+| Back office | [Back-office group](https://the-zeroth.com/en/groups/the-zeroth/back_office_ops) | None yet |
+| Customer service | None yet | [Customer service group](https://the-zeroth.com/en/groups/the-zeroth/customer_service) |
+| Design | None yet | [Design studio](https://the-zeroth.com/en/groups/the-zeroth/frontend_design_studio) |
+| Code in your project | The General group | [Coding group](https://the-zeroth.com/en/groups/the-zeroth/coding) |
+
+Where both columns name a group, the two work the same way today, each tested on its own model. Their roles and prompts are kept apart, so a change made for one model never touches the other.
+
+- **Which to take**: the one tuned for your main model. Where the table says "None yet", the group in the other column works too: its Agents run on the model it names, and on yours when this computer cannot run that one. See [Models a working group names](../capabilities/models#models-a-working-group-names).
+- **Seven come with the app**: the five tuned for GPT-6.3 Astra, the Customer service group and the Design studio. Add the other five tuned for GPT-6.2 Sol under **Official working groups** in **Teams and tools › Add a working group**. Before you add its General group, update the one you have to its latest version, because the two share a Skill.
+- **With two groups for the same work, name the one you want**, for example "give this to the General group tuned for GPT-6.2 Sol".
 
 ## Choosing a group
 
@@ -27,19 +49,20 @@ You do not have to choose among them: tell the [main assistant](../main-assistan
 - They work on your computer, in the folder the work belongs in, with your user account's rights. Name the folder in your request.
 - They do not wait for your approval. Every tool call is in the [Action log](../action-log), and files they changed can be put back from there. A step that should wait for you, or a limit on spending, belongs in your request.
 - The finished work waits for your verdict: **Accept**, **Rework** or **Give up**. Each delivery has an evidence pack made from the app's own records: what changed, the checks that were run and their output, and the spend. See [Waiting for you and deliveries](../needs-you).
-- Each runs on the models the official teams name, or on its own when it names some. You can choose another model for one matter alone. See [Models](../capabilities/models).
+- Each runs first on the model it names. You can choose another model for one matter alone, or have every group run on your own choice. See [Models](../capabilities/models).
 - To change how a group works, use a Space of your own, where its roles, prompts, Skills and Plugins can be edited. **Save as my own working group…** keeps the original beside your copy.
 
 ## How each one scored
 
-Every official group has been tested before it was published: six of them on a public benchmark of their kind of work, and the Design studio on a list of our own, because no public benchmark measures that work in a way others can repeat. Each group's page on the website shows its score beside the General group's on the same tasks and the best published result we found, also where it only ties or falls behind.
+Every official group has been tested before it was published, on the model it names. The tests are public benchmarks of each kind of work; only the Design studio was tested on a list of our own, because no public benchmark measures that work in a way others can repeat. The links in the table above open each group's page on the website: it shows its score beside that of the same model's General group on the same tasks and the best published result we found, also where it only ties or falls behind. To see them together, open [Results](https://the-zeroth.com/en/results).
 
 | Working group | Tested on | What that measures |
 | --- | --- | --- |
-| [General group](https://the-zeroth.com/en/groups/the-zeroth/polished_software_dev) | Terminal-Bench 4.1 and SWE-rebench | Work in a terminal, and real issues from GitHub repositories |
-| [Data analysis group](https://the-zeroth.com/en/groups/the-zeroth/data_analysis) | DA-Code | Data science tasks, charts included |
-| [Office documents group](https://the-zeroth.com/en/groups/the-zeroth/office_documents) | SpreadsheetBench 2 Verified | Spreadsheets only; no documents or slides |
-| [Customer service group](https://the-zeroth.com/en/groups/the-zeroth/customer_service) | τ³-bench | Conversations under a written policy, with a model playing the customer |
-| [Back-office group](https://the-zeroth.com/en/groups/the-zeroth/back_office_ops) | EnterpriseOps-Gym | Requests carried out in business applications |
-| [Design studio](https://the-zeroth.com/en/groups/the-zeroth/frontend_design_studio) | Our own list of page and site jobs | Fixed checks on the finished pages in a browser |
-| [Site launch team](https://the-zeroth.com/en/groups/the-zeroth/site_deployment_ops) | ITBench-AA | Finding what caused a recorded server incident; not launching a site |
+| General group | Terminal-Bench 4.1 and SWE-rebench | Work in a terminal, and real issues from GitHub repositories |
+| Data analysis group | DA-Code | Data science tasks, charts included |
+| Office documents group | SpreadsheetBench 2 Verified | Spreadsheets only; no documents or slides |
+| Customer service group | τ³-bench | Conversations under a written policy, with a model playing the customer |
+| Back-office group | EnterpriseOps-Gym | Requests carried out in business applications |
+| Design studio | Our own list of page and site jobs | Fixed checks on the finished pages in a browser |
+| Site launch team | ITBench-AA | Finding what caused a recorded server incident; not launching a site |
+| Coding group | SWE-rebench | Real issues from GitHub repositories |

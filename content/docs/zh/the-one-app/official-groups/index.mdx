@@ -1,6 +1,6 @@
 ---
 title: 官方工作组
-description: The One 自带七个工作组，各管一类工作。这一页写明每个组接什么请求、主助手怎么选、它们有哪些共同点，以及每个组的公开考试成绩在哪里看。
+description: 官方的工作组各管一类工作，按模型分开：你用哪个模型，就选为它调的那一套。这一页写明每个组接什么请求、主助手怎么选、它们有哪些共同点，以及公开考试的成绩在哪里看。
 ---
 
 你不用自己挑：把想要的结果告诉[主助手](../main-assistant)，它会交给合适的组。每个组的页面写明可以请它做什么、要准备什么、交回来的是什么，以及哪些事该交给别的组。
@@ -14,6 +14,28 @@ description: The One 自带七个工作组，各管一类工作。这一页写�
 | [后台运营组](./back-office) | 在公司自己的应用里、按书面制度办理的请求 | 一个操作员 |
 | [前端设计组](./design-studio) | 要好看的网页、网站和应用界面 | 设计总监、实现者和审阅者 |
 | [建站上线组](./site-launch) | 要上线的网站，连同域名、付款链接和邮件 | 一个工程师，和一个负责验收的统筹 |
+| [编码组](./coding) | 用 GPT-6.2 Sol 时，改你项目里的代码 | 一个工程师 |
+
+## 按模型分开
+
+一支工作组的做法和提示词，是照着某个模型反复试出来的，换一个模型不一定还好用。所以官方的工作组都写明自己是为哪个模型调的，按模型分成几套。出了新的模型，会为它另做一套；原来的那套还在，也照样会出新版本。
+
+| 工作 | 为 GPT-6.3 Astra 调的 | 为 GPT-6.2 Sol 调的 |
+| --- | --- | --- |
+| 通用 | [通用组](https://the-zeroth.com/zh/groups/the-zeroth/polished_software_dev) | [通用组](https://the-zeroth.com/zh/groups/the-zeroth/polished_software_dev_gpt_6_2_sol) |
+| 数据分析 | [数据分析组](https://the-zeroth.com/zh/groups/the-zeroth/data_analysis) | [数据分析组](https://the-zeroth.com/zh/groups/the-zeroth/data_analysis_gpt_6_2_sol) |
+| 办公文档 | [办公文档组](https://the-zeroth.com/zh/groups/the-zeroth/office_documents) | [办公文档组](https://the-zeroth.com/zh/groups/the-zeroth/office_documents_gpt_6_2_sol) |
+| 建站上线 | [建站上线组](https://the-zeroth.com/zh/groups/the-zeroth/site_deployment_ops) | [建站上线组](https://the-zeroth.com/zh/groups/the-zeroth/site_deployment_ops_gpt_6_2_sol) |
+| 后台运营 | [后台运营组](https://the-zeroth.com/zh/groups/the-zeroth/back_office_ops) | 还没有 |
+| 客服 | 还没有 | [客服组](https://the-zeroth.com/zh/groups/the-zeroth/customer_service) |
+| 前端设计 | 还没有 | [前端设计组](https://the-zeroth.com/zh/groups/the-zeroth/frontend_design_studio) |
+| 改项目里的代码 | 交给通用组 | [编码组](https://the-zeroth.com/zh/groups/the-zeroth/coding) |
+
+两列都有的那几种工作，两支目前的做法一样，各自在自己的模型上考过。它们的角色和提示词是分开的，以后为一个模型改，不会动到另一支。
+
+- **怎么选**：你的主模型是哪个，就用为它调的那一支。写着“还没有”的，用另一列的那支也行：它的 Agent 先用它写明的模型，这台电脑跑不了时用你的，见[工作组写明的模型](../capabilities/models#工作组写明的模型)。
+- **应用自带的是七支**：为 GPT-6.3 Astra 调的五支，加上客服组和前端设计组。为 GPT-6.2 Sol 调的另外五支，在**团队与工具 › 添加工作组**的**官方的工作组**里添加。加其中的通用组之前，先把原来的通用组更新到最新版本，因为两支共用一份技能。
+- **同一种工作有两支时，点名用哪一支**，比如“交给为 GPT-6.2 Sol 调的通用组”。
 
 ## 选哪个组
 
@@ -27,19 +49,20 @@ description: The One 自带七个工作组，各管一类工作。这一页写�
 - 都在你的电脑上、在这份工作所在的文件夹里进行，用的是你这个系统账号的权限。请在请求里写明文件夹。
 - 都不等你批准。每次工具调用都在[行动记录](../action-log)里，改过的文件可以从那里放回去。哪一步要等你，或者花费有上限，请写在请求里。
 - 做完后等你验收：**接受**、**返工**或**放弃**。每份交付都有一个证据包，取自应用自己的记录：改了什么、跑过哪些检查、检查的输出，以及花费。见[需要你](../needs-you)。
-- 模型用官方团队指定的，组里自己写明了模型的用自己的。你也可以只为一个事项换模型。见[模型](../capabilities/models)。
+- 每一支先用它写明的模型。你也可以只为一个事项换模型，或者让所有组都用你自己选的。见[模型](../capabilities/models)。
 - 想改一个组的做法，要在你自己的空间里改，角色、提示词、技能和插件都能编辑。**另存为我的工作组…**会留下原来的组，在旁边多一份你的副本。
 
 ## 考试成绩
 
-每个官方工作组发布之前都考过试。六个组用的是各自这类工作的公开考题；前端设计组用我们自己的任务单，因为没有哪套公开考题能以别人可以重复的方式衡量这类工作。官网上每个组的页面都写着它的分数，旁边是通用组做同样题目的分数，以及我们找到的已发表最好结果；打平和落后的也照样写。
+每个官方工作组发布之前都考过试，用的就是它写明的那个模型。考的是各自这类工作的公开考题；只有前端设计组用我们自己的任务单，因为没有哪套公开考题能以别人可以重复的方式衡量这类工作。上面那张表里的链接，打开的是每一支在官网上的页面：写着它的分数，旁边是同一个模型的通用组做同样题目的分数，以及我们找到的已发表最好结果；打平和落后的也照样写。放在一起看，见[成绩](https://the-zeroth.com/zh/results)。
 
 | 工作组 | 考题 | 考的是什么 |
 | --- | --- | --- |
-| [通用组](https://the-zeroth.com/zh/groups/the-zeroth/polished_software_dev) | Terminal-Bench 4.1 和 SWE-rebench | 终端里的工作，以及 GitHub 仓库里的真实问题 |
-| [数据分析组](https://the-zeroth.com/zh/groups/the-zeroth/data_analysis) | DA-Code | 数据科学题，包括画图 |
-| [办公文档组](https://the-zeroth.com/zh/groups/the-zeroth/office_documents) | SpreadsheetBench 2 Verified | 只有表格，没有文档和幻灯片 |
-| [客服组](https://the-zeroth.com/zh/groups/the-zeroth/customer_service) | τ³-bench | 按书面政策进行的对话，由模型扮演客户 |
-| [后台运营组](https://the-zeroth.com/zh/groups/the-zeroth/back_office_ops) | EnterpriseOps-Gym | 在企业应用里办理的请求 |
-| [前端设计组](https://the-zeroth.com/zh/groups/the-zeroth/frontend_design_studio) | 我们自己的页面和网站任务单 | 在浏览器里对成品页面做的固定检查 |
-| [建站上线组](https://the-zeroth.com/zh/groups/the-zeroth/site_deployment_ops) | ITBench-AA | 从记录里找出服务器事故的原因，不考网站上线 |
+| 通用组 | Terminal-Bench 4.1 和 SWE-rebench | 终端里的工作，以及 GitHub 仓库里的真实问题 |
+| 数据分析组 | DA-Code | 数据科学题，包括画图 |
+| 办公文档组 | SpreadsheetBench 2 Verified | 只有表格，没有文档和幻灯片 |
+| 客服组 | τ³-bench | 按书面政策进行的对话，由模型扮演客户 |
+| 后台运营组 | EnterpriseOps-Gym | 在企业应用里办理的请求 |
+| 前端设计组 | 我们自己的页面和网站任务单 | 在浏览器里对成品页面做的固定检查 |
+| 建站上线组 | ITBench-AA | 从记录里找出服务器事故的原因，不考网站上线 |
+| 编码组 | SWE-rebench | GitHub 仓库里的真实问题 |

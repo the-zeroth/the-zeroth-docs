@@ -1,0 +1,46 @@
+---
+title: Coding group
+description: Changes to the code of your project, on GPT-6.2 Sol. One engineer learns how the project builds and tests, reproduces the problem before changing anything, and runs the project's own tests before and after.
+---
+
+One engineer owns the whole change alone, from learning the project to handing the result back. It was tuned for GPT-6.2 Sol. Its template is `coding`. On GPT-6.3 Astra, give code to the [General group](./general), which solved more of the tasks on that model. It does not come with the app: add it under **Official working groups** in **Teams and tools › Add a working group**.
+
+## What to ask it for
+
+- "Sign-in fails now and then; the logs are in the logs folder. Find the cause, fix it and add a test."
+- "Add an export to this project. Every test that passes now has to keep passing."
+- "Move the payment module from the old SDK to the new one. Its public interface stays the same."
+
+Name the folder the repository is in. Names your request gives, such as functions, file paths and error messages, are used exactly as you wrote them.
+
+## What to have ready
+
+- **The repository**, with what this computer needs to build it and run its tests: the language's tools, and the dependencies installed.
+- **A clear request**: what happens now and what should happen. An example that reproduces the problem helps most.
+
+## How it works
+
+1. It learns the project first: its languages, how it builds, how to run the tests of one package. Then it reads the code the change touches, what calls it, and its tests.
+2. It writes down each thing the request asks for and every name it gives.
+3. When the request reports a defect, it makes the defect show first, with a test in the project's style or a short script.
+4. It runs the tests of every package it will change before the first edit, keeps the result, and runs them again afterwards. A test that passed before and fails now gets fixed.
+5. It changes the code where the rule is decided, and nothing the request did not ask for. An existing test changes only when it checks the very behaviour the request changes.
+6. It writes one short note in `.zeroth/knowledge/`: how the project is laid out, built and tested. The note stays out of your commits unless the repository already tracks that folder.
+
+It works alone, and brings in sub-agents only when you ask for them.
+
+## What comes back
+
+What changed and where, the tests it ran and their results, and anything left undone. In the matter's **Review** you can accept, reject or comment on each block of a change. See [Review](../working-groups#review).
+
+## When another group fits better
+
+- There is more than code in it, such as research, systems, files or pictures: [General group](./general).
+- A public page has to look good: [Design studio](./design-studio).
+- A site goes online: [Site launch team](./site-launch).
+
+## Limits
+
+- It does not wait for your approval, and a push to a remote cannot be taken back. If it should not push, say so.
+- The full test suite of a large project can take very long. It runs the tests your change touches.
+- It was tested on real issues from GitHub repositories. On the held-out tasks it solved as many as the same model's General group, in less time and at less cost. The scores are on [its page](https://the-zeroth.com/en/groups/the-zeroth/coding).
