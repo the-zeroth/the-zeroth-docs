@@ -27,6 +27,14 @@ Several Agents of a Space can use the browser at once, each in tabs of its own, 
 
 What an Agent reads from a page is marked as the site's words, not yours, with a reminder not to follow instructions written on the page.
 
+When a page checks whether a person is there, the Agent leaves the answer to you and asks you to give it.
+
+## Downloads and printing
+
+Files an Agent downloads stay on this computer, and the Agent is told where each one is. Files of the same name do not overwrite each other: a later one is called something like `invoice (2).pdf`.
+
+When an Agent presses a page's Print button, it gets a PDF, kept like a download, and no print window comes up on your screen. When you press it yourself in a tab, the system's print window opens as usual.
+
 ## Sign-ins and clearing
 
 Each Space has its own browser, with its own cookies, site data and sign-ins, and they survive a restart. A site you sign in to there is one Agents can use as you. Requests from a site for the camera, the microphone or your location are always refused.
@@ -35,9 +43,9 @@ Each Space has its own browser, with its own cookies, site data and sign-ins, an
 
 ## In the action log
 
-While an Agent holds a tab for a step, the requests the page sends that write to a site (anything but GET, HEAD and OPTIONS, such as a submitted form) are kept with the call in the action log: the method, the address with only the names of its query parameters, and the tab. What a site received cannot be taken back, so these calls are marked as sending data over the network and listed under **Actions that cannot be taken back** in the weekly report. You are not told at once, because many pages keep sending statistics of their own. Requests sent while you act in a tab are yours and are not recorded. See [Action log, undo and stopping](./action-log).
+While an Agent holds a tab for a step, the requests the page sends that write to a site (anything but GET, HEAD and OPTIONS, such as a submitted form) are kept with the call in the action log: the method, the address with only the names of its query parameters, and the tab. What a site received cannot be taken back, so these calls are marked as sending data over the network and listed under **Actions that cannot be taken back** in the weekly report. You are not told at once, because many pages keep sending statistics of their own. Requests of that kind that a page sends by itself as it opens are kept too, marked as the page's own; a call with nothing but those does not count as having sent data. Requests sent while you act in a tab are yours and are not recorded. See [Action log, undo and stopping](./action-log).
 
-After a step, the browser waits at least a moment, and until the page is quiet, before it hands the step's result to the Agent. So a request the step sets off a little later, such as a form submitted just after a click, belongs to that step: the Agent sees the page after the submission, and the submission is kept with that call.
+After a step, the browser waits at least a moment, until the page is quiet or has not changed for a while, before it hands the step's result to the Agent. So a request the step sets off a little later, such as a form submitted just after a click, belongs to that step: the Agent sees the page after the submission, and the submission is kept with that call.
 
 ## Your own Chrome
 

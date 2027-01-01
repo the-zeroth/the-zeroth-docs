@@ -1,0 +1,56 @@
+---
+title: The One 0.5.12 Release Notes
+description: "0.5.12: on real sites Agents see the whole page, their clicks arrive and pages open faster. A paused group stops after the step at hand, questions to you no longer get lost, and The One is much quicker with many Agents at work, above all on Windows. All three systems."
+---
+
+These notes cover The One 0.5.12 on macOS and Windows and the [Linux server](../linux-server) 0.5.12 released with it. It follows [0.5.11](./0-5-11).
+
+## Three fixes that matter
+
+- In 0.5.11, after a model provider refused a conversation, an Agent that had stopped to wait for you could keep waking itself up and take a whole processor core. Now it waits quietly until you agree.
+- Before a file is changed, the app keeps a copy of it, and on a busy computer that step has to wait in line. The time in line used to count toward its limit of 20 seconds; past that no copy was kept, and the change [could not be undone](../../the-one-app/action-log). Waiting no longer counts, and the copy is kept.
+- In 0.5.11, when a group of your own [redid finished work](../../the-one-app/your-own-group#4-try-it-on-work-it-has-done) while you were editing files yourself, a few rare orders of events could lose text you had just saved. It is kept now.
+
+## The Agents' browser
+
+These faults date back to 0.5.3, when the [browser](../../the-one-app/browser) came. For this version we tried it on 70 public sites and changed the following:
+
+- **Agents see the whole page.** Of a longer page they used to get only the beginning and the end: 43 of the 63 sites we looked at closely, about half of the page on average. Now they get all of it; a very long page comes from the top, and they can read on from there.
+- **Clicks arrive.** Text fields could not be clicked at all, a button in plain view could count as covered after the page had scrolled, and some clicks that missed were reported as done. Now a click that did not arrive is reported as such, with what was in the way.
+- **No button on the wrong page.** When a pop-up had closed by itself, an Agent's next click could land on a button of the page below. Now that click is not made, and the Agent is first told which page it is on.
+- **What is embedded in a page can be used.** Content from other sites, such as sign-in and payment forms or maps, was one empty line to an Agent. Now it can read it, fill it in and click in it. Checks whether a person is there are still yours to answer.
+- **Faster.** Opening 22 sites took 16.3 seconds in the median and now takes 11.4. A page with something that never loads took 20 seconds to open and 5 more for each click; now it is 8 seconds and half a second. Tabs left open that nobody uses take hardly any processor time.
+- **Printing gives a PDF.** When an Agent presses a page's Print button, it gets a PDF, and the system's print window no longer comes up on your screen. When you press it yourself, it still does.
+
+## Pause means pause
+
+- After **Pause this group**, each Agent finishes the step at hand and stops, and another Agent of the group that hands its part back just then no longer sets it going again. While a lead waited for the Agents it had sent out, a pause could take up to an hour.
+- Work handed out just before the stop is not lost; it goes on when you resume.
+- While the main assistant waits for a subgraph it started, it reads what you write at once. That used to take up to five minutes.
+
+## Questions to you and waiting work no longer get lost
+
+- When an Agent asked something right after you had written to it, the question could count as answered on a busy computer, and you never saw it.
+- A group that had handed its work back could go on showing as **Working**, so the work waiting behind it never began. **Do this first** could stand still, too.
+- When two Agents of one subgraph asked the level above at the same time, the one that asked first never got its answer and waited for good.
+
+## Faster with many Agents at work
+
+All of this was measured on Windows with the app very busy.
+
+- Getting ready for each model request: from 1.6 seconds to 0.1 in the median.
+- Waiting before a file is written: from more than 20 seconds to 0.02 in the median. It used to stand in line behind other projects.
+- Listing unfinished work: from 1 second to 0.05.
+- Memory the Visual Check plugin takes once started: from 800 MB to 61 MB.
+- One slow read no longer holds up the others, so matters and conversations open without a long wait on a busy computer.
+
+## Also
+
+- Clicking an older notice in the system's list opens what it is about. Before, nothing might happen.
+- What another program asks for when it gives work is no longer kept as one of [your standing rules](../../the-one-app/main-assistant#your-standing-rules).
+- After an Agent opens a picture, the app says plainly which message holds it and how to open it again. The old wording could make the Agent think it had not seen it.
+
+## Linux server
+
+- All of this is the same on the server, except for the system's notices, which only the desktop app has. Printing from a page, which did nothing on a server before, gives a PDF there, too.
+- On the server, an Agent's request to restart the app was lost now and then, and the app did not restart. It arrives now.

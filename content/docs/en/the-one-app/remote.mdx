@@ -115,6 +115,8 @@ Over MCP it gets these tools:
 
 Each result says what to do next, so the calling program knows whether to wait, answer or settle the delivery.
 
+What a program asks for holds for that piece of work only and is not kept as one of [your standing rules](./main-assistant#your-standing-rules). To have a program set one for you, tell it to fill in `standing_rule` in `run_team` or `reply_to_task`; on the command line it is `--standing-rule`.
+
 When a task stands still because its model cannot be used, `check_task`, `run_team` and `reply_to_task` come back at once and say why: the key or sign-in was rejected, the account has no access, the credit is used up, or the connection was removed or turned off. Only you can put these right; the result names the page of the app to go to, and the Agent carries on by itself within ten minutes after that, without a new task. For a usage limit that lifts by itself, the result says when. Over A2A, a task that needs you is `TASK_STATE_AUTH_REQUIRED`.
 
 `the-one` offers the same as commands: `teams`, `run`, `check`, `reply`, `accept`, `rework`, `drop`, `tasks`, `wait`, `stop`, `matters`, `move`, `matter` and `ask`. `the-one status` says whether the app is running, `the-one start` opens it, and `the-one --help` lists everything. `--wait` sets how many seconds to wait (600 at most), and `--json` prints the raw fields. The exit code says how it stands: 0 delivered, 2 a person is needed (the team asks something, or the task is paused), 3 still working, 1 failed or an error; `accept` and `drop` also exit with 1 when one of the tasks could not be settled.
